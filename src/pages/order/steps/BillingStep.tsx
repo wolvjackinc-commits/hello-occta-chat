@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -6,6 +6,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DD_GUARANTEE_TEXT } from "@/lib/legal/directDebitGuarantee";
 import { money, type Journey2Session } from "@/lib/journey2/client";
+import { firstBillFromSnapshot } from "@/lib/journey2/firstBill";
+import FirstBillPreview from "./FirstBillPreview";
 
 const DAYS = [1, 5, 10, 15, 20, 25, 28];
 
@@ -42,6 +44,11 @@ export default function BillingStep({
   const [postcode, setPostcode] = useState(prefillPostcode);
   const [ddConfirmed, setDdConfirmed] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+
+  const firstBill = useMemo(
+    () => firstBillFromSnapshot(session.price_snapshot, session.preferred_start_date, Number(day)),
+    [session.price_snapshot, session.preferred_start_date, day],
+  );
 
   const digitsOnly = (v: string) => v.replace(/\D/g, "");
   const alreadyStored = !!session.dd_masked;
@@ -91,6 +98,8 @@ export default function BillingStep({
           </SelectContent>
         </Select>
       </div>
+
+      <FirstBillPreview estimate={firstBill} anchorDay={Number(day)} anchorChosen />
 
       {alreadyStored && (
         <p className="border-2 border-border p-3 text-sm">

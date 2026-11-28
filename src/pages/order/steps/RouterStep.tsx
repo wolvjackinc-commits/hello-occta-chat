@@ -4,7 +4,7 @@ import { money, type Catalogue, type Journey2Session } from "@/lib/journey2/clie
 import type { OrderSelection } from "@/lib/journey2/selection";
 
 export default function RouterStep({
-  catalogue, session, saving, onSave, onBack, onSelectionChange,
+  catalogue, session, saving, onSave, onBack, onSelectionChange, embedded = false, planTerm,
 }: {
   catalogue: Catalogue;
   session: Journey2Session;
@@ -13,12 +13,17 @@ export default function RouterStep({
   onBack: () => void;
   /** Reports the unsaved choice so the order summary can price it live. */
   onSelectionChange?: (selection: OrderSelection) => void;
+  /** Part of the combined "Choose your plan" screen: no own border or buttons. */
+  embedded?: boolean;
+  /** The term chosen on the same screen (not yet saved); defaults to the saved term. */
+  planTerm?: Journey2Session["plan_term"];
 }) {
+  const term = planTerm !== undefined ? planTerm : session.plan_term;
   // Flex 30 must not offer the monthly Standard WiFi 6 option: the pricing
   // engine intentionally blocks that combination so there is no long equipment
   // commitment attached to a rolling broadband service.
   const availableRouters = catalogue.routers.filter((r) =>
-    !(session.plan_term === "flex_30" && r.option === "standard" && r.payment_type === "monthly"),
+    !(term === "flex_30" && r.option === "standard" && r.payment_type === "monthly"),
   );
   const current = session.router_option
     ? `${session.router_option.router_option}_${session.router_option.router_payment_type}`
@@ -39,9 +44,11 @@ export default function RouterStep({
   };
 
   return (
-    <div className="space-y-5 border-4 border-foreground p-4 sm:p-6">
+    <div className={embedded ? "space-y-4 border-t-2 border-foreground pt-5" : "space-y-5 border-4 border-foreground p-4 sm:p-6"}>
       <div>
-        <h1 className="font-display uppercase text-2xl">Do you need a router?</h1>
+        {embedded
+          ? <h2 className="font-display uppercase text-lg">Router</h2>
+          : <h1 className="font-display uppercase text-2xl">Do you need a router?</h1>}
         <p className="text-sm text-muted-foreground mt-1">Most people keep the router they already have.</p>
       </div>
 
@@ -65,18 +72,20 @@ export default function RouterStep({
           );
         })}
       </fieldset>
-      {session.plan_term === "flex_30" && availableRouters.some((r) => r.option === "standard") && (
+      {term === "flex_30" && availableRouters.some((r) => r.option === "standard") && (
         <p className="text-xs text-muted-foreground">On Flex 30 the OCCTA router is a one-off purchase, as there's no long contract to spread it over.</p>
       )}
 
-      <div className="grid gap-3 sm:flex sm:flex-wrap">
-        <Button type="button" variant="outline" onClick={onBack} className="w-full sm:w-auto">Back</Button>
-        <Button type="button" disabled={saving || !chosen}
-          onClick={() => chosen && onSave({ router_option: chosen.option, router_payment_type: chosen.payment_type })}
-          className="w-full sm:w-auto">
-          {saving ? "Saving…" : "Continue"}
-        </Button>
-      </div>
+      {!embedded && (
+        <div className="grid gap-3 sm:flex sm:flex-wrap">
+          <Button type="button" variant="outline" onClick={onBack} className="w-full sm:w-auto">Back</Button>
+          <Button type="button" disabled={saving || !chosen}
+            onClick={() => chosen && onSave({ router_option: chosen.option, router_payment_type: chosen.payment_type })}
+            className="w-full sm:w-auto">
+            {saving ? "Saving…" : "Continue"}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

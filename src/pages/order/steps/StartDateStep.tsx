@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { prewarmContractPipeline, type Journey2Session } from "@/lib/journey2/client";
+import { firstBillFromSnapshot } from "@/lib/journey2/firstBill";
+import FirstBillPreview from "./FirstBillPreview";
 
 /** Statutory cooling-off window mirrored by the server. */
 const COOLING_OFF_DAYS = 14;
@@ -54,6 +56,11 @@ export default function StartDateStep({
     [earliest, today],
   );
   const [err, setErr] = useState<string | null>(null);
+  const anchorDay = session.billing_anchor_day ?? 1;
+  const firstBill = useMemo(
+    () => (date && date >= earliest && date <= latest ? firstBillFromSnapshot(session.price_snapshot, date, anchorDay) : null),
+    [date, earliest, latest, session.price_snapshot, anchorDay],
+  );
 
   useEffect(() => {
     // Warm the contract functions while the customer reviews their preferred
@@ -129,6 +136,8 @@ export default function StartDateStep({
       <p className="text-xs text-muted-foreground border-l-4 border-foreground pl-3 py-1">
         This is your preferred date. OCCTA will confirm the actual activation date with you during provisioning.
       </p>
+
+      <FirstBillPreview estimate={firstBill} anchorDay={anchorDay} anchorChosen={session.billing_anchor_day != null} />
 
       {err && <p className="text-sm text-destructive" role="alert">{err}</p>}
 

@@ -8,8 +8,13 @@ import type { OrderSelection } from "@/lib/journey2/selection";
 import JourneyTermsNote from "./JourneyTermsNote";
 import SetupCharge, { ADVANCED_INSTALL_NOTE } from "./SetupCharge";
 
+/** No contract first: Flex 30 is the default and always listed before Price Lock 24. */
+const TERM_ORDER: PlanTerm[] = ["flex_30", "price_lock_24"];
+const byTermOrder = (a: PlanTerm, b: PlanTerm) => TERM_ORDER.indexOf(a) - TERM_ORDER.indexOf(b);
+const SHORT_TERM: Record<PlanTerm, string> = { flex_30: "No contract", price_lock_24: "24-month contract" };
+
 export default function PlanStep({
-  catalogue, session, saving, onSave, onBack, onSelectionChange, addressConfirmedAutomatically = false,
+  catalogue, session, saving, onSave, onBack, onSelectionChange, addressConfirmedAutomatically = false, embedded = false,
 }: {
   catalogue: Catalogue;
   session: Journey2Session;
@@ -20,6 +25,8 @@ export default function PlanStep({
   onSelectionChange?: (selection: OrderSelection) => void;
   /** The address screen was skipped: show the address with a Change link, and the opening terms note. */
   addressConfirmedAutomatically?: boolean;
+  /** Part of the combined "Choose your plan" screen: no own border or buttons. */
+  embedded?: boolean;
 }) {
   const preferred = getPreferredSpeedBucket();
   const verifiedEvidence = session.supplier_availability_snapshot;
@@ -33,15 +40,11 @@ export default function PlanStep({
     ? session.speed_bucket
     : (preferredIsAvailable ? preferred : verifiedPlans[0]?.speed_bucket) ?? null;
   const [bucket, setBucket] = useState<SpeedBucket | null>(initialBucket);
-  const [term, setTerm] = useState<PlanTerm>(session.plan_term ?? "price_lock_24");
+  const [term, setTerm] = useState<PlanTerm>(session.plan_term ?? "flex_30");
 
   const plan = verifiedPlans.find((p) => p.speed_bucket === bucket) ?? null;
-  const availableTerms = plan ? (Object.keys(plan.terms) as PlanTerm[]) : [];
-  const activeTerm = availableTerms.includes(term)
-    ? term
-    : availableTerms.includes("price_lock_24")
-      ? "price_lock_24"
-      : availableTerms[0];
+  const availableTerms = plan ? (Object.keys(plan.terms) as PlanTerm[]).sort(byTermOrder) : [];
+  const activeTerm = availableTerms.includes(term) ? term : availableTerms[0];
   const priced = plan && activeTerm ? plan.terms[activeTerm] : null;
   // Setup differs by contract type; never show one term's setup for the other.
   const setupFor = (info: { setup_one_off?: number; setup_label?: string } | null | undefined) =>
@@ -71,11 +74,12 @@ export default function PlanStep({
   };
 
   return (
-    <div className="space-y-5 border-4 border-foreground p-4 sm:p-6">
+    <div className={embedded ? "space-y-5" : "space-y-5 border-4 border-foreground p-4 sm:p-6"}>
       <div>
-        <h1 className="font-display uppercase text-2xl">Pick your speed</h1>
+        <h1 className="font-display uppercase text-2xl">{embedded ? "Choose your plan" : "Pick your speed"}</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          {hasVerifiedEvidence ? "These are the OCCTA prices for plans confirmed for your installation address, including VAT." : "These are OCCTA's current plans and prices, including VAT. Speeds shown are OCCTA plan estimates."} No teaser rates and no scheduled mid-contract price rises on Price Lock.
+          <strong className="text-foreground">No contract as standard</strong> — monthly rolling, leave any time with 30 days' notice.{" "}
+          {hasVerifiedEvidence ? "These are the OCCTA prices for plans confirmed for your installation address, including VAT." : "These are OCCTA's current plans and prices, including VAT. Speeds shown are OCCTA plan estimates."} No teaser rates.
         </p>
         {addressConfirmedAutomatically && session.service_address && (
           <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-2 border-foreground/20 bg-muted/30 px-3 py-2 text-sm">
@@ -115,13 +119,13 @@ export default function PlanStep({
                     Estimated download up to {down} Mbps · estimated upload up to {up} Mbps
                   </span>
                   <span className="block text-xs text-muted-foreground">
-                    {Object.keys(p.terms).length > 1 ? "Flex 30 or Price Lock 24" : PLAN_TERM_LABEL[Object.keys(p.terms)[0] as PlanTerm]}
+                    {Object.keys(p.terms).length > 1 ? "No contract, or save with 24 months" : PLAN_TERM_LABEL[Object.keys(p.terms)[0] as PlanTerm]}
                   </span>
                 </span>
               </span>
               <span className="whitespace-nowrap pl-7 text-left sm:pl-0 sm:text-right">
                 <span className="block font-bold">{shownPrice == null ? "Unavailable" : money(shownPrice)}<span className="text-xs font-normal">/mo</span></span>
-                <span className="block text-[11px] text-muted-foreground">incl. VAT · {shownTerm === "flex_30" ? "Flex 30" : "Price Lock 24"}</span>
+                <span className="block text-[11px] text-muted-foreground">incl. VAT · {shownTerm ? SHORT_TERM[shownTerm] : ""}</span>
               </span>
             </label>
           );
@@ -137,7 +141,7 @@ export default function PlanStep({
 
       {plan && (
         <fieldset className="space-y-3">
-          <legend className="font-display uppercase text-xs tracking-widest mb-2">Contract type</legend>
+          <legend className="font-display uppercase text-xs tracking-widest mb-2">Contract</legend>
           {availableTerms.map((t) => {
             const selected = t === activeTerm;
             const info = plan.terms[t]!;
@@ -149,10 +153,13 @@ export default function PlanStep({
                 <span className="flex min-w-0 items-start gap-3 sm:pr-24">
                   <input type="radio" name="j2-term" checked={selected} onChange={() => setTerm(t)} className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="min-w-0">
-                    <span className="block font-display uppercase">{PLAN_TERM_LABEL[t]}</span>
+                    <span className="block font-display uppercase">
+                      {PLAN_TERM_LABEL[t]}
+                      {t === "flex_30" && <span className="ml-2 inline-block bg-primary px-1.5 py-0.5 align-middle text-[10px] text-primary-foreground">Recommended</span>}
+                    </span>
                     <span className="block text-xs text-muted-foreground">
                       {t === "flex_30"
-                        ? "No minimum term — 30 days' notice to leave."
+                        ? "No minimum term. Leave any time with 30 days' notice."
                         : "Your recurring broadband price is fixed for the 24-month minimum term. If you leave during the minimum term and no penalty-free exit right applies, a fair-loss Early Termination Charge may apply. A separately valid network cease/migration charge may also apply where lawful and actually incurred."}
                     </span>
                   </span>
@@ -175,7 +182,7 @@ export default function PlanStep({
           })}
           {savings && (
             <p className="text-xs border-2 border-foreground p-3">
-              Price Lock 24 is {money(savings.monthly)} less per month — {money(savings.over24Months)} over 24 months at today’s Flex 30 price, in exchange for a 24-month commitment. This comparison excludes router charges, extras and cashback; If a future Flex 30 contract change gives you a right to leave without penalty, OCCTA will give the required notice and explain that right.
+              Happy to commit? Price Lock 24 is {money(savings.monthly)} less per month — {money(savings.over24Months)} over 24 months at today’s Flex 30 price, in exchange for a 24-month commitment. This comparison excludes router charges, extras and cashback; If a future Flex 30 contract change gives you a right to leave without penalty, OCCTA will give the required notice and explain that right.
             </p>
           )}
         </fieldset>
@@ -196,7 +203,7 @@ export default function PlanStep({
             const setup = setupFor(priced);
             return <p className="mt-1">{setup ? (setup.one_off > 0 ? `${setup.label}: ${money(setup.one_off)} one-off.` : `${setup.label}: no setup charge.`) : "Setup charge confirmed in your order summary."}</p>;
           })()}
-          <p className="mt-1 text-xs text-muted-foreground">Next: use your own compatible router at no extra cost, or add an OCCTA WiFi 6 router. Optional extras are shown separately before you confirm.</p>
+          {!embedded && <p className="mt-1 text-xs text-muted-foreground">Next: use your own compatible router at no extra cost, or add an OCCTA WiFi 6 router. Optional extras are shown separately before you confirm.</p>}
         </div>
       )}
 
@@ -224,18 +231,20 @@ export default function PlanStep({
         </div>
       </div>
 
-      <div className="grid gap-3 sm:flex sm:flex-wrap">
-        <Button type="button" variant="outline" onClick={onBack} className="w-full sm:w-auto">Back</Button>
-        <Button
-          type="button"
-          disabled={saving || !bucket || !activeTerm || !priced}
-          onClick={savePlan}
-          className="w-full sm:w-auto"
-        >
-          {saving ? "Saving…" : "Choose router for this plan"}
-        </Button>
-      </div>
-      {addressConfirmedAutomatically && <JourneyTermsNote />}
+      {!embedded && (
+        <div className="grid gap-3 sm:flex sm:flex-wrap">
+          <Button type="button" variant="outline" onClick={onBack} className="w-full sm:w-auto">Back</Button>
+          <Button
+            type="button"
+            disabled={saving || !bucket || !activeTerm || !priced}
+            onClick={savePlan}
+            className="w-full sm:w-auto"
+          >
+            {saving ? "Saving…" : "Choose router for this plan"}
+          </Button>
+        </div>
+      )}
+      {addressConfirmedAutomatically && !embedded && <JourneyTermsNote />}
     </div>
   );
 }

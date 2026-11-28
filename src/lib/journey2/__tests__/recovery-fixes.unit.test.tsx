@@ -35,7 +35,7 @@ describe("plan step setup charge", () => {
 
     const terms = container.querySelectorAll<HTMLInputElement>('input[name="j2-term"]');
     expect(terms).toHaveLength(2);
-    fireEvent.click(terms[1]); // price_lock_24, flex_30
+    fireEvent.click(terms[0]); // flex_30 (no contract) is always listed first, then price_lock_24
     expect(screen.getByText("Network activation / remote setup: £84.99 one-off.")).toBeTruthy();
     expect(screen.queryByText(/no-site activation: no setup charge/)).toBeNull();
   });

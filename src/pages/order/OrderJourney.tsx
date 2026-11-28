@@ -17,9 +17,7 @@ import type { OrderSelection } from "@/lib/journey2/selection";
 import Journey2Progress from "./steps/Journey2Progress";
 import OrderSummaryCard from "./steps/OrderSummaryCard";
 import AddressStep from "./steps/AddressStep";
-import PlanStep from "./steps/PlanStep";
-import RouterStep from "./steps/RouterStep";
-import ExtrasStep from "./steps/ExtrasStep";
+import ChoosePlanStep, { type ChoiceSave } from "./steps/ChoosePlanStep";
 import DetailsStep from "./steps/DetailsStep";
 import StartDateStep from "./steps/StartDateStep";
 import BillingStep from "./steps/BillingStep";
@@ -27,6 +25,8 @@ import AgreementStep from "@/pages/quote/journey/AgreementStep";
 import ReviewStep, { CompletedStep } from "@/pages/quote/journey/ReviewStep";
 
 const PRE_CONTRACT_STEPS = ["address", "plan", "router", "extras", "details", "start_date"] as const;
+/** Server steps shown together on the V2 "Choose your plan" screen. */
+const CHOICE_STEPS: readonly string[] = ["plan", "router", "extras"];
 type PreContractStep = typeof PRE_CONTRACT_STEPS[number];
 type EditableStep = PreContractStep | "billing";
 const NETWORK_RETRY_DELAY_MS = 450;
@@ -419,21 +419,22 @@ export default function OrderJourney() {
     });
   }, [capabilities, session, token, backStep]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const save = async (step: EditableStep, payload: Record<string, unknown>) => {
-    if (!token || saving) return;
+  /** Resolves true when the step was saved (or queued to save in the background). */
+  const save = async (step: EditableStep, payload: Record<string, unknown>): Promise<boolean> => {
+    if (!token || saving) return false;
     if (!editingRef.current && OPTIMISTIC_STEPS.includes(step)) {
       saveInBackground(step as PreContractStep, payload);
-      return;
+      return true;
     }
     setSaving(true);
     try {
       // Blocking saves wait for any background saves so the server sees steps in order.
       await saveChainRef.current;
-      if (failedSaveRef.current) return;
+      if (failedSaveRef.current) return false;
       const res = await journey2.saveStep(token, step, payload);
       if (!res?.ok || !res.session) {
         reportSaveFailure(step, res);
-        return;
+        return false;
       }
       void trackConversion(res.session, token, step, "saved");
       setBackStep(null);
@@ -457,12 +458,31 @@ export default function OrderJourney() {
         await enterContractPhase(res.session);
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
+      return true;
     } catch (e) {
       if (session) void trackConversion(session, token, step, "save_error");
       toast({ title: "Network error", description: String((e as Error).message), variant: "destructive" });
+      return false;
     } finally {
       setSaving(false);
     }
+  };
+
+  /**
+   * The combined "Choose your plan" screen sends the same three saves the
+   * separate screens did, strictly in order. Normally they all queue in the
+   * background. When editing after the contract was prepared, the first save is
+   * blocking (it discards the old contract); the rest only follow if it succeeded.
+   */
+  const saveChoices = async (saves: ChoiceSave[]) => {
+    if (!token || saving || saves.length === 0) return;
+    if (!editingRef.current) {
+      for (const [step, payload] of saves) saveInBackground(step, payload);
+      return;
+    }
+    const [[firstStep, firstPayload], ...rest] = saves;
+    if (!(await save(firstStep, firstPayload))) return;
+    for (const [step, payload] of rest) saveInBackground(step, payload);
   };
 
   /**
@@ -537,21 +557,13 @@ export default function OrderJourney() {
               <AddressStep session={session} saving={saving} onSave={(p) => save("address", p)}
                 contactOptional={!!capabilities?.has("optional_address_contact")} />
             )}
-            {inSelection && activeStep === "plan" && catalogue && (
-              <PlanStep catalogue={catalogue} session={session} saving={saving} addressConfirmedAutomatically={addressConfirmedAutomatically}
-                onSave={(p) => save("plan", p)} onBack={() => setBackStep("address")} onSelectionChange={updateSelection} />
-            )}
-            {inSelection && activeStep === "router" && catalogue && (
-              <RouterStep catalogue={catalogue} session={session} saving={saving}
-                onSave={(p) => save("router", p)} onBack={() => setBackStep("plan")} onSelectionChange={updateSelection} />
-            )}
-            {inSelection && activeStep === "extras" && catalogue && (
-              <ExtrasStep catalogue={catalogue} session={session} saving={saving}
-                onSave={(p) => save("extras", p)} onBack={() => setBackStep("router")} onSelectionChange={updateSelection} />
+            {inSelection && CHOICE_STEPS.includes(activeStep) && catalogue && (
+              <ChoosePlanStep catalogue={catalogue} session={session} saving={saving} addressConfirmedAutomatically={addressConfirmedAutomatically}
+                onSave={(saves) => void saveChoices(saves)} onBack={() => setBackStep("address")} onSelectionChange={updateSelection} />
             )}
             {inSelection && activeStep === "details" && (
               <DetailsStep session={session} saving={saving}
-                onSave={(p) => save("details", p)} onBack={() => setBackStep("extras")} />
+                onSave={(p) => save("details", p)} onBack={() => setBackStep("plan")} />
             )}
             {inSelection && activeStep === "start_date" && (
               <StartDateStep session={session} saving={saving}

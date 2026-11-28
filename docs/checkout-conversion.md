@@ -51,3 +51,22 @@ gating and idempotent retry. Existing pricing, Ofcom, isolation and duplicate-or
 suites remain enabled. Run the existing CI, typecheck and production build before
 merging. Database-backed CI must pass as well; a successful mocked unit suite is
 not a substitute for those checks. No Lovable AI or build-credit operation is needed.
+
+## V2: no contract first, fewer screens, first bill shown (Nov 2026)
+
+- **No contract first.** The plan screen defaults to Flex 30 ("no contract") and
+  always lists it before Price Lock 24, which is offered as the lower-price option.
+- **One "Choose your plan" screen** (`ChoosePlanStep`) holds speed, contract, router
+  and extras. It still sends the same three server saves — `plan`, `router`,
+  `extras` — strictly in that order through the existing background queue, so
+  pricing, Flex router eligibility and the Digital Voice acknowledgement are
+  validated exactly as before. When editing after the contract was prepared,
+  the first save is blocking (it supersedes the old documents) and the others
+  only follow if it succeeded. Server steps and analytics stage names are unchanged.
+- **"What you'll pay"** (`FirstBillPreview`, maths in `src/lib/journey2/firstBill.ts`)
+  shows £0 today, the pro-rata first bill and the monthly price on the start-date
+  and Direct Debit screens. It reuses `billingCycle.ts` and the same rounding as
+  `computeProRataMinor`, so it matches what `process-first-billing` invoices for
+  that live date and billing day. It is labelled an estimate because the live
+  date is confirmed during provisioning. Nothing is collected online: all bills
+  are by Direct Debit (see AGENTS.md).

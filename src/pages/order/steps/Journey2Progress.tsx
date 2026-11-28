@@ -1,5 +1,5 @@
 const PHASES: { key: string; label: string; steps: string[] }[] = [
-  { key: "choose", label: "Choose", steps: ["address", "plan", "router", "extras"] },
+  { key: "choose", label: "Choose", steps: ["address", "plan"] },
   { key: "setup", label: "Your details", steps: ["details", "start_date"] },
   { key: "agreement", label: "Agreement", steps: ["contract"] },
   { key: "finish", label: "Payment & finish", steps: ["billing", "review", "complete"] },
@@ -13,9 +13,7 @@ const PHASES: { key: string; label: string; steps: string[] }[] = [
 // four phase boundaries.
 const SCREENS: { step: string; label: string }[] = [
   { step: "address", label: "Address" },
-  { step: "plan", label: "Speed & term" },
-  { step: "router", label: "Router" },
-  { step: "extras", label: "Extras" },
+  { step: "plan", label: "Your plan" },
   { step: "details", label: "Your details" },
   { step: "start_date", label: "Start date" },
   { step: "contract", label: "Agreement" },
@@ -25,6 +23,9 @@ const SCREENS: { step: string; label: string }[] = [
 ];
 
 const STEP_ALIASES: Record<string, string> = {
+  // Router and extras are part of the single "Choose your plan" screen.
+  router: "plan",
+  extras: "plan",
   quote: "contract",
   agreement: "contract",
   contract_summary: "contract",
@@ -73,7 +74,7 @@ export default function Journey2Progress({ current }: { current: string }) {
         {canonical === "complete"
           ? "Order complete."
           : idx === 0
-            ? "Choose your service and options."
+            ? "Pick your plan — no contract as standard."
             : idx === 1
               ? "Add your details and preferred start date."
               : idx === 2

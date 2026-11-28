@@ -406,8 +406,8 @@ export const money = (n: number | null | undefined) =>
   `£${Number(n ?? 0).toFixed(2)}`;
 
 export const PLAN_TERM_LABEL: Record<PlanTerm, string> = {
-  flex_30: "Flex 30 (rolling monthly)",
-  price_lock_24: "Price Lock 24 (fixed 24 months)",
+  flex_30: "Flex 30 · no contract",
+  price_lock_24: "Price Lock 24 · 24-month contract",
 };
 
 const QT_KEY = (sessionId: string) => `occta_j2_qt_${sessionId}`;

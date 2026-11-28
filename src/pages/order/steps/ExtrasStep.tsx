@@ -4,7 +4,7 @@ import { money, type AddonId, type Catalogue, type Journey2Session } from "@/lib
 import type { OrderSelection } from "@/lib/journey2/selection";
 
 export default function ExtrasStep({
-  catalogue, session, saving, onSave, onBack, onSelectionChange,
+  catalogue, session, saving, onSave, onBack, onSelectionChange, embedded = false, onVoiceAckChange,
 }: {
   catalogue: Catalogue;
   session: Journey2Session;
@@ -13,12 +13,19 @@ export default function ExtrasStep({
   onBack: () => void;
   /** Reports the unsaved choice so the order summary can price it live. */
   onSelectionChange?: (selection: OrderSelection) => void;
+  /** Part of the combined "Choose your plan" screen: no own border or buttons. */
+  embedded?: boolean;
+  /** Reports the Digital Voice acknowledgement so the combined screen can gate Continue. */
+  onVoiceAckChange?: (acknowledged: boolean) => void;
 }) {
   const [selected, setSelected] = useState<AddonId[]>(session.selected_addons ?? []);
   useEffect(() => {
     onSelectionChange?.({ addons: selected });
   }, [selected, onSelectionChange]);
   const [voiceAck, setVoiceAck] = useState(!!session.digital_voice_acknowledged);
+  useEffect(() => {
+    onVoiceAckChange?.(voiceAck);
+  }, [voiceAck, onVoiceAckChange]);
   const [err, setErr] = useState<string | null>(null);
   const toggle = (id: AddonId) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -34,9 +41,11 @@ export default function ExtrasStep({
   };
 
   return (
-    <div className="border-4 border-foreground p-4 sm:p-6 space-y-5">
+    <div className={embedded ? "space-y-4 border-t-2 border-foreground pt-5" : "border-4 border-foreground p-4 sm:p-6 space-y-5"}>
       <div>
-        <h1 className="font-display uppercase text-2xl">Extras</h1>
+        {embedded
+          ? <h2 className="font-display uppercase text-lg">Extras</h2>
+          : <h1 className="font-display uppercase text-2xl">Extras</h1>}
         <p className="text-sm text-muted-foreground mt-1">
           Optional. Add nothing and your price stays exactly as shown in your summary.
         </p>
@@ -79,7 +88,7 @@ export default function ExtrasStep({
         </div>
       )}
 
-      {session.price_snapshot && (
+      {!embedded && session.price_snapshot && (
         <p className="border-2 border-foreground p-3 text-sm" aria-live="polite">
           With these extras: <strong>{money(session.price_snapshot.monthly_total_incl_vat - (session.price_snapshot.addons ?? []).reduce((total, addon) => total + addon.monthly, 0) + catalogue.extras.filter((extra) => selected.includes(extra.id)).reduce((total, extra) => total + extra.monthly, 0))}/month including VAT</strong>. Confirmed when you continue.
         </p>
@@ -87,12 +96,14 @@ export default function ExtrasStep({
 
       {err && <p className="text-sm text-destructive" role="alert">{err}</p>}
 
-      <div className="grid gap-3 sm:flex sm:flex-wrap">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
-        <Button type="button" disabled={saving} onClick={submit}>
-          {saving ? "Saving…" : selected.length ? "Continue with extras" : "Continue without extras"}
-        </Button>
-      </div>
+      {!embedded && (
+        <div className="grid gap-3 sm:flex sm:flex-wrap">
+          <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+          <Button type="button" disabled={saving} onClick={submit}>
+            {saving ? "Saving…" : selected.length ? "Continue with extras" : "Continue without extras"}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

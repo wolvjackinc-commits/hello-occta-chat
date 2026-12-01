@@ -133,10 +133,6 @@ const CustomerLoveSection = () => {
             </AnimatePresence>
           </div>
         </Reveal>
-
-        <p className="mt-8 max-w-2xl text-xs leading-relaxed text-white/45">
-          Genuine customer reviews should be displayed only when they are sourced and verifiable. Product examples above explain who each option may suit.
-        </p>
       </BrandContainer>
     </section>
   );

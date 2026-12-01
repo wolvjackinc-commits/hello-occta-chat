@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { DD_GUARANTEE_TEXT } from "@/lib/legal/directDebitGuarantee";
+import OllieBankWatch from "@/components/brand/OllieBankWatch";
 
 const DD_CONSENT =
   "I confirm that I am authorised to provide these account details and instruct OCCTA LIMITED to collect amounts due under my service agreement by Direct Debit, subject to the Direct Debit Guarantee shown below.";
@@ -206,20 +207,22 @@ export default function PaymentStep({
             <ShieldCheck className="w-5 h-5" />
             <p className="font-display uppercase text-sm">Your bank details (encrypted in transit and at rest)</p>
           </div>
+          <OllieBankWatch className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="ah">Account holder name</Label>
-            <Input id="ah" value={accountHolder} onChange={(e) => setAccountHolder(e.target.value)} placeholder="Name on bank account" />
+            <Input id="ah" data-ollie-watch="name" value={accountHolder} onChange={(e) => setAccountHolder(e.target.value)} placeholder="Name on bank account" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
               <Label htmlFor="sc">Sort code</Label>
-              <Input id="sc" value={sortCode} onChange={(e) => setSortCode(formatSortCode(e.target.value))} placeholder="00-00-00" maxLength={8} inputMode="numeric" />
+              <Input id="sc" data-ollie-watch="bank" value={sortCode} onChange={(e) => setSortCode(formatSortCode(e.target.value))} placeholder="00-00-00" maxLength={8} inputMode="numeric" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="an">Account number</Label>
-              <Input id="an" value={accountNumber} onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 8))} placeholder="12345678" maxLength={8} inputMode="numeric" />
+              <Input id="an" data-ollie-watch="bank" value={accountNumber} onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 8))} placeholder="12345678" maxLength={8} inputMode="numeric" />
             </div>
           </div>
+          </OllieBankWatch>
           <div className="space-y-2">
             <Label htmlFor="bn">Bank or building society name</Label>
             <Input id="bn" value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="e.g. Barclays" />

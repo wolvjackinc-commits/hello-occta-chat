@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { X } from "lucide-react";
+import Ollie from "@/components/brand/Ollie";
 
 const TEASERS = [
   "Router sulking? I've seen worse. Ask me.",
@@ -35,7 +36,13 @@ export default function OllieLauncher({ onOpen, bottomClass = "bottom-4", label 
   };
 
   return (
-    <div className={`fixed right-4 ${bottomClass} z-[9999] flex flex-col items-end gap-2`}>
+    // Lifted above the cookie banner while it's open (it publishes --cookie-banner-h),
+    // so the button never covers Accept/Reject. On phones it waits until the
+    // banner is answered (see .ollie-launcher in index.css).
+    <div
+      className={`ollie-launcher fixed right-4 ${bottomClass} z-[9999] flex flex-col items-end gap-2 transition-transform duration-200`}
+      style={{ transform: "translateY(calc(-1 * var(--cookie-banner-h, 0px)))" }}
+    >
       {teaser && (
         <div className="relative max-w-[240px] animate-in fade-in slide-in-from-bottom-2 border-[3px] border-foreground bg-background p-3 pr-7 text-sm font-medium shadow-[4px_4px_0_hsl(var(--foreground))] duration-300">
           <button type="button" onClick={() => { dismiss(); onOpen(); }} className="text-left">{teaser}</button>
@@ -47,12 +54,12 @@ export default function OllieLauncher({ onOpen, bottomClass = "bottom-4", label 
       <button
         type="button"
         onClick={() => { dismiss(); onOpen(); }}
-        className="group flex items-center gap-2 border-[3px] border-foreground bg-primary px-4 py-2.5 font-display text-sm uppercase text-primary-foreground shadow-[4px_4px_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_hsl(var(--foreground))] active:translate-y-0 active:shadow-none"
+        className="group flex items-center gap-2.5 border-[3px] border-foreground bg-primary py-2 pl-2.5 pr-4 font-display text-sm uppercase text-primary-foreground shadow-[4px_4px_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_hsl(var(--foreground))] active:translate-y-0 active:shadow-none"
         aria-label={label}
       >
         <span className="relative">
-          <MessageCircle className="h-5 w-5 transition-transform group-hover:-rotate-12" />
-          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-primary bg-emerald-500" aria-hidden="true" />
+          <Ollie mood="idle" size={30} decorative />
+          <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-primary bg-emerald-500" aria-hidden="true" />
         </span>
         <span>Ask Ollie</span>
       </button>

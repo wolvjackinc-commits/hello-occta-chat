@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import Layout from "@/components/layout/Layout";
 import AppLayout from "@/components/app/AppLayout";
 import HeroSection from "@/components/home/HeroSection";
+import SamePriceSection from "@/components/home/SamePriceSection";
 import HowItWorksStrip from "@/components/home/HowItWorksStrip";
 import { useAppMode } from "@/hooks/useAppMode";
 import { supabase } from "@/integrations/supabase/client";
@@ -87,6 +88,7 @@ const Index = () => {
         {/* Section reveals honour the visitor's reduced-motion setting */}
         <MotionConfig reducedMotion="user">
           <HeroSection />
+          <SamePriceSection />
           <HowItWorksStrip />
           <Suspense fallback={null}>
             <FairBroadbandPromise />

@@ -29,6 +29,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_PHONE_DISPLAY } from "@/lib/constants";
 import { RaiseTicketDialog, type TicketPrefill } from "@/components/app/RaiseTicketDialog";
+import { ASK_OLLIE_EVENT, takeOllieQuestion } from "@/lib/chat/askOllie";
 import {
   maskEmail,
   redactSensitiveText,
@@ -1010,6 +1011,25 @@ export default function OcctaCompanionV4({ embedded = false, className = "", ini
 
   const sendRef = useRef(send);
   sendRef.current = send;
+
+  // A question asked from elsewhere on the site (the homepage "Ask Ollie" box)
+  // is waiting in askOllie; send it once the panel is up.
+  useEffect(() => {
+    if (embedded) return;
+    let timer: number | undefined;
+    const take = () => {
+      const question = takeOllieQuestion();
+      if (!question) return;
+      setOpen(true);
+      timer = window.setTimeout(() => { void sendRef.current(question); }, 60);
+    };
+    take();
+    window.addEventListener(ASK_OLLIE_EVENT, take);
+    return () => {
+      window.removeEventListener(ASK_OLLIE_EVENT, take);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [embedded]);
 
   const lastUserRaw = [...messages].reverse().find((message) => message.role === "user");
   const onAction = useCallback((option: string) => {

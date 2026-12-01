@@ -206,7 +206,8 @@ describe("OCCTA Care letters", () => {
   });
 
   it("a sale waiting for review gets no payment date in its Direct Debit confirmation", () => {
-    const t = careLetterText(buildCareLetter("dd_confirmation", { ...payloads.dd_confirmation, pending_review: true }, recipient));
+    // Fixed letter date: on 1 December 2026 the letter's own date line matched the fixture's payment date.
+    const t = careLetterText(buildCareLetter("dd_confirmation", { ...payloads.dd_confirmation, pending_review: true }, recipient, new Date("2026-11-20T12:00:00Z")));
     expect(t).not.toContain("1 December 2026");
     expect(t).toMatch(/at least 10 working days before/);
   });

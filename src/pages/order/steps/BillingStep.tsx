@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DD_GUARANTEE_TEXT } from "@/lib/legal/directDebitGuarantee";
+import OllieBankWatch from "@/components/brand/OllieBankWatch";
 import { money, type Journey2Session } from "@/lib/journey2/client";
 
 const DAYS = [1, 5, 10, 15, 20, 25, 28];
@@ -99,21 +100,22 @@ export default function BillingStep({
         </p>
       )}
 
+      <OllieBankWatch>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Label htmlFor="j2-dd-holder">Account holder name</Label>
-          <Input id="j2-dd-holder" value={holder} onChange={(e) => setHolder(e.target.value)} autoComplete="name" maxLength={100} required />
+          <Input id="j2-dd-holder" data-ollie-watch="name" value={holder} onChange={(e) => setHolder(e.target.value)} autoComplete="name" maxLength={100} required />
         </div>
         <div>
           <Label htmlFor="j2-dd-sort">Sort code</Label>
-          <Input id="j2-dd-sort" inputMode="numeric" autoComplete="off" value={formatSortCode(sort)}
+          <Input id="j2-dd-sort" data-ollie-watch="bank" inputMode="numeric" autoComplete="off" value={formatSortCode(sort)}
             onChange={(e) => setSort(digitsOnly(e.target.value).slice(0, 6))}
             placeholder="00-00-00" maxLength={8} required />
           <p className="text-xs text-muted-foreground mt-1">6 digits, as shown on your card or statement</p>
         </div>
         <div>
           <Label htmlFor="j2-dd-acct">Account number</Label>
-          <Input id="j2-dd-acct" inputMode="numeric" autoComplete="off" value={account}
+          <Input id="j2-dd-acct" data-ollie-watch="bank" inputMode="numeric" autoComplete="off" value={account}
             onChange={(e) => setAccount(digitsOnly(e.target.value).slice(0, 8))}
             placeholder="00000000" maxLength={8} required />
           <p className="text-xs text-muted-foreground mt-1">8 digits</p>
@@ -131,6 +133,7 @@ export default function BillingStep({
           <Input id="j2-dd-pc" value={postcode} onChange={(e) => setPostcode(e.target.value.toUpperCase())} maxLength={12} required />
         </div>
       </div>
+      </OllieBankWatch>
 
       <div className="flex items-start gap-3 border-2 border-foreground p-4">
         <Checkbox id="j2-dd-confirm" checked={ddConfirmed} onCheckedChange={(v) => setDdConfirmed(v === true)} className="mt-0.5" />

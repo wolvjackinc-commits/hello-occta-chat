@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Search, FileText, CreditCard } from "lucide-react";
+import { ArrowRight, Search, FileText, PenLine } from "lucide-react";
 import { BrandContainer, SectionEyebrow } from "@/components/brand/kit";
 import { revealItem, revealParent } from "@/components/brand/motion";
 
 const steps = [
   { num: "01", title: "Check availability", desc: "Enter your postcode and build your plan", icon: Search },
   { num: "02", title: "Review your Contract Summary", desc: "We send a clear breakdown before anything is confirmed", icon: FileText },
-  { num: "03", title: "Confirm and pay securely", desc: "Only pay when you're ready to go ahead", icon: CreditCard },
+  { num: "03", title: "Sign and set up Direct Debit", desc: "Sign with a text code. Billing only starts once you're live", icon: PenLine },
 ];
 
 const HowItWorksStrip = () => {

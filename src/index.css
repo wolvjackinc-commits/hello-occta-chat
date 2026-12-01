@@ -478,6 +478,42 @@
 }
 
 /* -----------------------------------------------------------
+   Ollie (components/brand/Ollie.tsx): a slow bob and a blink.
+   The code boxes on the signing step shake on a wrong code.
+   ----------------------------------------------------------- */
+.ollie-bob { animation: ollie-bob 3.4s ease-in-out infinite; }
+@keyframes ollie-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3%); } }
+
+.ollie-blink { animation: ollie-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ollie-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
+.otp-shake { animation: otp-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes otp-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+.signed-stamp { animation: signed-stamp 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both; }
+@keyframes signed-stamp {
+  0% { opacity: 0; transform: rotate(-6deg) scale(1.8); }
+  60% { opacity: 1; transform: rotate(-6deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+
+/* On phones the cookie banner fills the bottom of the screen; the floating
+   "Ask Ollie" button waits until it's answered rather than sit on the page. */
+@media (max-width: 639px) {
+  html[data-cookie-banner="open"] .ollie-launcher { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ollie-bob, .ollie-blink, .otp-shake { animation: none; }
+  .signed-stamp { animation: none; transform: rotate(-6deg); }
+}
+
+/* -----------------------------------------------------------
    Brand illustration motion (components/brand/illustrations.tsx).
    Loops are gentle and always end in a readable resting state.
    ----------------------------------------------------------- */

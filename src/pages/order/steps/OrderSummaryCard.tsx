@@ -1,8 +1,10 @@
 import { oneOffTotal } from "@/lib/journey2/conversion";
 import { Gift, Info } from "lucide-react";
 import { money, PLAN_TERM_LABEL, SPEED_ESTIMATES, type Catalogue, type Journey2Session } from "@/lib/journey2/client";
-import { planLabel, selectionDiffers, selectionTotals, type OrderSelection } from "@/lib/journey2/selection";
+import { planLabel, selectionDiffers, selectionLines, selectionTotals, type OrderSelection } from "@/lib/journey2/selection";
+import Ollie from "@/components/brand/Ollie";
 import SetupCharge, { ADVANCED_INSTALL_NOTE } from "./SetupCharge";
+import { useOllieQuip, usePriceDelta } from "./liveBill";
 
 /**
  * Live order summary. Every charge comes from the server-resolved price
@@ -23,15 +25,41 @@ export default function OrderSummaryCard({
   const p = session.price_snapshot;
   const campaign = session.campaign_snapshot;
   const live = selectionTotals(catalogue, session, selection);
+  const lines = selectionLines(catalogue, session, selection);
+  const delta = usePriceDelta(live?.monthly ?? null);
+  const ollie = useOllieQuip(selection);
+  // The bill builds as the customer chooses: each line drops in, the total
+  // shows what just changed, and Ollie has a word about the latest pick.
   const liveBox = live && selectionDiffers(live, p, p ? oneOffTotal(p) : 0) ? (
     <div className="mb-4 border-2 border-foreground bg-primary/15 p-3" aria-live="polite">
       <p className="font-display uppercase text-xs tracking-widest">Your current selection</p>
       <p className="mt-1 text-sm font-semibold">{live.planLabel}</p>
-      <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-display text-2xl leading-none">{money(live.monthly)}<span className="text-sm">/month</span></span>
+      {lines && lines.length > 1 && (
+        <ul className="mt-2 space-y-1 text-sm">
+          {lines.map((line) => (
+            <li key={line.id} className="flex justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+              <span>{line.label}</span>
+              <span className="shrink-0 font-medium tabular-nums">{money(line.monthly)}/mo</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+        <span className="flex items-baseline gap-2">
+          <span className="font-display text-2xl leading-none">{money(live.monthly)}<span className="text-sm">/month</span></span>
+          {delta && (
+            <span key={delta.key} className="animate-in fade-in zoom-in-50 duration-300 bg-foreground px-1.5 py-0.5 font-display text-sm leading-none text-background">
+              {delta.text}
+            </span>
+          )}
+        </span>
         <span className="text-sm">{money(live.oneOff)} one-off</span>
       </div>
       <p className="mt-1 text-[11px] text-muted-foreground">Includes VAT. Confirmed when you continue.</p>
+      <div className="mt-3 flex items-center gap-3 border-t-2 border-foreground/15 pt-3">
+        <Ollie mood={ollie.talking ? "talk" : "idle"} size={44} decorative />
+        <p className="text-sm leading-snug">{ollie.text}</p>
+      </div>
     </div>
   ) : null;
   if (!p) {

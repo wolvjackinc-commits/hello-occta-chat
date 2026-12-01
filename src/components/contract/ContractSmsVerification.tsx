@@ -1,9 +1,43 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { OTPInput, REGEXP_ONLY_DIGITS } from "input-otp";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Loader2, Check } from "lucide-react";
+import Ollie, { type OllieMood } from "@/components/brand/Ollie";
+import { cn } from "@/lib/utils";
+
+/**
+ * One digit of the code, lit like a router light: grey while empty, amber once
+ * typed, green when the code is accepted.
+ */
+function CodeBox({ char, active, caret, state }: {
+  char: string | null;
+  active: boolean;
+  caret: boolean;
+  state: "typing" | "error" | "verified";
+}) {
+  const verified = state === "verified";
+  return (
+    <div
+      className={cn(
+        "relative flex h-14 w-11 items-center justify-center border-[3px] font-display text-3xl leading-none transition-colors duration-150 sm:h-16 sm:w-12",
+        verified
+          ? "border-success bg-success text-success-foreground"
+          : char
+            ? "border-warning bg-warning text-warning-foreground"
+            : state === "error"
+              ? "border-destructive bg-background"
+              : active
+                ? "border-foreground bg-background"
+                : "border-foreground/35 bg-background",
+      )}
+    >
+      {verified ? <Check className="h-6 w-6" aria-hidden="true" /> : char}
+      {caret && !char && <span className="h-7 w-0.5 animate-pulse bg-foreground" aria-hidden="true" />}
+    </div>
+  );
+}
 
 const MESSAGES: Record<string, string> = {
   incorrect_code: "The verification code is incorrect.",
@@ -63,7 +97,12 @@ export default function ContractSmsVerification({
   const [notice, setNotice] = useState<string | null>(null);
   const [resendIn, setResendIn] = useState(0);
   const [expiresIn, setExpiresIn] = useState(0);
+  const [wrongCode, setWrongCode] = useState(false);
+  const [codeFocused, setCodeFocused] = useState(false);
   const inFlight = useRef(false);
+  const shakeTimer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(shakeTimer.current), []);
 
   useEffect(() => { onMaskedChange?.(phoneMasked); }, [phoneMasked, onMaskedChange]);
 
@@ -147,18 +186,27 @@ export default function ContractSmsVerification({
     }
   };
 
-  const verify = async () => {
-    if (inFlight.current || verifying || verified || !challengeId || code.length !== 6) return;
+  // Called by the Verify button, and automatically once the sixth digit is in.
+  const verify = async (passcode: string = code) => {
+    if (inFlight.current || verifying || verified || !challengeId || passcode.length !== 6) return;
     inFlight.current = true;
-    setVerifying(true); setError(null); setNotice(null);
+    setVerifying(true); setError(null); setNotice(null); setWrongCode(false);
     try {
       const { data, error: fnErr } = await supabase.functions.invoke("verify-contract-otp", {
-        body: { token, challenge_id: challengeId, passcode: code },
+        body: { token, challenge_id: challengeId, passcode },
       });
       const d = data as Record<string, unknown> | null;
       if (fnErr || !d || d.error) {
         const body = await readError(fnErr, d);
-        setError(friendly((body?.error as string) ?? null));
+        const reason = (body?.error as string) ?? null;
+        setError(friendly(reason));
+        if (reason === "incorrect_code") {
+          // Shake the boxes and clear them so the customer can type it again.
+          setCode("");
+          setWrongCode(true);
+          window.clearTimeout(shakeTimer.current);
+          shakeTimer.current = window.setTimeout(() => setWrongCode(false), 450);
+        }
         return;
       }
       setCode("");
@@ -188,10 +236,19 @@ export default function ContractSmsVerification({
     );
   }
 
+  // Ollie watches the code go in, and cheers when it's accepted.
+  const ollieMood: OllieMood = verified
+    ? "happy"
+    : wrongCode
+      ? "deadpan"
+      : codeFocused || code.length > 0
+        ? "down"
+        : "idle";
+
   return (
     <div className="border-2 border-foreground p-4 space-y-3">
-      <div className="flex items-start gap-2">
-        <ShieldCheck className="w-4 h-4 mt-0.5" aria-hidden="true" />
+      <div className="flex items-center gap-3">
+        <Ollie mood={ollieMood} size={44} decorative />
         <div>
           <p className="font-display uppercase text-sm">Verify your mobile number</p>
           <p className="text-xs text-muted-foreground">
@@ -203,9 +260,11 @@ export default function ContractSmsVerification({
       </div>
 
       {verified ? (
-        <p className="text-sm flex items-center gap-2 text-foreground">
-          <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> Mobile number verified.
-        </p>
+        <div className="flex items-center gap-2" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <CodeBox key={i} char={null} active={false} caret={false} state="verified" />
+          ))}
+        </div>
       ) : (
         <div className="space-y-3">
           {!challengeId ? (
@@ -214,21 +273,39 @@ export default function ContractSmsVerification({
             </Button>
           ) : (
             <div className="space-y-3">
-              <div className="grid sm:grid-cols-[1fr_auto] gap-2 items-end">
+              <div className="flex flex-wrap items-end gap-3">
                 <div>
                   <Label htmlFor="otp-code">Six-digit code</Label>
-                  <Input
+                  <OTPInput
                     id="otp-code"
+                    maxLength={6}
                     value={code}
-                    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    onChange={(value) => setCode(value.replace(/\D/g, "").slice(0, 6))}
+                    onComplete={(value: string) => { void verify(value); }}
+                    onFocus={() => setCodeFocused(true)}
+                    onBlur={() => setCodeFocused(false)}
+                    pattern={REGEXP_ONLY_DIGITS}
                     inputMode="numeric"
                     autoComplete="one-time-code"
-                    maxLength={6}
-                    placeholder="000000"
                     aria-describedby="otp-help"
+                    disabled={verifying}
+                    containerClassName={cn("mt-1.5 flex items-center gap-2", wrongCode && "otp-shake")}
+                    render={({ slots }) => (
+                      <>
+                        {slots.map((slot, i) => (
+                          <CodeBox
+                            key={i}
+                            char={slot.char}
+                            active={slot.isActive}
+                            caret={slot.hasFakeCaret}
+                            state={wrongCode ? "error" : "typing"}
+                          />
+                        ))}
+                      </>
+                    )}
                   />
                 </div>
-                <Button type="button" className="font-display uppercase" onClick={verify} disabled={verifying || code.length !== 6}>
+                <Button type="button" className="font-display uppercase" onClick={() => { void verify(); }} disabled={verifying || code.length !== 6}>
                   {verifying ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Verifying…</> : "Verify code"}
                 </Button>
               </div>

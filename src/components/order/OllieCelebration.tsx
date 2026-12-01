@@ -74,6 +74,10 @@ export default function OllieCelebration({ firstName, planTerm, coolingOffEndsAt
         </svg>
 
         <div className="min-w-0 flex-1">
+          {/* The signed contract, stamped. */}
+          <p className="signed-stamp mb-5 ml-1 inline-block border-4 border-foreground bg-foreground px-4 pb-1 pt-2 font-display text-4xl uppercase leading-none text-primary md:text-5xl">
+            Signed.
+          </p>
           <div className="relative border-4 border-foreground bg-primary p-4 text-primary-foreground">
             <p className="font-display uppercase text-lg leading-tight">
               {firstName ? `Brilliant choice, ${firstName}.` : "Brilliant choice."}

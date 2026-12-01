@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Wifi, Star, ChevronRight, Lock, Info, FileText } from "lucide-react";
+import { ArrowRight, Check, Wifi, Star, ChevronRight, Info, FileText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { getFromPrices, getRetailBroadbandCards } from "@/lib/pricing/engine";
+import { getRetailBroadbandCards } from "@/lib/pricing/engine";
 import PostcodeChecker from "@/components/home/PostcodeChecker";
 import AddressAutocomplete from "@/components/address/AddressAutocomplete";
 import { useAvailability, getShortAddress, getAddressLabel } from "@/contexts/AvailabilityContext";
@@ -13,10 +13,12 @@ import type { SpeedBucket } from "@/lib/pricing/fairPricing";
 import { setPreferredSpeedBucket } from "@/lib/journey2/prefill";
 import OcctaLoader from "@/components/loading/OcctaLoader";
 import SignalField from "@/components/brand/SignalField";
+import OllieHeroPanel from "@/components/home/OllieHeroPanel";
 
 const HeroSection = () => {
-  const prices = getFromPrices();
   const navigate = useNavigate();
+  // Ollie peeks at the postcode box while the customer is using it.
+  const [watchingPostcode, setWatchingPostcode] = useState(false);
   const { status, result, postcode, selectedAddress, addresses, errorType, errorMessage, reset, selectAddress, triggerFallback } = useAvailability();
   const retailCards = getRetailBroadbandCards();
 
@@ -103,42 +105,29 @@ const HeroSection = () => {
     <section className="dark hero-stage occ-grain relative overflow-clip bg-background text-foreground border-b-4 border-primary">
       {/* Still whenever the checker is in use, so plan cards and addresses read cleanly */}
       <SignalField quiet={status !== "idle"} />
-      <div aria-hidden className="pointer-events-none absolute -right-24 top-0 hidden lg:block font-display text-[34rem] leading-[0.8] text-white/[0.025] select-none">
-        24
-      </div>
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 pt-8 pb-0 lg:pt-10 relative z-10" style={{ maxWidth: 1440 }}>
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 pt-8 pb-0 lg:pt-14 relative z-10" style={{ maxWidth: 1440 }}>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_460px] gap-12 xl:gap-20 items-start">
           {/* ─── LEFT COLUMN ─── */}
           <motion.div variants={containerVariants} initial="hidden" animate="visible">
-            <motion.p
-              variants={itemVariants}
-              className="inline-flex items-center gap-2.5 border border-white/20 bg-white/[0.04] px-3 py-1.5 font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-white/80 whitespace-nowrap"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="hero-pulse absolute inline-flex h-full w-full animate-ping bg-primary opacity-70" />
-                <span className="relative inline-flex h-2 w-2 bg-primary" />
-              </span>
-              Price Lock 24 · Flex 30 · UK-based support
-            </motion.p>
-
             {/* H1 renders without motion opacity fade so it paints immediately as the LCP element */}
-            <h1 className="mt-5 font-display uppercase text-white leading-[0.86] tracking-[-0.01em] text-[3.25rem] sm:text-[4.5rem] lg:text-[3.6rem] xl:text-[5rem] min-[1400px]:text-[5.75rem]">
-              <span className="block text-[hsl(var(--primary))]">Finally.</span>
-              {/* Lines are fixed from sm up; on phones the words reflow so "the" never strands */}
-              <span className="sm:block">Broadband without the</span>{" "}
-              <span className="sm:block">
-                <span className="hero-strike text-white/55">price-rise</span> nonsense.
-              </span>
+            <h1 className="font-display uppercase text-white leading-[0.88] tracking-[-0.01em] text-[2.9rem] sm:text-[4.25rem] lg:text-[3.6rem] xl:text-[4.6rem] min-[1400px]:text-[5.5rem] [text-wrap:balance]">
+              Finally. Broadband at a price that stays put.
             </h1>
 
-            <motion.p variants={itemVariants} className="mt-5 text-lg leading-relaxed text-white/70 max-w-[560px]">
-              Price Lock 24 fixes your monthly price for the agreed term. Prefer freedom? Flex 30 rolls monthly where available.{" "}
-              <span className="text-white font-medium">Either way, you see your first bill before you order.</span>
+            <motion.p variants={itemVariants} className="mt-6 text-lg leading-relaxed text-white max-w-[560px]">
+              Price Lock 24 keeps your monthly price the same for all 24 months. Prefer freedom? Flex 30 rolls monthly where available. Either way, you see your first bill before you order.
             </motion.p>
 
-            {/* Checker — always visible */}
-            <motion.div variants={itemVariants} className="mt-7">
+            {/* Checker — always visible. Focus anywhere inside it and Ollie looks over. */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-8"
+              onFocus={() => setWatchingPostcode(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setWatchingPostcode(false);
+              }}
+            >
               <PostcodeChecker variant="hero" externalAddressSelect />
             </motion.div>
 
@@ -422,87 +411,10 @@ const HeroSection = () => {
               </motion.div>
             )}
 
-            {/* IDLE / DEFAULT STATE — price anchor card */}
+            {/* IDLE / DEFAULT STATE — Ollie, ready for questions */}
             {!isAddressSelect && !isLoadingState && !hasResult && status !== "error" && (
-              <motion.div key="idle" variants={itemVariants} className="relative">
-                {/* Offset yellow slab — the card sits on it like a printed ticket */}
-                <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-primary" />
-
-                <div className="relative border-[3px] border-white bg-[hsl(0_0%_8%)]">
-                  {/* Ticket top: the price, and proof it doesn't move */}
-                  <div className="bg-primary text-black px-5 pt-5 pb-6 sm:px-7 sm:pt-6 border-b-[3px] border-white">
-                    <div className="flex items-center justify-between gap-3 font-sans text-[11px] font-bold uppercase tracking-[0.18em]">
-                      <span>Price Lock 24</span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Lock className="w-3.5 h-3.5" />
-                        Fixed for the term
-                      </span>
-                    </div>
-
-                    <div className="mt-4 flex items-end gap-2">
-                      <span className="font-sans text-xs font-bold uppercase tracking-[0.18em] pb-3 sm:pb-4">From</span>
-                      <span className="font-display text-[5.5rem] sm:text-[6.5rem] leading-[0.78]">£{prices.broadband}</span>
-                      <span className="font-display text-2xl pb-1.5 sm:pb-2">/mo</span>
-                    </div>
-
-                    <div className="mt-6">
-                      <div className="flex h-12 items-end gap-[3px] border-t-2 border-dashed border-black/60 pt-0" aria-hidden>
-                        {Array.from({ length: 24 }, (_, i) => (
-                          <span
-                            key={i}
-                            className="hero-bar flex-1 h-full bg-black"
-                            style={{ animationDelay: `${450 + i * 28}ms` }}
-                          />
-                        ))}
-                      </div>
-                      <div className="mt-2 flex items-center justify-between gap-2 whitespace-nowrap font-sans text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.16em]">
-                        <span>Month 1</span>
-                        <span className="text-black/70">Same price, every month</span>
-                        <span>Month 24</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Speed bands */}
-                  <div className="px-5 py-5 sm:px-7 sm:py-6">
-                    <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-3">
-                      Choose your OCCTA speed band
-                    </p>
-                    <div className="grid grid-cols-2 gap-2">
-                      {[
-                        { name: "Essential", speed: 80 },
-                        { name: "Superfast", speed: 330 },
-                        { name: "Ultrafast", speed: 550 },
-                        { name: "Gigabit", speed: 1000 },
-                      ].map(band => (
-                        <div key={band.name} className="border border-white/15 bg-white/[0.03] px-3 py-3">
-                          <p className="font-display text-xl leading-none text-white tracking-wide">{band.name}</p>
-                          <p className="mt-1 text-xs text-white/60">Up to {band.speed}Mbps</p>
-                          <div className="mt-2.5 h-1 bg-white/10" aria-hidden>
-                            <div className="h-full bg-primary" style={{ width: `${Math.max(band.speed / 10, 6)}%` }} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-4 space-y-1.5">
-                      {[
-                        "Full Fibre where available",
-                        "Installation costs (if any) shown in your Contract Summary",
-                        "Keep your number with Digital Voice where porting is available",
-                      ].map(line => (
-                        <p key={line} className="flex items-start gap-2 text-[13px] font-medium text-white/85">
-                          <Check className="w-4 h-4 mt-0.5 text-[hsl(var(--primary))] flex-shrink-0" />
-                          {line}
-                        </p>
-                      ))}
-                    </div>
-
-                    <p className="mt-4 pt-3 border-t border-white/10 text-[11px] leading-relaxed text-white/45">
-                      *Plan and service availability varies by address. Network and technology depend on your address. Price Lock 24 or Flex 30 — contractual price shown before acceptance.
-                    </p>
-                  </div>
-                </div>
+              <motion.div key="idle" variants={itemVariants}>
+                <OllieHeroPanel watchingPostcode={watchingPostcode} />
               </motion.div>
             )}
           </motion.div>

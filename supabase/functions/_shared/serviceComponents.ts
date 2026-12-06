@@ -75,6 +75,18 @@ function parseNoticeDays(q: QuoteLike): number {
   return resolved.days;
 }
 
+// Same fair-loss ETF the Contract Summary states and the Journey 2 bridge
+// (journey2_prepare_two_doc_quote_from_cs) writes; admin-built quotes have no bridge.
+const DEFAULT_FAIR_LOSS_ETF: import("./twoDocValidators.ts").EtfSnapshot = {
+  wording: "If you end the broadband service during the accepted minimum term and no penalty-free exit right applies, an Early Termination Charge is calculated from the remaining recurring broadband charges, less VAT that no longer becomes due and costs OCCTA reasonably saves because the service ends early. It will never exceed the remaining contracted broadband charges.",
+  calculation_method: "Remaining recurring broadband charges to the end of the accepted minimum term, less VAT no longer due and direct costs OCCTA reasonably saves because the service ends early",
+  cap_or_formula: "Never more than the remaining contracted broadband charges; no double recovery of the same loss",
+  worked_example: "Example: if six monthly broadband charges remain when the service ends, the calculation starts with those six broadband charges, removes VAT that no longer becomes due and subtracts costs OCCTA reasonably saves because the service ends early. The charge can never exceed the remaining contracted broadband charges.",
+  vat_treatment: "The calculation removes VAT that no longer becomes due; any final charge is shown clearly before it is collected.",
+  date_basis: "From the effective service termination date after the applicable notice period to the end of the accepted minimum term.",
+  based_on_accepted_agreement: true,
+};
+
 function defaultPriceChange(): PriceChangeSnapshot {
   return { kind: "none", wording: PRICE_CHANGE_NONE };
 }
@@ -99,7 +111,7 @@ function broadbandComponent(q: QuoteLike): ServiceComponent {
     notice_period_days: noticeDays,
     price_change: ov.price_change ?? defaultPriceChange(),
     cancellation_wording: ov.broadband?.cancellation_wording ?? cancelDefault,
-    etf: isFixed ? ov.broadband_etf : undefined,
+    etf: isFixed ? (ov.broadband_etf ?? DEFAULT_FAIR_LOSS_ETF) : undefined,
   };
 }
 

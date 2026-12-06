@@ -24,9 +24,11 @@ Deno.test("plan estimate patch is labelled estimate, hashed, and passes the gate
   assertEquals((p.supplier_availability_snapshot as any).verified, false);
 });
 
-Deno.test("flex consumer without fixed cease fee uses benchmark capped wording; fixed term stays blocked", () => {
+Deno.test("broadband without fixed cease fee uses benchmark capped wording (flex and fixed term)", () => {
   assertEquals(manualExitBasis(alan), "benchmark_capped_flex");
-  assertEquals(manualExitBasis({ ...alan, plan_type: "contract_saver", contract_length_months: 24 }), null);
+  assertEquals(manualExitBasis({ ...alan, plan_type: "contract_saver", contract_length_months: 24 }), "benchmark_capped_fixed");
+  assertEquals(manualExitBasis({ ...alan, customer_type: "business", plan_type: "business", contract_length_months: 12 }), "benchmark_capped_fixed");
+  assertEquals(manualExitBasis({ ...alan, service_type: "sim" }), null);
   assertEquals(manualExitBasis({ ...alan, cease_fee_gross: 50 }), "fixed_fee");
 });
 

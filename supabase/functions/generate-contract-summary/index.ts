@@ -21,7 +21,7 @@ import { afterResponse } from "../_shared/background.ts";
 const CONTRACT_TERMS_VERSION = "2026.10.1";
 const money = (n: number) => `£${Number(n).toFixed(2)}`;
 
-function buildExitTerms(planTerm: string, in12: number, after12: number, noticeDays: number, noticeLabel: string) {
+function buildExitTerms(planTerm: string, in12: number, after12: number, noticeDays: number, noticeLabel: string, termMonths = 24) {
   const customerIn12 = Math.min(Number(in12 || 0), 114);
   const customerAfter12 = Math.min(Number(after12 || 0), 60);
   const networkCharge = `A separate network cease/migration charge may apply only where it is lawful and OCCTA actually incurs the qualifying network/wholesale charge. The customer charge is the actual qualifying cost incurred, capped at ${money(customerIn12)} incl. VAT if the service ends within 12 months of going live, or ${money(customerAfter12)} incl. VAT after 12 months.`;
@@ -41,10 +41,10 @@ function buildExitTerms(planTerm: string, in12: number, after12: number, noticeD
     };
   }
   return {
-    text: `Price Lock 24 has a 24-month minimum term. If you choose to end the broadband service during that minimum term and no penalty-free exit right applies, an Early Termination Charge may apply. It is calculated from the recurring broadband charges remaining to the end of the minimum term, less VAT that no longer becomes due and less costs OCCTA reasonably saves because the service ends early. It will never exceed the remaining contracted broadband charges. ${networkCharge} After the minimum term there is no remaining-month ETF; the stated notice period of ${noticeLabel} still applies.`,
+    text: `${planTerm === "price_lock_24" ? "Price Lock 24 has a 24-month minimum term." : `This plan has a ${termMonths}-month minimum term.`} If you choose to end the broadband service during that minimum term and no penalty-free exit right applies, an Early Termination Charge may apply. It is calculated from the recurring broadband charges remaining to the end of the minimum term, less VAT that no longer becomes due and less costs OCCTA reasonably saves because the service ends early. It will never exceed the remaining contracted broadband charges. ${networkCharge} After the minimum term there is no remaining-month ETF; the stated notice period of ${noticeLabel} still applies.`,
     snapshot: {
       kind: "fixed_term_fair_loss",
-      minimum_term_months: 24,
+      minimum_term_months: termMonths,
       notice_period_days: noticeDays,
       calculation_method: "Remaining recurring broadband charges to end of minimum term, less VAT no longer due and direct costs OCCTA reasonably saves because the service ends early",
       cap_or_formula: "Never more than the remaining contracted broadband charges; no double recovery of the same loss",
@@ -200,10 +200,11 @@ ${speedMatrixStatement(contractSpeedMatrix)}`
     bpFields = { speed_bucket: q.speed_bucket, plan_term: q.plan_term, router_option: q.router_option, setup_option: q.setup_option, selected_addons: q.selected_addons };
     if (resolved.router.oneOff > 0) extraOneOff.push({ label: resolved.router.label, amount: resolved.router.oneOff });
     if (resolved.setup.oneOff > 0) extraOneOff.push({ label: resolved.setup.label, amount: resolved.setup.oneOff });
-  } else if (q.service_type === "broadband" && q.cease_fee_gross == null && manualExitBasis(q) === "benchmark_capped_flex") {
-    // Rolling consumer quote without a fixed cease figure: use the benchmark
-    // conditional wording (actual qualifying cost only, capped) — never a flat fee.
-    const exit = buildExitTerms("flex_30", NETWORK_CEASE_CAP_WITHIN_12M_INCL_VAT, NETWORK_CEASE_CAP_AFTER_12M_INCL_VAT, notice.days, notice.text);
+  } else if (q.service_type === "broadband" && q.cease_fee_gross == null && manualExitBasis(q)?.startsWith("benchmark_capped")) {
+    // No fixed cease figure: use the benchmark conditional wording (actual
+    // qualifying cost only, capped) — never a flat fee. Fixed term adds fair-loss ETF.
+    const fixedTerm = manualExitBasis(q) === "benchmark_capped_fixed";
+    const exit = buildExitTerms(fixedTerm ? "fixed_term" : "flex_30", NETWORK_CEASE_CAP_WITHIN_12M_INCL_VAT, NETWORK_CEASE_CAP_AFTER_12M_INCL_VAT, notice.days, notice.text, Number(q.contract_length_months ?? 0));
     exitText = exit.text;
     etfPolicySnapshot = { ...exit.snapshot, penalty_free_rights_preserved: true };
   } else if (q.service_type === "broadband") {

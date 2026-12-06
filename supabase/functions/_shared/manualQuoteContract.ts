@@ -30,12 +30,16 @@ export function derivePlanEstimateBucket(down: unknown, up: unknown): SpeedBucke
   return null;
 }
 
-/** Rolling manual consumer quotes can use the benchmark capped cease wording. */
-export function manualExitBasis(q: any): "fixed_fee" | "benchmark_capped_flex" | null {
+/**
+ * Broadband quotes without a fixed cease figure use the benchmark capped wording
+ * (actual qualifying cost only, capped) — the same basis Price Lock 24 uses.
+ * Fixed term adds the fair-loss ETF wording over the quote's own minimum term.
+ */
+export function manualExitBasis(q: any): "fixed_fee" | "benchmark_capped_flex" | "benchmark_capped_fixed" | null {
   if (q?.cease_fee_gross != null) return "fixed_fee";
+  if (q?.service_type !== "broadband") return null;
   const fixed = q?.plan_type !== "flex" && Number(q?.contract_length_months ?? 0) > 0;
-  if (q?.customer_type !== "business" && q?.plan_type === "flex" && !fixed) return "benchmark_capped_flex";
-  return null;
+  return fixed ? "benchmark_capped_fixed" : "benchmark_capped_flex";
 }
 
 /**
@@ -79,8 +83,7 @@ export function sendReadinessBlockers(q: any): { code: string; message: string }
     const caps = Object.values(PLAN_CAPS).map((c) => `${c.download}/${c.upload}`).join(", ");
     out.push({ code: "speed_basis_missing", message: `Estimated speeds must match an OCCTA plan (${caps} Mbps) or have verified network evidence before a contract can be issued.` });
   }
-  if (!manualExitBasis(q)) out.push({ code: "termination_charges_unresolved", message: "Fixed-term manual quotes need an approved network cease/migration charge before sending." });
-  return out;
+    return out;
 }
 
 /** Validate a customer-selected likely service date (YYYY-MM-DD). */

@@ -138,7 +138,7 @@ export default function LeadCaptureWidget({
         {submitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending…</> : "Get my recommendations"}
       </Button>
       <p className="text-[11px] text-muted-foreground text-center">
-        We only use your details to help with your enquiry. See our <a href="/privacy-policy" className="underline">privacy policy</a>.
+        We only use your details to help with your enquiry. See our <a href="/privacy" className="underline">privacy policy</a>.
       </p>
     </form>
   );

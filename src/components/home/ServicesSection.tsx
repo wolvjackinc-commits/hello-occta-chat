@@ -29,7 +29,7 @@ const ServicesSection = () => {
       subtitle: "Mobile without the mobile drama",
       description: "Unlimited texts, plenty of data, and calls that don't drop mid-sentence. Plan, network and price confirmed in your Contract Summary.",
       price: `Indicative from £${prices.sim}/mo`,
-      link: "/sim-plans",
+      link: "/sim",
       Art: SimArt,
       tile: "bg-white text-black lg:col-span-5",
       art: "w-44 sm:w-52",

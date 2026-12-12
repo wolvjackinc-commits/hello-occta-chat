@@ -361,7 +361,7 @@ export const guides: Guide[] = [
       { question: 'What happens if I use all my data?', answer: 'You can upgrade to a higher data plan at any time, effective from your next billing cycle.' },
     ],
     ctaText: 'View SIM Plans',
-    ctaLink: '/sim-plans',
+    ctaLink: '/sim',
     relatedSlugs: ['cheap-broadband-uk', 'no-contract-broadband-uk'],
   },
   {

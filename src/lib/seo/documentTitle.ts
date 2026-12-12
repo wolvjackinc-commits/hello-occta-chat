@@ -30,12 +30,20 @@ export function buildDocumentTitle(title?: string): string {
   return full;
 }
 
-/** Meta descriptions should stay within the usual snippet length. */
+/**
+ * Meta descriptions should stay within the usual snippet length (160).
+ * When a description is longer, end on the last complete sentence that fits
+ * (if it is long enough to be useful); otherwise cut at a word and add "…",
+ * so search snippets never stop mid-thought without a marker.
+ */
 export function fitMetaDescription(description: string): string {
   const clean = description.replace(/\s+/g, " ").trim();
   if (clean.length <= 160) return clean;
-  let cut = clean.slice(0, 160);
+  const head = clean.slice(0, 161);
+  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
+  if (sentenceEnd >= 100) return clean.slice(0, sentenceEnd + 1);
+  let cut = clean.slice(0, 159);
   const space = cut.lastIndexOf(" ");
   if (space >= 90) cut = cut.slice(0, space);
-  return cut.replace(/[\s,;:.—–-]+$/g, "");
+  return `${cut.replace(/[\s,;:.—–-]+$/g, "")}…`;
 }

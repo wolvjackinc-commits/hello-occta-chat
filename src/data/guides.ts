@@ -45,8 +45,8 @@ export const guides: Guide[] = [
   {
     slug: 'no-contract-broadband-uk',
     title: 'Flex 30 Broadband UK: 30-Day Rolling, No Fixed Minimum Term',
-    metaTitle: 'How Flex 30 broadband works',
-    description: 'Learn how OCCTA Flex 30 works: a 30-day rolling broadband option with no fixed minimum term where available. Exact address-specific price, speed, setup and any applicable network charge are shown before acceptance.',
+    metaTitle: 'No Contract Broadband UK: 30-Day Rolling Explained',
+    description: 'No contract broadband explained: OCCTA Flex 30 is 30-day rolling with no fixed minimum term where available. See notice, exit charges and how to order.',
     keywords: 'Flex 30 broadband UK, rolling monthly broadband UK, flexible broadband, Price Lock 24, broadband eligibility',
     category: 'broadband',
     categoryLabel: 'Broadband',
@@ -55,7 +55,7 @@ export const guides: Guide[] = [
       {
         heading: 'What Is Flex 30 Broadband?',
         paragraphs: [
-          'Flex 30 broadband — sometimes called rolling monthly or flexible broadband — means you pay month to month with no fixed term. You can cancel, upgrade, or downgrade at any time without penalty.',
+          'Flex 30 broadband — sometimes called no contract, rolling monthly or flexible broadband — means you pay month to month with no fixed minimum term. You can leave by giving 30 days’ notice, with no remaining-month Early Termination Charge.',
           'Fixed-term and rolling broadband solve different needs. OCCTA Flex 30 has no fixed minimum term and no remaining-month ETF; a separately valid network cease/migration charge may still apply where lawful, actually incurred and disclosed.',
         ],
       },
@@ -80,7 +80,7 @@ export const guides: Guide[] = [
       {
         heading: 'How to Get Started',
         paragraphs: [
-          'Getting set up is straightforward. Check your postcode on our broadband page, choose a speed tier, and complete your order. Installation typically takes around 7 working days, and your router options available at checkout.',
+          'Getting set up is straightforward. Check your postcode on our broadband page, choose a speed tier, and complete your order. Installation typically takes around 7 working days, and your router options are shown at checkout.',
         ],
       },
     ],
@@ -521,8 +521,8 @@ export const guides: Guide[] = [
   {
     slug: 'broadband-for-students',
     title: 'Best Broadband for Students UK: Flexible-Term Guide',
-    metaTitle: 'Student Broadband UK — Flexible-Term Internet',
-    description: 'Broadband for students and renters: compare Flex 30 with Price Lock 24, understand setup and moving-home terms, and check the actual address before ordering.',
+    metaTitle: 'Student Broadband & Wi-Fi UK: Avoid Long Contracts',
+    description: 'Student broadband and Wi-Fi for shared houses: compare 30-day rolling Flex 30 with 24-month Price Lock 24, check the speed you need and your address first.',
     keywords: 'student broadband, broadband for students, student internet UK, Flex 30 student broadband, university broadband, cheap student broadband',
     category: 'broadband',
     categoryLabel: 'Broadband',

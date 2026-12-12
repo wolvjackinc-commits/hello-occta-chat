@@ -738,6 +738,118 @@ export const seoArticles: SeoArticle[] = [
       { label: "Ofcom: get more from your broadband", url: "https://www.ofcom.org.uk/phones-and-broadband/saving-money/get-more-from-your-broadband" },
     ],
   },
+  {
+    // Refreshed 12 Dec 2026 from the short learnPages explainer: same URL,
+    // now sourced (Ofcom Connected Nations 2026, Openreach) and linked to the
+    // ONT, installation and Digital Home Phone guides.
+    slug: "what-is-fttp",
+    category: "broadband",
+    title: "What Is FTTP Broadband? Full Fibre Explained | OCCTA",
+    metaDescription:
+      "FTTP means fibre-optic cable all the way into your home. See how it differs from FTTC and SOGEA, how many UK homes can get it and how to check your address.",
+    h1: "What is FTTP broadband?",
+    shortAnswer:
+      "FTTP (fibre to the premises), also called full fibre, is broadband delivered over a fibre-optic cable all the way from the exchange to your home, with no copper in the line. Ofcom's Connected Nations 2026 report found it available to 84% of UK homes. It can carry far higher speeds than part-fibre FTTC or SOGEA, but whether you can get it depends on your exact address.",
+    intro:
+      "FTTP, FTTC, SOGEA and full fibre appear on almost every broadband deal. They describe how the connection physically reaches your home, which affects the speeds you can buy, how stable the line is and what equipment you need. Here is what each term means, what changes when you move to full fibre and how to find out what your address can get.",
+    sections: [
+      {
+        heading: "What FTTP means",
+        body:
+          "FTTP stands for fibre to the premises. Ofcom describes it as a fibre-optic connection all the way from the local exchange to the customer's home, and notes it is sometimes called full fibre. Openreach describes its full fibre as having no copper wiring in the line. Inside the home, the fibre ends at a small powered box called an Optical Network Terminal (ONT), and your router connects to the ONT with an Ethernet cable.",
+      },
+      {
+        heading: "FTTP vs FTTC vs SOGEA",
+        body:
+          "FTTC (fibre to the cabinet), sometimes called part fibre, runs fibre to the green street cabinet; Ofcom notes the final connection from the cabinet to the home is usually a copper telephone wire. SOGEA uses the same fibre-and-copper path but is supplied without a traditional phone service on the line; Openreach describes it as similar to FTTC, with speeds up to 80Mbit/s. FTTP replaces that copper section with fibre, which is why it can support much higher speeds: Openreach says download speeds of up to 1,600Mbps are available on its full fibre network, although the speed you get depends on the plan your provider sells.",
+      },
+      {
+        heading: "Is full fibre better than part fibre?",
+        body:
+          "For most households, yes, where it is available. Openreach says full fibre has far fewer faults than copper and is less affected by weather and interference, which helps it deliver a more stable connection with fewer dropouts. It also opens up faster speed tiers. Part fibre can still be enough for light use, but the copper section limits the speeds it can offer. What you actually get depends on the product you choose, your Wi-Fi and your devices, not only the cable.",
+      },
+      {
+        heading: "How many UK homes can get FTTP?",
+        body:
+          "Ofcom's Connected Nations 2026 report, published on 1 December 2026, found full fibre available to 84% of UK homes (25.8 million), up from 78% (23.7 million) a year earlier. Gigabit-capable broadband, a wider measure that also counts some non-fibre networks, reached 90% of homes. Ofcom also found that, for the first time, over half (51%) of households that can get full fibre have signed up for it. Coverage is built street by street, so a neighbour having FTTP does not guarantee your property can get it.",
+      },
+      {
+        heading: "What happens when you move to FTTP",
+        body:
+          "If your property is not yet connected, an engineer usually brings fibre in from a nearby pole or underground duct, fits the ONT inside and connects the router. Openreach's installation guidance notes that drilling may be needed to bring the fibre in, so agree the entry point and a spot near a mains socket. If you rent, check whether you need your landlord's permission for drilling or external cabling before the appointment.",
+      },
+      {
+        heading: "FTTP, your home phone and power cuts",
+        body:
+          "Ofcom says BT plans to retire its old analogue phone network by 31 January 2027, so home phone calls on full fibre are carried over the broadband connection. Ofcom also says digital landlines need mains electricity and will not work in a power cut unless there is a battery backup. If you depend on your landline and have no working mobile or reliable signal, your provider must offer a free backup solution that lasts at least one hour. If anyone in the home uses a telecare alarm or health pendant, tell your provider and the device supplier before you switch.",
+      },
+      {
+        heading: "Do you need full fibre?",
+        body:
+          "It depends on how you use the internet. Households with several people streaming, gaming or on video calls at the same time, people who upload large files, and anyone who wants the most stable line benefit most. A single light user may be fine on part fibre. Our broadband speed guide helps you work out a sensible speed before you compare plans, so you do not pay for more than you need.",
+      },
+      {
+        heading: "FTTP with OCCTA",
+        body:
+          "OCCTA's public broadband speed bands run from up to 80Mbps to up to 1000Mbps, where available. The technology at your address, its estimated speed and your price are shown before you accept, and you can choose Price Lock 24 or the 30-day rolling Flex 30 option where eligible. Digital Home Phone is an add-on that needs an active OCCTA broadband connection. Enter your postcode to see what your address can get.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does FTTP stand for?",
+        answer:
+          "Fibre to the premises. It means the fibre-optic cable runs all the way to your home rather than stopping at the street cabinet. Ofcom notes it is sometimes called full fibre.",
+      },
+      {
+        question: "Is FTTP the same as full fibre?",
+        answer:
+          "Yes. FTTP and full fibre describe the same type of connection. Part-fibre services such as FTTC and SOGEA use fibre to the street cabinet and copper from there to your home, so check which technology a deal uses before you order.",
+      },
+      {
+        question: "Do I need a phone line for FTTP?",
+        answer:
+          "No. FTTP does not use a traditional copper phone line. If you want a home phone, a digital service runs over your broadband; with OCCTA, Digital Home Phone is an add-on that needs an active OCCTA broadband connection and mains power.",
+      },
+      {
+        question: "Will FTTP work in a power cut?",
+        answer:
+          "Not without backup power. The ONT and router need mains electricity, so broadband and any digital home phone stop in a power cut. Most people can use a mobile for emergency calls. If you depend on your landline and have no mobile alternative, Ofcom requires your provider to offer a free backup solution lasting at least one hour.",
+      },
+      {
+        question: "Can I get FTTP at my address?",
+        answer:
+          "Ofcom found full fibre available to 84% of UK homes in its 2026 report, but coverage varies street by street. A postcode check shows which technology and estimated speeds are available for your exact address.",
+      },
+      {
+        question: "How fast is FTTP with OCCTA?",
+        answer:
+          "OCCTA's public speed bands go up to 1000Mbps where available. The exact technology, estimated speed and contract details for your address are confirmed before you accept.",
+      },
+    ],
+    related: [
+      CHECK,
+      BROADBAND,
+      { label: "What is an ONT?", to: "/learn/what-is-an-ont", description: "The box where your fibre ends inside the home." },
+      { label: "FTTP installation: what to expect", to: "/learn/fttp-installation-what-to-expect" },
+      { label: "Fibre vs full fibre explained", to: "/guides/fibre-vs-full-fibre-explained" },
+      { label: "How much broadband speed do I need?", to: "/learn/broadband-speed-guide" },
+      { label: "Digital Home Phone", to: "/landline" },
+    ],
+    keywords:
+      "what is FTTP, FTTP broadband, FTTP meaning, full fibre broadband UK, FTTP vs FTTC, fibre to the premises, SOGEA",
+    authorName: "OCCTA Telecom Team",
+    reviewedBy: "OCCTA Telecom Team",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    sources: [
+      { label: "Ofcom: Connected Nations 2026 — nine in 10 homes can now get gigabit broadband", url: "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/nine-in-10-homes-can-now-get-gigabit-broadband" },
+      { label: "Ofcom communications jargon buster", url: OFCOM_JARGON },
+      { label: "Openreach: Full Fibre broadband", url: "https://www.openreach.com/fibre-broadband/ultrafast-full-fibre-broadband" },
+      { label: "Openreach: All IP programme FAQs", url: "https://www.openreach.com/content/dam/openreach/openreach-dam-files/images/upgrading-the-UK-to-digital-phone-lines/industry/openreach%20ALL%20IP%20FAQs%20v1.7.pdf" },
+      { label: "Openreach: How is Full Fibre installed?", url: OPENREACH_INSTALL },
+      { label: "Ofcom: Your landline is going digital", url: "https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls" },
+    ],
+  },
 ];
 
 export const getSeoArticleBySlug = (slug: string): SeoArticle | undefined =>

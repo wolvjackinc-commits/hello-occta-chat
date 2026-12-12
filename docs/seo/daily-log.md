@@ -130,7 +130,7 @@ last full scan finished 16 hours earlier (277 pages), so no crawl_site today.
 
 ### Changes shipped
 
-Pull request: see the PR link added below once opened. Commits:
+Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/172 (commits below).
 
 1. **Build fix:** package-lock.json synced to vite-plugin-hmr-gate 1.8.3 so
    `npm ci` works again in CI and in the SEO Snapshots workflow.

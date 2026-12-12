@@ -63,29 +63,6 @@ const SWITCH = { label: "How switching works", to: "/switching" };
 export const learnPages: LearnPage[] = [
   /* ─── Broadband basics ─── */
   {
-    slug: "what-is-fttp",
-    category: "broadband",
-    title: "What is FTTP? Full-fibre broadband explained — OCCTA",
-    metaDescription: "FTTP vs FTTC vs SOGEA — what full-fibre broadband actually means in the UK, and how to check what's at your address.",
-    h1: "What is FTTP broadband?",
-    shortAnswer: "FTTP (Fibre-to-the-Premises) is a full-fibre broadband connection that runs a fibre-optic cable all the way into your home. It's faster, more reliable, and future-proof compared to older copper-based FTTC.",
-    intro: "If you're shopping for broadband in the UK, you'll see the terms FTTP, FTTC and SOGEA. They all sound similar but the technology behind them is very different — and it directly affects your speed, reliability and price. Here's a plain-English breakdown.",
-    sections: [
-      { heading: "FTTP — Fibre to the Premises", body: "FTTP runs fibre to the premises rather than relying on the final copper section used by FTTC. Available speeds vary by network and product; use the provider's address-specific information rather than treating one headline figure as universal." },
-      { heading: "FTTC — Fibre to the Cabinet", body: "FTTC runs fibre only as far as the green street cabinet, then copper telephone wire the rest of the way to your house. Speeds top out around 80Mbps and slow down the further you are from the cabinet." },
-      { heading: "SOGEA — Single Order Generic Ethernet Access", body: "SOGEA is FTTC without a landline. Same copper-and-fibre mix, same speeds, but you don't pay for a phone line you don't use. It's Openreach's stepping-stone before FTTP rolls out to every street." },
-      { heading: "Which one can I actually get?", body: "It depends entirely on your postcode. Around 70% of UK premises now have FTTP available; the rest are still on FTTC/SOGEA until Openreach reaches them. Use our free postcode checker to see exactly what's available at your address." },
-    ],
-    faqs: [
-      { question: "Is FTTP better than FTTC?", answer: "Yes — FTTP is significantly faster, more reliable, and has lower latency because there's no copper in the connection. FTTC speeds also degrade with distance from the cabinet; FTTP doesn't." },
-      { question: "Do I need a phone line for FTTP?", answer: "No. FTTP is a pure data connection — there's no analogue phone line involved. If you want a home phone number you can add a Digital Voice service that runs over the fibre." },
-      { question: "Will FTTP work in a power cut?", answer: "The fibre itself is unaffected, but your router needs mains power. Most people use a mobile phone as a backup during outages. If you rely on a landline for medical alarms, ask us about a battery back-up unit." },
-      { question: "How fast is FTTP with OCCTA?", answer: "OCCTA public speed bands run up to 1000Mbps where available. The exact technology, address-specific estimate and contractual speed information are confirmed before acceptance." },
-    ],
-    related: [BROADBAND, CHECK, { label: "Fibre broadband explained", to: "/fibre-broadband" }, { label: "Broadband speed guide", to: "/learn/broadband-speed-guide" }],
-    keywords: "FTTP, full fibre broadband UK, FTTP vs FTTC, what is FTTP, fibre to the premises",
-  },
-  {
     slug: "broadband-speed-guide",
     category: "broadband",
     title: "How much broadband speed do I need? UK guide — OCCTA",

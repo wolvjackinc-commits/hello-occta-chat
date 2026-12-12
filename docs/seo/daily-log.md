@@ -130,7 +130,23 @@ last full scan finished 16 hours earlier (277 pages), so no crawl_site today.
 
 ### Changes shipped
 
-Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/172 (commits below).
+Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/172,
+CI green (npm ci, typecheck, lint, unit tests, production build + prerender +
+seo-check-dist), squash-merged as
+[1a155ee](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/1a155ee8080392f183abecca1e54786c21d7b841).
+The SEO Snapshots workflow then ran successfully for the first time since
+1 Dec and committed
+[bd40d73](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/bd40d73a114a621d77fa0e79b5ce6006a58b321e)
+(345 snapshot files refreshed). Published with Lovable deploy_project
+(deployment 340d93be-b9aa-59b4-a1e2-b491aeceace0).
+
+Verified live after publishing: Rampify scan_page fetched /learn/what-is-fttp
+and /guides/broadband-for-students fresh (HTTP 200, new titles, descriptions
+and canonicals). WebFetch showed the new /guides/no-contract-broadband-uk
+title, description and corrected wording, and the /sim header link on
+/guides/broadband-for-working-from-home. Pages WebFetch had already fetched
+earlier in the run kept returning its cached old copy, so use Rampify
+scan_page to verify pages that were fetched before publishing.
 
 1. **Build fix:** package-lock.json synced to vite-plugin-hmr-gate 1.8.3 so
    `npm ci` works again in CI and in the SEO Snapshots workflow.
@@ -161,7 +177,10 @@ Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/172 (
 
 ### Backlog (next runs)
 
-- Verify the snapshot refresh ran after this merge and the new titles are live.
+- From about 26 Dec, compare CTR with today's baseline (28 days to 9 Dec):
+  /guides/no-contract-broadband-uk 11 clicks / 8,841 impressions;
+  /guides/broadband-for-students 2 / 6,084; /learn/what-is-fttp 2 / 1,645
+  (pos 40.2).
 - /broadband-no-credit-check: #5 for "broadband no credit check" but 0 clicks;
   the title ("Broadband Eligibility & Ordering Requirements") doesn't match the
   search. Needs Saurabh to confirm what checks OCCTA actually runs before the
@@ -188,3 +207,9 @@ Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/172 (
   /sim-plans (not crawled, low priority).
 - Article ideas from queries: broadband with no setup fee / upfront costs
   (check overlap with /broadband-no-upfront-cost first), unlimited data SIM.
+- Authority /learn articles carry their Article, BreadcrumbList and FAQPage
+  JSON-LD twice (once in the head, once in the body); learnPages explainers
+  only once. Find where the second copy comes from and drop it.
+- After the snapshot refresh, 28 descriptions end in "…" (they were longer
+  than 160 characters and have no sentence break that fits). Shorten the
+  source descriptions for the highest-impression ones first.

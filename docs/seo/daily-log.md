@@ -26,6 +26,17 @@ reads this first so work isn't repeated.
   with the HTML prerender and `seo-check-dist`) is the build gate before merging.
 - **Rampify data credits:** 200 total, never topped up. Max 10 a week, only for
   choosing article topics.
+- **Live checks via Rampify scan_page (16 Dec):** scan_page fetches any page on
+  the site fresh, with no WebFetch search-first restriction, and returns status,
+  title, description, schema types and the page text. All 44 rotation pages
+  worked this way. It doesn't fetch files (robots.txt, sitemaps). Delegate the
+  rotation to a subagent so the page text stays out of the main context.
+- **Publishing (16 Dec):** after the SEO Snapshots commit lands, call Lovable
+  get_project and wait until `latest_commit_sha` equals that commit before
+  deploy_project. A deploy started before the sync republishes the old code.
+  Verify with scan_page about 3 minutes after the deploy. If the change still
+  isn't live after about 5 minutes, call deploy_project once more (on 16 Dec
+  one deploy never showed, and the next went live in 3 minutes).
 
 ---
 
@@ -213,3 +224,216 @@ scan_page to verify pages that were fetched before publishing.
 - After the snapshot refresh, 28 descriptions end in "…" (they were longer
   than 160 characters and have no sentence break that fits). Shorten the
   source descriptions for the highest-impression ones first.
+
+---
+
+## 2026-12-16 (Wednesday) — run 2
+
+Reading taken: no runs logged on 13, 14 or 15 Dec, so Monday's crawl and two
+rotation days were missed. Today ran Wednesday's rotation (line % 7 == 2) plus
+the core pages, and started the missed weekly crawl_site after publishing. The
+student guide refresh counts as today's content piece. It lives under /guides,
+not /learn, because a new /learn page would compete with the guide Google
+already ranks for those searches.
+
+### Search Console (Rampify, 28 days to 13 Dec 2026)
+
+- Clicks **73**, impressions **100,161**, average position **34.2**, CTR 0.07%
+  (12 Dec run: 80 / 92,120 / 34.9 for the 28 days to 9 Dec).
+- Weekly impressions are still rising (about 9.8k to 26.9k a week over 90
+  days). Weekly clicks are flat at 12-23.
+- Biggest pages: /guides/cheap-sim-only-deals 24,437 impressions (1 click, pos
+  47.9); /guides/no-contract-broadband-uk 9,228 (10, pos 23.3);
+  /learn/best-sim-only-deals-uk 7,640 (1, pos 29.4); /broadband 7,593 (1, pos
+  36.6); /business 7,513 (0, pos 44.3); /guides/broadband-for-students 6,215
+  (2, pos 18.5); /compare/no-contract-broadband 5,798 (7, pos 33.9).
+- Student queries on page 2 with 0 clicks: "student broadband" 488 (pos 15.6),
+  "student broadband deals" 415 (22.9), "student wifi deals" 357 (18.9),
+  "student wifi" 289 (15.5), "broadband deals for students" 281 (20.4).
+- /broadband-no-credit-check: 1,644 impressions, 3 clicks, pos 9.8 (#5-6 for
+  "broadband no credit check" but 0 clicks from it).
+
+### Impression drops checked
+
+- /business (440 to about 100 a day from 2 Dec): /business/broadband rose
+  from about 57 to 320 a day from 30 Nov. Google moved "business broadband"
+  searches between the two pages. Canonical, robots and snapshot are fine, so
+  this isn't a technical fault. Title split proposed in the consolidation plan.
+- /broadband-without-landline (155 to 14 a day from 8 Nov): "Submitted and
+  indexed", HTTP 200, no on-page issue. A ranking shift, nothing to fix.
+- /learn/broadband-speed-test-uk (9 Oct): the "speed test" query had one 357-
+  impression week and then stopped. Demand moved away; nothing to fix.
+
+### Checks run
+
+- **Rampify get_issues:** 88 (0 critical, 45 warnings, 43 info). Since 12 Dec:
+  33 "crawled - not indexed" (was 28; mostly city pages, plus /contact,
+  /sim, /privacy-policy, /broadband/flex, three /help pages), 8 discovered not
+  indexed, 8 unknown to Google, 23 short descriptions, 9 schema-type
+  suggestions (/help, /blog, /business/industries/*), 1 short title
+  (/legal/occta-care-terms, fixed today), trailing slash not redirected.
+- **Live site, 47 pages:** / and /broadband fetched with WebFetch.
+  /sim-plans returns a head-only shell (product price meta 7.99). /learn and
+  44 rotation pages fetched with Rampify scan_page: all HTTP 200, one H1
+  each, no error pages. robots.txt and sitemap.xml were checked from the
+  deployed source (scan_page doesn't fetch files, and WebFetch refuses URLs
+  that weren't found by a search first).
+- **Live content findings:** /no-contract-broadband-uk (the Flex 30 page)
+  shows "Broadband from £34.99" in its hero and description, but £34.99 is the
+  Price Lock 24 price and Flex 30 starts at £37.99 (PR #175, needs approval).
+  Four city pages said "Is installation free? Yes" and two said "No hidden
+  fees — the price you see is the price you pay" (fixed today). Grammar
+  glitches on 7 city pages (fixed). /30-day-sim-only and /data-only-sim say
+  SIM plans "aren't open for online ordering right now" while headed "Live
+  plans". /guides/what-broadband-speed-do-i-need says full fibre is
+  "symmetric or near-symmetric" (OCCTA Business Fibre 550 is 550/75). No Price
+  Lock 24 called "no contract", no card or phone payment, Care not called
+  insurance, Digital Voice needs broadband and power, speeds say "up to".
+- **Prices seen live (unchanged since 12 Dec):** Price Lock 24 £34.99 /
+  £43.99 / £51.99 / £57.99; Flex 30 £37.99 / £45.99 / £52.99 / £57.99 (up to
+  80 / 330 / 550 / 1000Mbps, the last two where available); Digital Voice from
+  £4.95; SIM "Indicative from £12.00/mo" on the home page but "from £8/mo" on
+  /learn (still open from 12 Dec). Business Fibre 550 from £49.99 ex VAT and
+  Business Gigabit from £59.99 ex VAT (/business/leased-lines); Care £4.99 and
+  £8.99 a month; refer-a-friend £25/£10.
+- **Snapshot audit (342 snapshots, 303 sitemap URLs):** every sitemap URL has a
+  snapshot; no noindex on public pages; one H1 per page; JSON-LD parses;
+  no images missing alt text. Found: 46 descriptions ending in "…"; 12 short
+  help or legal titles; `product:price:amount` 34.99 on 341 pages, from a
+  default in index.html; 39 snapshot pages outside the XML sitemaps (help
+  articles probably covered by the KB sitemap, plus 10 /blog and 8 /guides
+  pages); one internal link to /guides/switching-broadband-provider-uk, which
+  has no route (TOPIC_LINKS key only, to check).
+- **Local build:** not possible again (lockfile resolves from Lovable's
+  mirror; installing from the public npm registry was refused). The PR's CI
+  was the build gate.
+
+### Changes shipped
+
+Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/174.
+CI passed (npm ci, typecheck, lint, 671 unit tests, production build,
+prerender of 342 routes, seo-check-dist on 341 sitemap URLs). Squash-merged as
+[e36f359](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/e36f359405b8bd752857c496a27b1932f7b090be).
+The SEO Snapshots workflow then committed
+[a8112fd](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/a8112fd5509b955f257e09aa00e236af1e815af5)
+(206 snapshot files refreshed).
+
+Follow-up: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/177,
+squash-merged as
+[4945ab8](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/4945ab82341cb957fb332a859898109dfd1dbe9d).
+The refreshed snapshots still had `product:price:amount` 34.99 on 284 pages.
+The home prerender route wrote it into dist/index.html, the SPA shell that
+every other route is rendered from, so #177 removes the price from that route
+only. The SEO Snapshots workflow then committed
+[fce7b36](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/fce7b36583349a60e9482e0999753e4a1458a63d)
+(219 files). Product price meta is now on 98 pages only: the home page,
+/broadband, the keyword landings, the city pages, /no-contract-broadband-uk
+and /landline (4.95).
+
+**Publishing (lesson for future runs):** the first deploy_project call
+(c375890b) ran before Lovable had synced the snapshot commit (Lovable's
+last_edited_at was a minute after the call), so it republished the old code.
+The second (00555199), made once get_project showed latest_commit_sha
+a8112fd5, went live within about 3 minutes. Before deploying, check that
+get_project's latest_commit_sha matches the commit you want. After the #177 snapshot commit synced, deploy d751a04e did not show live
+after about 12 minutes. A fourth call (cbd6c484) went live within about 3
+minutes. If a deploy doesn't show within about 5 minutes, deploy once more.
+
+Verified live with Rampify scan_page after the second deploy: the
+/guides/broadband-for-students refresh (1,865 words on the page, Article +
+FAQPage + BreadcrumbList schema, "Useful pages", "Sources", "Last checked 16
+December 2026"); the /legal/occta-care-terms title and full description; the
+corrected Plymouth "Is installation free?" answer; the home page loads
+normally (HTTP 200, same prices). After the fourth deploy, WebFetch showed no `product:` meta on
+/learn/broadband-comparison-checklist-uk and /compare/occta-vs-ee, and
+`product:price:amount` 4.95 still present on /landline. The new
+/learn/leaving-bt description is live.
+
+1. **Content:** /guides/broadband-for-students (details under Article).
+2. **Descriptions and titles:** complete descriptions instead of "…" on
+   /guides/cheap-sim-only-deals, /business (price wording unchanged),
+   /learn/leaving-bt, /fixed-price-broadband and /legal/occta-care-terms ("Not
+   insurance." was being cut). New search titles for /legal/occta-care-terms
+   (through a `seoTitle` prop, so the on-page heading and terms are unchanged),
+   /help/esim-setup and /help/move-home.
+3. **City pages:** "an Exeter / Edinburgh / Aberdeen / Oxford / Ipswich /
+   Inverness"; "OCCTA serves Stirling and Stirling"; "a price terms" (3).
+   The installation-free claims (Plymouth, Aberdeen, Dundee, Huddersfield) and
+   no-hidden-fees claims (Northampton, Blackpool) now use the wording other
+   city pages already had.
+4. **Product price meta:** removed the site-wide `product:price:amount` 34.99
+   default from index.html, which had put the broadband price on SIM,
+   business, help and legal pages. Product pages still set their own price.
+
+### Waiting for Saurabh
+
+- PR #175 (https://github.com/wolvjackinc-commits/hello-occta-chat/pull/175):
+  the Flex 30 page shows the Flex 30 from-price (£37.99) instead of £34.99.
+- PR #176 (https://github.com/wolvjackinc-commits/hello-occta-chat/pull/176):
+  consolidation plan (no-contract cluster, SIM-only pair, business titles,
+  city pages). Docs only.
+
+### Article
+
+- **Refreshed /guides/broadband-for-students** (same URL; about 400 to about
+  1,600 words, 8 sections, 8 FAQs with FAQPage schema). Targets "student
+  broadband", "student broadband deals", "student wifi (deals)", "broadband
+  for students", "9 month broadband". Sources: Ofcom choosing broadband
+  (speed figures), Ofcom contracts (contract summary), Ofcom social tariffs,
+  Netflix recommended speeds. OCCTA facts checked live today: Flex 30 notice,
+  ETF, cease charges and router return (/guides/no-contract-broadband-uk);
+  Price Lock 24 term (/, /broadband); speed bands and BYO router £0
+  (/broadband); Direct Debit or bank transfer only (/support); nominated
+  contacts (/help/authorised-account-holder); home moves (/help/move-home); go-
+  live email and 18+ at engineer visits (/help/order-to-activation-timeline).
+  Links to /order (address check), /broadband, the speed and mesh guides and
+  two help pages. The search title and description are unchanged from 12 Dec,
+  to keep the CTR baseline. Sitemap lastmod bumped. Guides can now show
+  "Useful pages" and "Sources" lists.
+
+### Rampify data credits
+
+200 of 200 left (none used this week). crawl_site started at about 06:45 UTC (site check 0e5ef319), standing in for the
+missed Monday crawl. It ran against the second deploy, so the product-meta
+follow-up shows from the next scan.
+
+### Backlog (next runs)
+
+- From about 26 Dec, compare CTR with the 12 Dec baselines:
+  /guides/no-contract-broadband-uk 11 / 8,841; /guides/broadband-for-students
+  2 / 6,084 (now refreshed: watch the student queries' positions too);
+  /learn/what-is-fttp 2 / 1,645.
+- On approval of PR #176, implement the chosen sections (content merge,
+  redirects, sitemap, internal links). Section 3 (business titles) is
+  metadata only and can go ahead without approval: /business for "business
+  telecoms", /business/broadband for "business broadband".
+- /broadband-no-credit-check title: still needs Saurabh to say what checks
+  OCCTA runs.
+- SIM from-price: £12.00 (home), £8 (/learn/best-sim-only-deals-uk, in
+  src/data/learnPages.ts), 7.99 (/sim-plans prerender meta). Needs a decision.
+- /guides/what-broadband-speed-do-i-need: thin (250 words); the
+  "symmetric" claim and "It usually isn't — your Wi-Fi is" answer need
+  correcting. Candidate refresh.
+- Thin pages from the rotation: /guides/fibre-vs-full-fibre-explained (277
+  words, 924 impressions, pos 39), /business/bundles (253 words, reads like
+  internal notes), /help/authorised-account-holder, /help/data-and-privacy-requests,
+  /help/parental-controls-and-safety.
+- 41 descriptions still end in "…" (after today's 5): next are
+  /no-contract-broadband-uk (covered by PR #175), /compare/occta-vs-* (4),
+  /care pages (4), /business/industries/* (5), legal pages.
+- Schema types: CollectionPage for /help and /blog, Service for
+  /business/industries/*.
+- City intros: "flexible monthly tie-ins" (Leeds) and "a price that won't
+  change" (Leeds, not true of Flex 30). Wording check across all cities.
+- Authority /learn articles carry their JSON-LD twice (from 12 Dec).
+- /blog/monthly-rolling-vs-long-contracts links to
+  /guides/switching-broadband-provider-uk, which has no route. Find where the
+  blog body is stored first; if it's in the database, use the
+  occta-db-change-check skill.
+- Router-lights guide "crawled - not indexed": differentiate or merge.
+- Trailing-slash duplicates: _redirects is honoured, so test a rule for
+  /broadband/ to /broadband 301 in a separate PR (risk of loops; check hosting
+  first).
+- Article ideas: broadband with no setup fee or upfront costs (check overlap
+  with /broadband-no-upfront-cost), unlimited data SIM (only if SIM ordering
+  reopens).

@@ -39,6 +39,10 @@ export interface Guide {
   ctaText: string;
   ctaLink: string;
   relatedSlugs: string[];
+  /** Internal pages worth reading next (product page, address check, help). */
+  links?: { label: string; to: string }[];
+  /** External sources for the market or regulatory facts the guide states. */
+  sources?: { label: string; url: string }[];
 }
 
 export const guides: Guide[] = [
@@ -92,7 +96,7 @@ export const guides: Guide[] = [
     ],
     ctaText: 'View Broadband Plans',
     ctaLink: '/broadband',
-    relatedSlugs: ['cheap-broadband-uk', 'how-to-switch-broadband'],
+    relatedSlugs: ['cheap-broadband-uk', 'how-to-switch-broadband', 'broadband-for-students'],
   },
   {
     slug: 'cheap-broadband-uk',
@@ -318,7 +322,7 @@ export const guides: Guide[] = [
     slug: 'cheap-sim-only-deals',
     title: 'Cheap SIM Only Deals UK: Best Budget Plans',
     metaTitle: 'Cheap SIM Only Deals UK — Budget Mobile Plans',
-    description: 'Compare OCCTA SIM-only options using the live catalogue. Available networks, 30-day or 24-month term, allowance, VAT-inclusive consumer price, price-adjustment terms and any early-termination treatment are shown before checkout.',
+    description: 'How to find a cheap SIM only deal in the UK: choose the right data, network and term, and check price-rise and exit terms before you buy.',
     keywords: 'SIM only UK, budget SIM deals, mobile plans UK, 30 day SIM, 24 month SIM, SIM eligibility',
     category: 'sim',
     categoryLabel: 'SIM Plans',
@@ -519,56 +523,127 @@ export const guides: Guide[] = [
     relatedSlugs: ['cheap-broadband-uk', 'no-contract-broadband-uk'],
   },
   {
+    // Refreshed 16 Dec 2026 for the growing student queries (student broadband,
+    // student wifi deals, broadband for students): tenancy vs term, speed for a
+    // shared house, account holder, splitting the bill, moving out. Sourced
+    // (Ofcom, Netflix); OCCTA facts checked on the live site the same day.
     slug: 'broadband-for-students',
-    title: 'Best Broadband for Students UK: Flexible-Term Guide',
+    title: 'Student Broadband and Wi-Fi: Getting the Right Deal for a Shared House',
     metaTitle: 'Student Broadband & Wi-Fi UK: Avoid Long Contracts',
     description: 'Student broadband and Wi-Fi for shared houses: compare 30-day rolling Flex 30 with 24-month Price Lock 24, check the speed you need and your address first.',
-    keywords: 'student broadband, broadband for students, student internet UK, Flex 30 student broadband, university broadband, cheap student broadband',
+    keywords: 'student broadband, student broadband deals, student wifi, student wifi deals, broadband for students, student house broadband, 9 month broadband, Flex 30',
     category: 'broadband',
     categoryLabel: 'Broadband',
-    intro: 'Student houses need fast, cheap broadband that can be cancelled when the tenancy ends. Here is how to find the right broadband for your student accommodation without getting locked into a long contract.',
+    intro: 'Most student houses need broadband for one academic year, shared between several people, at an address you may only have seen once before moving in. This guide explains how to match broadband to your tenancy, how much speed a shared house needs, whose name should go on the account, how to split the bill and what to do when you move out.',
     sections: [
       {
-        heading: 'Why Students May Prefer Flexible Broadband',
+        heading: 'The Short Answer',
         paragraphs: [
-          'Most student tenancies last 9-12 months, but big providers want 18-24 month contracts. That means paying for broadband in a house you have already left, or paying expensive exit fees.',
-          'Flex 30 may suit renters who want no fixed minimum term. Moving-home, notice and any applicable network charges still follow the accepted agreement.',
+          'If your tenancy is shorter than your broadband contract, you can end up paying an early termination charge or paying for a house you no longer live in. A 30-day rolling plan avoids that, because you give notice when you are ready to leave.',
+          'Before anyone orders, check what your exact address can get, choose a speed for the number of people sharing, agree in writing who pays what, and set a reminder to give notice before you move out.',
         ],
       },
       {
-        heading: 'What to Look for in Student Broadband',
-        paragraphs: ['Here are the key features for student broadband:'],
+        heading: 'Match the Broadband to Your Tenancy',
+        paragraphs: [
+          'Student tenancies often run for an academic year or a fixed 12 months, while many broadband deals have an 18 or 24-month minimum term. Compare the total you would pay for the months you will actually live there, including any exit charge, rather than the monthly price alone.',
+          'OCCTA offers two options. Flex 30, where available, is 30-day rolling with no fixed minimum term and no remaining-month early termination charge; normal notice is 30 days. Price Lock 24 has a 24-month minimum term with the monthly price fixed for that term, and an early termination charge may apply if you leave during it. With either, separately valid network cease or migration charges may apply where lawful, actually incurred and disclosed.',
+          'Ofcom says providers must give you a short written contract summary before you agree, covering the charges, how long the contract lasts and how to cancel. Read it before you order: it is the quickest way to compare two deals like for like.',
+          'Questions worth asking any provider before you sign:',
+        ],
         bullets: [
-          'Flex 30 — rolling monthly is essential for student tenancies',
-          'Any identity, credit or eligibility checks depend on the selected service and current ordering process. The order journey explains what applies before you commit.',
-          'Enough speed for a shared house (100Mbps+ for 3-4 people)',
-          'Unlimited data for streaming, gaming, and studying',
-          'Easy setup with a Bring your own router for £0, or choose a router at checkout',
-          'Affordable — keep the monthly bill low',
+          'How long is the minimum term, and how much notice do I give?',
+          'What would I pay in total if I left after 10 months?',
+          'Is there a setup, installation or router charge at this address?',
+          'Can the monthly price change during the term?',
+          'Is there a charge when the line is ended or moved?',
         ],
       },
       {
-        heading: 'How Much Speed Do Students Need?',
+        heading: 'Check What Your Student House Can Get',
         paragraphs: [
-          'For a solo student, 36Mbps is fine. For a shared house with 3-4 people streaming, gaming, and on video calls, aim for 100-300Mbps. Our recommendation: get the fastest affordable plan so no one has to argue about bandwidth.',
+          'Availability and speed vary from one address to the next, even on the same street, so a deal advertised for your city may not be available at your house. Use an address checker before agreeing anything with your housemates. Ofcom also runs a free checker that shows the types of broadband and the fastest speeds available at an address.',
+          'If the house already has a working line from the previous tenants, getting connected is usually simpler. If it needs a new line or an engineer visit, tell your landlord or letting agent early: an adult aged 18 or over must be there for the engineer, and new cabling or drilling may need the landlord’s permission.',
+          'Many halls of residence and purpose-built student blocks include Wi-Fi in the rent. Check with the accommodation office before ordering your own broadband for a room there.',
         ],
       },
       {
-        heading: 'OCCTA for Students',
+        heading: 'How Much Speed Does a Shared House Need?',
         paragraphs: [
-          'OCCTA Price Lock 24 headline pricing starts from £34.99/mo and Flex 30 is priced separately where offered. Setup and address availability are confirmed before acceptance. Flex 30 normally uses 30 days’ notice; moving-home and any applicable network charges follow the accepted 2026.10.1 terms.',
+          'Ofcom’s guide to choosing broadband suggests about 10Mbit/s for an HD video call, about 30Mbit/s for one person streaming in Ultra HD and around 300Mbit/s for several people streaming Ultra HD at once. Netflix recommends 5Mbps or more for each Full HD stream and 15Mbps or more for each 4K stream.',
+          'OCCTA broadband comes in four speed bands: Essential up to 80Mbps, Superfast up to 330Mbps, and Ultrafast up to 550Mbps and Gigabit up to 1000Mbps where available. The speed you can get depends on your address, and we confirm the estimate for it before you accept.',
+          'Plan for the busiest hour of the evening, when everyone is online at once, rather than an average across the day. As a rough guide:',
+        ],
+        bullets: [
+          '1–2 people, mostly streaming and coursework: an entry-level fibre plan such as up to 80Mbps is usually enough.',
+          '3–4 people streaming, on video calls and gaming at the same time: up to 330Mbps leaves room for everyone.',
+          '5 or more people, or lots of gaming and large downloads: consider up to 550Mbps or up to 1000Mbps where available.',
+        ],
+      },
+      {
+        heading: 'Getting Wi-Fi to Every Room',
+        paragraphs: [
+          'In a big shared house, slow Wi-Fi is often about coverage rather than the broadband line itself. A router tucked behind the TV in a downstairs corner may struggle to reach a top-floor bedroom.',
+        ],
+        bullets: [
+          'Put the router somewhere central and off the floor, away from thick walls, mirrors and the microwave.',
+          'Use an Ethernet cable for a desktop PC or games console near the router.',
+          'In larger houses, mesh Wi-Fi uses several units to spread the signal more evenly.',
+          'With OCCTA you can bring your own router for £0 or choose one at checkout.',
+        ],
+      },
+      {
+        heading: 'Whose Name Goes on the Account?',
+        paragraphs: [
+          'One person is the account holder. They agree to the contract, the payment comes from their bank account and they are responsible for the bill, so choose someone everyone trusts who will live in the house for the whole tenancy.',
+          'OCCTA takes payment by Direct Debit or bank transfer only, not by card or over the phone.',
+          'If a housemate needs to deal with us for the account holder, for example while they are away, the account holder can nominate them by raising a ticket or emailing us from the account’s email address with the person’s name and how they will contact us. The account holder can remove them at any time.',
+        ],
+      },
+      {
+        heading: 'Splitting the Bill Without Falling Out',
+        paragraphs: [
+          'Agree the details before anyone orders: who is on the account, how much each person pays, the date they pay it and what happens if someone moves out early. Put it in the house group chat or a shared note so nobody has to remember.',
+          'The simplest set-up is for each housemate to pay their share to the account holder by standing order a few days before the bill is collected. Divide the monthly price by the number of people sharing: a £40 bill shared four ways is £10 each. Remember to split any one-off setup or router charge too.',
+        ],
+      },
+      {
+        heading: 'Moving Out, Summer and Next Year',
+        paragraphs: [
+          'On Flex 30, give 30 days’ notice so the service ends around the time you hand back the keys. If you are keeping the house over the summer you can carry on paying monthly; if everyone is leaving, giving notice early in the final month avoids paying for an empty house.',
+          'Return the router if your agreement asks you to. On OCCTA Flex 30, the router should be returned if you cancel within the first 12 months.',
+          'Moving to another house next year? Tell us your new address and move date as early as you can, ideally a month ahead and at least two weeks, so we can check what the new address can get. If the service can move without a new line, ONT, installation or extra equipment, there is no home-move fee; if network work is needed, we tell you the charge before anything is ordered.',
         ],
       },
     ],
     faqs: [
-      { question: 'Are there eligibility checks for student broadband?', answer: 'Any identity, credit or eligibility checks depend on the selected service and current ordering process. The order journey explains what applies before you commit.' },
-      { question: 'Can I cancel when I move out?', answer: 'Flex 30 normally uses 30 days’ notice and has no remaining-month ETF. Price Lock 24 may have an ETF during the minimum term. Moving-home and any separately valid network charges follow the accepted agreement.' },
-      { question: 'How many people can share one broadband connection?', answer: 'With 100Mbps, 3-4 people can comfortably stream, game, and browse. For larger houses, choose 300Mbps+.' },
-      { question: 'How long does installation take?', answer: 'Usually 7 working days from placing your order.' },
+      { question: 'Can I get broadband for 9 or 10 months?', answer: 'You don’t need a contract that matches your tenancy exactly. A 30-day rolling plan such as OCCTA Flex 30 has no fixed minimum term: you give 30 days’ notice when you are ready to leave, with no remaining-month early termination charge. Separately valid network cease or migration charges may apply where lawful, actually incurred and disclosed.' },
+      { question: 'Is there a student discount on broadband?', answer: 'Offers change, so compare the total cost over the months you will live there, including any exit charge, rather than a headline discount. If someone in the house claims Universal Credit or certain other benefits, Ofcom lists cheaper social tariffs; the person claiming must be the main person on the contract.' },
+      { question: 'Do students need a credit check for broadband?', answer: 'Any identity, credit or eligibility checks depend on the service you choose and the current ordering process. The OCCTA order journey explains what applies before you commit.' },
+      { question: 'Who should be the account holder in a shared house?', answer: 'Someone who will live there for the whole tenancy and whom everyone trusts, because the payment comes from their bank account and they are responsible for the bill. Agree in writing how and when everyone else pays their share.' },
+      { question: 'How much broadband speed does a student house need?', answer: 'Ofcom suggests about 10Mbit/s for an HD video call and around 300Mbit/s for several people streaming Ultra HD at once. For three or four people, up to 330Mbps usually leaves room for everyone at the busiest time. Check what your address can get first.' },
+      { question: 'Can we keep the broadband over the summer?', answer: 'Yes. On Flex 30 you keep paying monthly for as long as you want the service, and give 30 days’ notice when you are ready to leave.' },
+      { question: 'Can I cancel when I move out?', answer: 'Yes. Flex 30 normally needs 30 days’ notice and has no remaining-month early termination charge. Price Lock 24 has a 24-month minimum term, and an early termination charge may apply if you leave during it. Separately valid network charges may apply to either.' },
+      { question: 'How do I set up student broadband?', answer: 'Check the address, agree who will be the account holder, then order and choose whether to bring your own router or pick one at checkout. Once the network accepts the order, we confirm the go-live date by email. If an engineer is needed, an adult aged 18 or over must be at the property.' },
     ],
+    dateModified: '2026-12-16',
     ctaText: 'View Student-Friendly Plans',
     ctaLink: '/broadband',
-    relatedSlugs: ['cheap-broadband-uk', 'no-contract-broadband-uk'],
+    relatedSlugs: ['broadband-for-renters', 'no-contract-broadband-uk', 'how-to-switch-broadband'],
+    links: [
+      { label: 'Check broadband at your address', to: '/order' },
+      { label: 'OCCTA broadband plans and prices', to: '/broadband' },
+      { label: 'How much broadband speed do I need?', to: '/learn/broadband-speed-guide' },
+      { label: 'Mesh Wi-Fi: the guide', to: '/learn/mesh-wifi-guide' },
+      { label: 'Letting someone manage your account', to: '/help/authorised-account-holder' },
+      { label: 'Moving home with OCCTA', to: '/help/move-home' },
+    ],
+    sources: [
+      { label: 'Ofcom: Choose the right broadband for your needs', url: 'https://www.ofcom.org.uk/phones-and-broadband/saving-money/choosing-broadband' },
+      { label: 'Ofcom: Contracts (contract summary before you agree)', url: 'https://www.ofcom.org.uk/make-a-complaint/complain-about-mobile-phone-or-internet-services/contracts' },
+      { label: 'Ofcom: Social tariffs', url: 'https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs' },
+      { label: 'Netflix Help Centre: recommended internet speeds', url: 'https://help.netflix.com/en/node/306' },
+    ],
   },
   {
     slug: 'how-to-get-broadband-with-bad-credit',

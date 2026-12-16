@@ -314,8 +314,8 @@ const routes: RouteSEO[] = [
   },
   {
     path: "/guides/cheap-sim-only-deals",
-    title: "Cheap SIM Only Deals UK — Budget Mobile Plans | OCCTA - Cheap UK Broadband & SIM",
-    description: "Compare current OCCTA SIM-only options using the live catalogue. Network, allowance, term, price and applicable charges vary by tariff.",
+    title: "Cheap SIM Only Deals UK — Budget Mobile Plans | OCCTA",
+    description: "How to find a cheap SIM only deal in the UK: choose the right data, network and term, and check price-rise and exit terms before you buy.",
     canonical: "/guides/cheap-sim-only-deals",
     keywords: "cheap SIM only UK, budget SIM deals, cheap mobile plans, SIM only Flex 30, best SIM deals UK",
     jsonLd: [localBusinessSchema],
@@ -403,7 +403,7 @@ const routes: RouteSEO[] = [
   {
     path: "/fixed-price-broadband",
     title: "Fixed-Price Broadband UK — Price Lock 24 | OCCTA",
-    description: "Price Lock 24 has a 24-month minimum term and no scheduled CPI-, RPI-, inflation-linked or percentage-based rise on the recurring residential broadband subscription under contract version 2026.10.1.",
+    description: "Price Lock 24: a 24-month minimum term with no scheduled CPI-, RPI-, inflation-linked or percentage rise on residential broadband (contract v2026.10.1).",
     canonical: "/fixed-price-broadband",
     keywords: "fixed price broadband UK, broadband no price rise, price lock broadband, no mid contract price rise broadband",
     price: "34.99",
@@ -489,7 +489,7 @@ const routes: RouteSEO[] = [
     { slug: "router-buying-guide", title: "Router buying guide UK — what to look for in 2026", desc: "How to buy a broadband router in the UK: Wi-Fi 6, mesh support, ports and compatibility with OCCTA and other Openreach ISPs.", kw: "router buying guide UK, best broadband router 2026, Wi-Fi 6 router, bring your own router broadband" },
     { slug: "mesh-wifi-guide", title: "Mesh Wi-Fi UK guide — cover every room properly", desc: "Mesh Wi-Fi vs extenders vs powerline: how to blanket your UK home in fast, reliable Wi-Fi.", kw: "mesh WiFi UK, best mesh WiFi 2026, mesh vs extender, whole home WiFi UK" },
     { slug: "how-to-switch-broadband", title: "How to switch broadband in the UK (One Touch Switch)", desc: "How to switch broadband providers in the UK using the One Touch Switch process. What happens, how long it takes, and how to avoid downtime.", kw: "how to switch broadband UK, one touch switch, changing broadband providers, switch ISP UK" },
-    { slug: "leaving-bt", title: "Leaving BT Broadband — how to switch away", desc: "Thinking of leaving BT? Learn how switching works, what to check about existing-provider charges, and how to compare an OCCTA address-specific offer.", kw: "leaving BT broadband, how to cancel BT, switch from BT, BT broadband alternative" },
+    { slug: "leaving-bt", title: "Leaving BT Broadband — how to switch away", desc: "Thinking of leaving BT? See how One Touch Switch works, what to check about any BT leaving charges and how to compare an OCCTA offer for your address.", kw: "leaving BT broadband, how to cancel BT, switch from BT, BT broadband alternative" },
     { slug: "leaving-sky", title: "Leaving Sky Broadband — how to switch away", desc: "How to leave Sky Broadband: One Touch Switch, exit fees, keeping Sky TV, and finding a cheaper Openreach provider.", kw: "leaving Sky broadband, cancel Sky broadband, switch from Sky, Sky alternative UK" },
     { slug: "leaving-virgin", title: "Leaving Virgin Media — switch to Openreach fibre", desc: "How to leave Virgin Media broadband: exit fees, cable-to-fibre switch, keeping your number, and finding a cheaper Openreach alternative.", kw: "leaving Virgin Media, cancel Virgin broadband, switch from Virgin to fibre, Virgin alternative" },
     { slug: "leaving-talktalk", title: "Leaving TalkTalk — how to switch away", desc: "Leaving TalkTalk broadband: how switching works, what to check about existing-provider charges, and how to compare an OCCTA address-specific offer.", kw: "leaving TalkTalk, cancel TalkTalk broadband, switch from TalkTalk, TalkTalk alternative" },
@@ -556,8 +556,8 @@ const routes: RouteSEO[] = [
   },
   {
     path: "/guides/broadband-for-students",
-    title: "Student Broadband UK — Flexible Broadband | OCCTA",
-    description: "Broadband for students: compare Flex 30 with Price Lock 24 and review the accepted moving-home, setup, notice and termination terms before ordering.",
+    title: "Student Broadband & Wi-Fi UK: Avoid Long Contracts | OCCTA",
+    description: "Student broadband and Wi-Fi for shared houses: compare 30-day rolling Flex 30 with 24-month Price Lock 24, check the speed you need and your address first.",
     canonical: "/guides/broadband-for-students",
     keywords: "student broadband, broadband for students, student internet UK, Flex 30 student broadband",
     jsonLd: [localBusinessSchema],
@@ -743,11 +743,17 @@ function injectSEO(template: string, route: RouteSEO): string {
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
   );
 
-  // ── Price meta ──
+  // ── Price meta (only on routes that sell the priced product) ──
   if (route.price) {
-    html = html.replace(
+    html = upsert(
+      html,
       /<meta property="product:price:amount" content="[^"]*" ?\/?>/,
       `<meta property="product:price:amount" content="${route.price}" />`
+    );
+    html = upsert(
+      html,
+      /<meta property="product:price:currency" content="[^"]*" ?\/?>/,
+      `<meta property="product:price:currency" content="GBP" />`
     );
   }
 

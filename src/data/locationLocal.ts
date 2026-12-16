@@ -152,11 +152,11 @@ export const locationLocal: Record<string, LocationLocal> = {
     areas: ["Old Town", "New Town", "Leith", "Stockbridge", "Morningside", "Marchmont"],
     postcodes: ["EH1", "EH2", "EH3", "EH4", "EH6", "EH8"],
     nearby: ["Musselburgh", "Dalkeith", "Livingston"],
-    guidance: "Include the stair and flat. Musselburgh is a nearby town, not an EH1 result. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not a Edinburgh-only offer. If you are actually in Musselburgh, Dalkeith, Livingston, run the checker on that address rather than assuming this Edinburgh page answers it.",
+    guidance: "Include the stair and flat. Musselburgh is a nearby town, not an EH1 result. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not an Edinburgh-only offer. If you are actually in Musselburgh, Dalkeith, Livingston, run the checker on that address rather than assuming this Edinburgh page answers it.",
     faqs: [
       { question: "Which parts of Edinburgh is this page meant for?", answer: "It is written around Old Town, New Town, Leith, Stockbridge and districts such as EH1, EH2, EH3, EH4. Those names tell you the geography. They do not confirm that a particular building can take a particular product." },
       { question: "I live in Old Town. How do Price Lock 24 and Flex 30 apply?", answer: "Both are national OCCTA options, offered only where the address is eligible. Price Lock 24 is a 24-month minimum term. Flex 30 is 30-day rolling with no fixed minimum term. In Old Town you still need the checker, because eligibility is address-specific and the term, price, setup and any router charge are shown before you accept." },
-      { question: "What if my address is in Musselburgh rather than Edinburgh?", answer: "Musselburgh is nearby, but it is not automatically the same check as New Town or EH2. Enter the full Musselburgh address in the availability checker. OCCTA will not treat a Edinburgh page as proof that Musselburgh can take the same technology." },
+      { question: "What if my address is in Musselburgh rather than Edinburgh?", answer: "Musselburgh is nearby, but it is not automatically the same check as New Town or EH2. Enter the full Musselburgh address in the availability checker. OCCTA will not treat an Edinburgh page as proof that Musselburgh can take the same technology." },
     ],
   },
   cardiff: {
@@ -295,11 +295,11 @@ export const locationLocal: Record<string, LocationLocal> = {
     areas: ["City centre", "Rosemount", "Old Aberdeen", "Ferryhill", "Torry", "Mannofield"],
     postcodes: ["AB10", "AB11", "AB15", "AB24"],
     nearby: ["Westhill", "Portlethen", "Stonehaven"],
-    guidance: "Westhill and Portlethen are nearby. Do not reuse an AB10 result for them. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not a Aberdeen-only offer. If you are actually in Westhill, Portlethen, Stonehaven, run the checker on that address rather than assuming this Aberdeen page answers it.",
+    guidance: "Westhill and Portlethen are nearby. Do not reuse an AB10 result for them. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not an Aberdeen-only offer. If you are actually in Westhill, Portlethen, Stonehaven, run the checker on that address rather than assuming this Aberdeen page answers it.",
     faqs: [
       { question: "Which parts of Aberdeen is this page meant for?", answer: "It is written around City centre, Rosemount, Old Aberdeen, Ferryhill and districts such as AB10, AB11, AB15, AB24. Those names tell you the geography. They do not confirm that a particular building can take a particular product." },
       { question: "I live in City centre. How do Price Lock 24 and Flex 30 apply?", answer: "Both are national OCCTA options, offered only where the address is eligible. Price Lock 24 is a 24-month minimum term. Flex 30 is 30-day rolling with no fixed minimum term. In City centre you still need the checker, because eligibility is address-specific and the term, price, setup and any router charge are shown before you accept." },
-      { question: "What if my address is in Westhill rather than Aberdeen?", answer: "Westhill is nearby, but it is not automatically the same check as Rosemount or AB11. Enter the full Westhill address in the availability checker. OCCTA will not treat a Aberdeen page as proof that Westhill can take the same technology." },
+      { question: "What if my address is in Westhill rather than Aberdeen?", answer: "Westhill is nearby, but it is not automatically the same check as Rosemount or AB11. Enter the full Westhill address in the availability checker. OCCTA will not treat an Aberdeen page as proof that Westhill can take the same technology." },
     ],
   },
   reading: {
@@ -438,11 +438,11 @@ export const locationLocal: Record<string, LocationLocal> = {
     areas: ["City centre", "St Leonards", "Heavitree", "Pennsylvania", "Exwick"],
     postcodes: ["EX1", "EX2", "EX4"],
     nearby: ["Exmouth", "Crediton", "Topsham", "Newton Abbot"],
-    guidance: "Topsham is often grouped with Exeter and still has its own addresses. Exmouth is a different town. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not a Exeter-only offer. If you are actually in Exmouth, Crediton, Topsham, run the checker on that address rather than assuming this Exeter page answers it.",
+    guidance: "Topsham is often grouped with Exeter and still has its own addresses. Exmouth is a different town. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not an Exeter-only offer. If you are actually in Exmouth, Crediton, Topsham, run the checker on that address rather than assuming this Exeter page answers it.",
     faqs: [
       { question: "Which parts of Exeter is this page meant for?", answer: "It is written around City centre, St Leonards, Heavitree, Pennsylvania and districts such as EX1, EX2, EX4. Those names tell you the geography. They do not confirm that a particular building can take a particular product." },
       { question: "I live in City centre. How do Price Lock 24 and Flex 30 apply?", answer: "Both are national OCCTA options, offered only where the address is eligible. Price Lock 24 is a 24-month minimum term. Flex 30 is 30-day rolling with no fixed minimum term. In City centre you still need the checker, because eligibility is address-specific and the term, price, setup and any router charge are shown before you accept." },
-      { question: "What if my address is in Exmouth rather than Exeter?", answer: "Exmouth is nearby, but it is not automatically the same check as St Leonards or EX2. Enter the full Exmouth address in the availability checker. OCCTA will not treat a Exeter page as proof that Exmouth can take the same technology." },
+      { question: "What if my address is in Exmouth rather than Exeter?", answer: "Exmouth is nearby, but it is not automatically the same check as St Leonards or EX2. Enter the full Exmouth address in the availability checker. OCCTA will not treat an Exeter page as proof that Exmouth can take the same technology." },
     ],
   },
   cambridge: {
@@ -464,11 +464,11 @@ export const locationLocal: Record<string, LocationLocal> = {
     areas: ["City centre", "Jericho", "Cowley", "Headington", "Summertown", "Iffley"],
     postcodes: ["OX1", "OX2", "OX3", "OX4"],
     nearby: ["Abingdon", "Witney", "Bicester", "Didcot"],
-    guidance: "Abingdon and Bicester are nearby towns. Didcot is further down the line and needs its own check. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not a Oxford-only offer. If you are actually in Abingdon, Witney, Bicester, run the checker on that address rather than assuming this Oxford page answers it.",
+    guidance: "Abingdon and Bicester are nearby towns. Didcot is further down the line and needs its own check. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not an Oxford-only offer. If you are actually in Abingdon, Witney, Bicester, run the checker on that address rather than assuming this Oxford page answers it.",
     faqs: [
       { question: "Which parts of Oxford is this page meant for?", answer: "It is written around City centre, Jericho, Cowley, Headington and districts such as OX1, OX2, OX3, OX4. Those names tell you the geography. They do not confirm that a particular building can take a particular product." },
       { question: "I live in City centre. How do Price Lock 24 and Flex 30 apply?", answer: "Both are national OCCTA options, offered only where the address is eligible. Price Lock 24 is a 24-month minimum term. Flex 30 is 30-day rolling with no fixed minimum term. In City centre you still need the checker, because eligibility is address-specific and the term, price, setup and any router charge are shown before you accept." },
-      { question: "What if my address is in Abingdon rather than Oxford?", answer: "Abingdon is nearby, but it is not automatically the same check as Jericho or OX2. Enter the full Abingdon address in the availability checker. OCCTA will not treat a Oxford page as proof that Abingdon can take the same technology." },
+      { question: "What if my address is in Abingdon rather than Oxford?", answer: "Abingdon is nearby, but it is not automatically the same check as Jericho or OX2. Enter the full Abingdon address in the availability checker. OCCTA will not treat an Oxford page as proof that Abingdon can take the same technology." },
     ],
   },
   bath: {
@@ -542,11 +542,11 @@ export const locationLocal: Record<string, LocationLocal> = {
     areas: ["Town centre", "California", "Rushmere", "Chantry", "Stoke"],
     postcodes: ["IP1", "IP2", "IP3", "IP4"],
     nearby: ["Felixstowe", "Stowmarket", "Woodbridge", "Colchester"],
-    guidance: "Felixstowe and Woodbridge are nearby Suffolk towns. Colchester is over the county boundary. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not a Ipswich-only offer. If you are actually in Felixstowe, Stowmarket, Woodbridge, run the checker on that address rather than assuming this Ipswich page answers it.",
+    guidance: "Felixstowe and Woodbridge are nearby Suffolk towns. Colchester is over the county boundary. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not an Ipswich-only offer. If you are actually in Felixstowe, Stowmarket, Woodbridge, run the checker on that address rather than assuming this Ipswich page answers it.",
     faqs: [
       { question: "Which parts of Ipswich is this page meant for?", answer: "It is written around Town centre, California, Rushmere, Chantry and districts such as IP1, IP2, IP3, IP4. Those names tell you the geography. They do not confirm that a particular building can take a particular product." },
       { question: "I live in Town centre. How do Price Lock 24 and Flex 30 apply?", answer: "Both are national OCCTA options, offered only where the address is eligible. Price Lock 24 is a 24-month minimum term. Flex 30 is 30-day rolling with no fixed minimum term. In Town centre you still need the checker, because eligibility is address-specific and the term, price, setup and any router charge are shown before you accept." },
-      { question: "What if my address is in Felixstowe rather than Ipswich?", answer: "Felixstowe is nearby, but it is not automatically the same check as California or IP2. Enter the full Felixstowe address in the availability checker. OCCTA will not treat a Ipswich page as proof that Felixstowe can take the same technology." },
+      { question: "What if my address is in Felixstowe rather than Ipswich?", answer: "Felixstowe is nearby, but it is not automatically the same check as California or IP2. Enter the full Felixstowe address in the availability checker. OCCTA will not treat an Ipswich page as proof that Felixstowe can take the same technology." },
     ],
   },
   peterborough: {
@@ -1101,11 +1101,11 @@ export const locationLocal: Record<string, LocationLocal> = {
     areas: ["City centre", "Crown", "Hilton", "Culloden", "Smithton", "Merkinch"],
     postcodes: ["IV1", "IV2", "IV3"],
     nearby: ["Nairn", "Dingwall", "Beauly"],
-    guidance: "Enter the full house or flat number, because homes on the same Inverness street can differ. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not a Inverness-only offer. If you are actually in Nairn, Dingwall, Beauly, run the checker on that address rather than assuming this Inverness page answers it.",
+    guidance: "Enter the full house or flat number, because homes on the same Inverness street can differ. Public speed bands go up to 1000Mbps only where that product is available, and the from-price of £34.99 a month is the national Price Lock 24 headline, not an Inverness-only offer. If you are actually in Nairn, Dingwall, Beauly, run the checker on that address rather than assuming this Inverness page answers it.",
     faqs: [
       { question: "Which parts of Inverness is this page meant for?", answer: "It is written around City centre, Crown, Hilton, Culloden and districts such as IV1, IV2, IV3. Those names tell you the geography. They do not confirm that a particular building can take a particular product." },
       { question: "I live in Crown. How do Price Lock 24 and Flex 30 apply?", answer: "Both are national OCCTA options, offered only where the address is eligible. Price Lock 24 is a 24-month minimum term. Flex 30 is 30-day rolling with no fixed minimum term. In Crown you still need the checker, because eligibility is address-specific and the term, price, setup and any router charge are shown before you accept." },
-      { question: "What if my address is in Nairn rather than Inverness?", answer: "Nairn is nearby, but it is not automatically the same check as Hilton or IV2. Enter the full Nairn address in the availability checker. OCCTA will not treat a Inverness page as proof that Nairn can take the same technology." },
+      { question: "What if my address is in Nairn rather than Inverness?", answer: "Nairn is nearby, but it is not automatically the same check as Hilton or IV2. Enter the full Nairn address in the availability checker. OCCTA will not treat an Inverness page as proof that Nairn can take the same technology." },
     ],
   },
   "stirling": {

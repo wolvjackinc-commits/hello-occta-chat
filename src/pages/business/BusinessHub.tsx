@@ -23,7 +23,7 @@ const BusinessHub = () => (
   <Layout>
     <SEO
       title="Business Broadband, VoIP & SIM — UK"
-      description="Business broadband from £34.99 ex VAT (£41.99 inc VAT), plus hosted VoIP and business SIM options. Address-led quoting, transparent VAT and final service terms confirmed before order."
+      description="Business broadband from £34.99 ex VAT (£41.99 inc VAT), plus hosted VoIP and business SIM. Quotes are based on your address and confirmed before you order."
       canonical="/business"
       keywords="business broadband UK, hosted VoIP UK, business SIM, SIP trunks UK, small business telecom, leased line UK"
     />

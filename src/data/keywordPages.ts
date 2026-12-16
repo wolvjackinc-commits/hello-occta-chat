@@ -43,7 +43,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "fixed-price-broadband",
     metaTitle: "Fixed-Price Broadband UK — Price Lock 24 | OCCTA",
-    metaDescription: "OCCTA Price Lock 24 has a 24-month minimum term and no scheduled CPI-, RPI-, inflation-linked or percentage-based rise on the recurring residential broadband subscription under contract version 2026.10.1.",
+    metaDescription: "Price Lock 24: a 24-month minimum term with no scheduled CPI-, RPI-, inflation-linked or percentage rise on residential broadband (contract v2026.10.1).",
     keywords: "fixed price broadband UK, broadband no price rise, price lock broadband, no mid contract price rise broadband, fixed broadband price",
     heroTitle: "FIXED-PRICE BROADBAND",
     heroHighlight: "PRICE LOCK 24",

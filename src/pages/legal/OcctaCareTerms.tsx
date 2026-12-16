@@ -5,7 +5,8 @@ export default function OcctaCareTerms() {
   return (
     <LegalPage
       title="OCCTA Care terms"
-      description="Terms for OCCTA Care, OCCTA's home tech support subscription: plans and prices, Direct Debit, cooling-off, cancelling any time, reminders, price changes, missed payments and complaints. Not insurance."
+      seoTitle="OCCTA Care Terms: Home Tech Support Subscription"
+      description="Terms for OCCTA Care, our home tech support subscription: plans, prices, Direct Debit, cooling-off, cancelling, price changes and complaints. Not insurance."
       canonical="/legal/occta-care-terms"
       lastUpdated={CARE_TERMS_EFFECTIVE}
     >

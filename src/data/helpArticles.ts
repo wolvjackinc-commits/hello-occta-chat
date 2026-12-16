@@ -401,7 +401,7 @@ export const helpArticles: HelpArticle[] = [
   {
     slug: "esim-setup",
     title: "Setting Up an eSIM",
-    metaTitle: "eSIM Setup — OCCTA Help",
+    metaTitle: "eSIM Setup: Install Your OCCTA eSIM — OCCTA Help",
     description: "Check if your phone supports eSIM, install your OCCTA eSIM with a QR code, and what to do when you change phones.",
     keywords: "esim setup uk, install esim qr code, esim iphone android",
     category: "Mobile & SIM",
@@ -777,7 +777,7 @@ export const helpArticles: HelpArticle[] = [
   {
     slug: "move-home",
     title: "Moving Home With OCCTA",
-    metaTitle: "Moving Home — OCCTA Help",
+    metaTitle: "Moving Home: Take Your Broadband With You — OCCTA Help",
     description: "How to take your OCCTA broadband and Digital Voice with you when you move home: notice, charges and what happens if we can't serve the new address.",
     keywords: "moving home broadband uk, transfer broadband new address",
     category: "Moving & Switching",

@@ -118,7 +118,9 @@ const routes: RouteSEO[] = [
     canonical: "/",
     keywords:
       "cheap broadband UK, Flex 30 broadband, cancel Flex 30 with the applicable notice broadband, affordable internet UK, 5G SIM options, cheap SIM deals UK, budget broadband 2025, fibre broadband Flex 30, unlimited broadband UK, OCCTA broadband",
-    price: "34.99",
+    // No price here: this route writes dist/index.html, the SPA shell every
+    // other route is rendered from, so a price would leak onto SIM, help and
+    // business pages. The home page sets its own price through the SEO component.
     jsonLd: globalSchemas,
   },
   {

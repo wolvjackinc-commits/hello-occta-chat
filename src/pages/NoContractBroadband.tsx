@@ -18,6 +18,7 @@ import { SEO, JsonLd, createFAQSchema, createOfferSchema } from "@/components/se
 import PostcodeChecker from "@/components/home/PostcodeChecker";
 import { AvailabilityProvider } from "@/contexts/AvailabilityContext";
 import { getFromPrices } from "@/lib/pricing/engine";
+import { CHARGED_PRICES } from "@/lib/pricing/chargedPrices";
 
 const trustBadges = [
   { icon: Shield, text: "Flex 30 · No Fixed Minimum Term" },
@@ -74,11 +75,14 @@ const NoContractBroadband = () => {
   const { isAppMode } = useAppMode();
   const LayoutComponent = isAppMode ? AppLayout : Layout;
   const prices = getFromPrices();
+  // This page sells Flex 30, so its from-price is the cheapest Flex 30 band
+  // (Essential), not the Price Lock 24 headline that getFromPrices() returns.
+  const flex30From = Math.min(...Object.values(CHARGED_PRICES).map((p) => p.flex30)).toFixed(2);
   const faqSchema = createFAQSchema(faqs.slice(0, 6));
   const offerSchema = createOfferSchema({
     name: "Flex 30 Broadband",
     description: "Flex 30 broadband with no fixed minimum term where available. Exact pricing, speed information, setup and any applicable network charges are shown before acceptance.",
-    price: prices.broadband,
+    price: flex30From,
     url: "/no-contract-broadband-uk",
     category: "Broadband",
   });
@@ -88,11 +92,11 @@ const NoContractBroadband = () => {
       <LayoutComponent>
         <SEO
           title="Flex 30 Broadband UK: 30-Day Rolling, No Fixed Minimum Term"
-          description={`Flex 30 broadband is a 30-day rolling option with no fixed minimum term where available. Broadband from £${prices.broadband}/mo; exact charges, speeds and availability are confirmed before acceptance.`}
+          description={`Flex 30 broadband is a 30-day rolling option with no fixed minimum term where available. Flex 30 from £${flex30From}/mo; exact charges, speeds and availability are confirmed before acceptance.`}
           canonical="/no-contract-broadband-uk"
           keywords="Flex 30 broadband UK, rolling monthly broadband UK, flexible broadband, 30-day rolling broadband, Price Lock 24, OCCTA broadband"
           type="article"
-          price={prices.broadband}
+          price={flex30From}
         />
         <JsonLd data={offerSchema} />
         <JsonLd data={faqSchema} />
@@ -109,8 +113,8 @@ const NoContractBroadband = () => {
               <span className="block text-primary">Flex 30. Rolling Monthly.</span>
             </HeroTitle>
             <p className="mt-6 max-w-2xl text-xl font-semibold text-white/80">
-              Broadband from{" "}
-              <span className="text-primary">£{prices.broadband}/month</span>, with
+              Flex 30 from{" "}
+              <span className="text-primary">£{flex30From}/month</span>, with
               clear term, notice and charge information before acceptance.
             </p>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/65">

@@ -77,7 +77,7 @@ positions 40–60.
 
 ## 4. City pages (for later)
 
-About 25 /broadband-<city> pages are "Crawled – currently not indexed". They share one template, which Google treats as near-duplicate. Options: keep only cities with real local differences and redirect the rest to /broadband, or strengthen each page with genuinely local information. This needs a decision on which cities matter commercially.
+At least 19 /broadband-<city> pages are "Crawled – currently not indexed" in Search Console. They share one template, which Google treats as near-duplicate. Options: keep only cities with real local differences and redirect the rest to /broadband, or strengthen each page with genuinely local information. This needs a decision on which cities matter commercially.
 
 ## How to approve
 

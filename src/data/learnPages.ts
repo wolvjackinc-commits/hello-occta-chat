@@ -208,7 +208,7 @@ export const learnPages: LearnPage[] = [
     slug: "leaving-bt",
     category: "switching",
     title: "Leaving BT Broadband — how to switch away — OCCTA",
-    metaDescription: "Thinking of leaving BT? Here is how One Touch Switch works, what to check about your existing provider’s charges, and how to compare an OCCTA address-specific offer.",
+    metaDescription: "Thinking of leaving BT? See how One Touch Switch works, what to check about any BT leaving charges and how to compare an OCCTA offer for your address.",
     h1: "Leaving BT Broadband",
     shortAnswer: "Where One Touch Switch applies, you normally contact the gaining provider rather than separately cancelling the service being switched. Your existing provider supplies the required switching information, including any applicable leaving charges.",
     intro: "BT's prices have crept up every year while their contracts have got longer. If you're out of your minimum term (or willing to pay the exit fee), leaving is straightforward. Here's the process.",

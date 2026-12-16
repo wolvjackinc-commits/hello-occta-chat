@@ -160,6 +160,53 @@ const GuidePage = () => {
                   </section>
                 </Reveal>
               ))}
+
+              {guide.links && guide.links.length > 0 && (
+                <section aria-labelledby="guide-useful-pages" className="border-t-[3px] border-foreground pt-6 pb-10">
+                  <h2 id="guide-useful-pages" className="font-display text-2xl uppercase leading-none text-foreground md:text-3xl">
+                    Useful pages
+                  </h2>
+                  <ul className="mt-4 space-y-2">
+                    {guide.links.map((link) => (
+                      <li key={link.to} className="flex items-start gap-3 text-foreground/80">
+                        <span className="mt-2 h-2 w-2 flex-shrink-0 bg-foreground" />
+                        <Link to={link.to} className="font-medium text-foreground underline underline-offset-4 hover:text-foreground/70">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {guide.sources && guide.sources.length > 0 && (
+                <section aria-labelledby="guide-sources" className="border-t-[3px] border-foreground pt-6">
+                  <h2 id="guide-sources" className="font-display text-2xl uppercase leading-none text-foreground md:text-3xl">
+                    Sources
+                  </h2>
+                  <ul className="mt-4 space-y-2 text-sm">
+                    {guide.sources.map((source) => (
+                      <li key={source.url}>
+                        <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-foreground/75 underline underline-offset-4 hover:text-foreground">
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  {guide.dateModified && (
+                    <p className="mt-4 text-sm text-foreground/60">
+                      Last checked{" "}
+                      {new Date(`${guide.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "UTC",
+                      })}
+                      .
+                    </p>
+                  )}
+                </section>
+              )}
             </div>
           </div>
         </BrandSection>

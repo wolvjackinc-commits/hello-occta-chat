@@ -23,20 +23,22 @@ const POLICIES = [
 
 interface Props {
   title: string;
+  /** Search-result title when the on-page heading is too short to describe the page. */
+  seoTitle?: string;
   description: string;
   canonical: string;
   lastUpdated: string;
   children: ReactNode;
 }
 
-export default function LegalPage({ title, description, canonical, lastUpdated, children }: Props) {
+export default function LegalPage({ title, seoTitle, description, canonical, lastUpdated, children }: Props) {
   useEffect(() => {
     logClientEvent({ event_type: "legal_view", title, source_module: "legal" });
   }, [title]);
 
   return (
     <Layout>
-      <SEO title={title} description={description} canonical={canonical} />
+      <SEO title={seoTitle ?? title} description={description} canonical={canonical} />
       <article>
         <PosterStage>
           <PosterBreadcrumb items={[{ label: "Home", to: "/" }, { label: "Legal" }, { label: title }]} />

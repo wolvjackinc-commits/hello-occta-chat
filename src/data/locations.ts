@@ -162,7 +162,7 @@ export const locations: Location[] = [
     slug: "newcastle",
     city: "Newcastle",
     region: "Tyne and Wear",
-    intro: "Affordable broadband in Newcastle upon Tyne with flexible monthly options available. OCCTA delivers fibre internet across Tyne and Wear with public speed bands up to 1000Mbps where available, Bring your own router for £0, or choose a router at checkout, and a price terms shown for the selected contract.",
+    intro: "Affordable broadband in Newcastle upon Tyne with flexible monthly options available. OCCTA delivers fibre internet across Tyne and Wear with public speed bands up to 1000Mbps where available, Bring your own router for £0, or choose a router at checkout, and price terms shown for the selected contract.",
     metaDescription: "OCCTA broadband in Newcastle. Price Lock 24 and Flex 30 are available where eligible. Exact address-specific technology, speeds, setup and charges are confirmed before acceptance.",
     faqs: [
       { question: "Can I get OCCTA in Newcastle?", answer: "Yes \u2014 OCCTA covers Newcastle and Tyne and Wear via the access network available at the address. Check your postcode for availability." },
@@ -215,7 +215,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Plymouth?", answer: "Yes \u2014 OCCTA covers Plymouth and Devon via the access network available at the address." },
       { question: "What speeds are available in Plymouth?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is installation free?", answer: "Yes \u2014 standard setup and router options available at checkout." },
+      { question: "Is installation free?", answer: "Setup and router treatment depend on the selected order. £0 setup may be available on eligible orders; any installation, equipment or engineer charge is shown before acceptance." },
     ],
   },
   {
@@ -270,12 +270,12 @@ export const locations: Location[] = [
     slug: "aberdeen",
     city: "Aberdeen",
     region: "Scotland",
-    intro: "Fast broadband in Aberdeen with flexible monthly options available. OCCTA serves Scotland with fibre public speed bands up to 1000Mbps where available, Setup from £0 where available, and a price terms shown for the selected contract.",
+    intro: "Fast broadband in Aberdeen with flexible monthly options available. OCCTA serves Scotland with fibre public speed bands up to 1000Mbps where available, Setup from £0 where available, and price terms shown for the selected contract.",
     metaDescription: "OCCTA broadband in Aberdeen. Price Lock 24 and Flex 30 are available where eligible. Exact address-specific technology, speeds, setup and charges are confirmed before acceptance.",
     faqs: [
       { question: "Is OCCTA available in Aberdeen?", answer: "Yes \u2014 OCCTA covers Aberdeen via the Openreach fibre network." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is installation free?", answer: "Yes \u2014 standard setup and router options available at checkout." },
+      { question: "Is installation free?", answer: "Setup and router treatment depend on the selected order. £0 setup may be available on eligible orders; any installation, equipment or engineer charge is shown before acceptance." },
     ],
   },
   {
@@ -359,7 +359,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Northampton?", answer: "Yes \u2014 OCCTA covers Northampton via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Are there hidden fees?", answer: "No \u2014 the price you see is the price you pay." },
+      { question: "Are there hidden fees?", answer: "All monthly and one-off charges that apply to the order are shown before acceptance. Price Lock 24 and Flex 30 have different term and termination treatment." },
     ],
   },
   {
@@ -371,7 +371,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Is OCCTA available in Dundee?", answer: "Yes \u2014 OCCTA covers Dundee via the access network available at the address." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is installation free?", answer: "Yes \u2014 standard setup and router options available at checkout." },
+      { question: "Is installation free?", answer: "Setup and router treatment depend on the selected order. £0 setup may be available on eligible orders; any installation, equipment or engineer charge is shown before acceptance." },
     ],
   },
   {
@@ -474,7 +474,7 @@ export const locations: Location[] = [
     slug: "bolton",
     city: "Bolton",
     region: "Greater Manchester",
-    intro: "Affordable broadband in Bolton with flexible monthly options available. OCCTA serves Greater Manchester with fibre public speed bands up to 1000Mbps where available and a price terms shown for the selected contract.",
+    intro: "Affordable broadband in Bolton with flexible monthly options available. OCCTA serves Greater Manchester with fibre public speed bands up to 1000Mbps where available and price terms shown for the selected contract.",
     metaDescription: "OCCTA broadband in Bolton. Price Lock 24 and Flex 30 are available where eligible. Exact address-specific technology, speeds, setup and charges are confirmed before acceptance.",
     faqs: [
       { question: "Can I get OCCTA in Bolton?", answer: "Yes \u2014 OCCTA covers Bolton and Greater Manchester via the access network available at the address." },
@@ -491,7 +491,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Is OCCTA available in Blackpool?", answer: "Yes \u2014 OCCTA covers Blackpool via the access network available at the address." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Are there hidden fees?", answer: "No \u2014 the price you see is the price you pay." },
+      { question: "Are there hidden fees?", answer: "All monthly and one-off charges that apply to the order are shown before acceptance. Price Lock 24 and Flex 30 have different term and termination treatment." },
     ],
   },
   {
@@ -527,7 +527,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Huddersfield?", answer: "Yes \u2014 OCCTA covers Huddersfield and West Yorkshire via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is installation free?", answer: "Yes \u2014 standard setup and router options available at checkout." },
+      { question: "Is installation free?", answer: "Setup and router treatment depend on the selected order. £0 setup may be available on eligible orders; any installation, equipment or engineer charge is shown before acceptance." },
     ],
   },
   {
@@ -1029,7 +1029,7 @@ export const locations: Location[] = [
     intro: "Broadband with Flex 30 and Price Lock 24 options in Stirling. OCCTA delivers fibre and full fibre internet across Stirling with public speed bands up to 1000Mbps where available, and contract-specific pricing shown before acceptance.",
     metaDescription: "OCCTA broadband in Stirling. Price Lock 24 and Flex 30 are available where eligible. Exact address-specific technology, speeds, setup and charges are confirmed before acceptance.",
     faqs: [
-      { question: "Is OCCTA available in Stirling?", answer: "OCCTA serves Stirling and Stirling via the access network available at each address. Check your postcode to see the speeds and prices for your home." },
+      { question: "Is OCCTA available in Stirling?", answer: "OCCTA serves Stirling and the surrounding area via the access network available at each address. Check your postcode to see the speeds and prices for your home." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
       { question: "Do I need a contract?", answer: "Not necessarily. Flex 30 is 30-day rolling with no fixed minimum term where eligible. Price Lock 24 has a 24-month minimum term. Your exact term, price, speed and charges are confirmed before acceptance." },
     ],

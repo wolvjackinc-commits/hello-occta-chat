@@ -79,7 +79,7 @@ const About = () => {
     <Layout>
       <SEO
         title="About OCCTA - UK Broadband, Digital Voice & SIM Provider"
-        description="OCCTA LIMITED is a UK telecoms provider based in Huddersfield, supplying home and business broadband, Digital Voice and SIM-only plans with Contract Summary-first pricing and no inflation-linked price rises."
+        description="OCCTA LIMITED is a Huddersfield-based UK provider of home and business broadband, Digital Voice and SIM-only plans, with Contract Summary-first pricing."
         canonical="/about"
         keywords="OCCTA, about OCCTA, UK telecom company, Huddersfield broadband provider, no CPI price rises, honest broadband, UK internet provider"
       />

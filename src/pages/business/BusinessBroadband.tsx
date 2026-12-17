@@ -22,7 +22,7 @@ const steps = [
 const BusinessBroadbandPage = () => (
   <Layout>
     <SEO
-      title="Business broadband for UK companies"
+      title="Business Broadband UK: Fibre & Full Fibre Quotes"
       description="Business broadband from £34.99/mo ex VAT (£41.99 inc VAT). Address-led quotes for SoGEA and full fibre, with network, setup and care confirmed before order."
       canonical="/business/broadband"
       keywords="business broadband UK, business fibre broadband, sogea business, gigabit business broadband, leased line UK, static IP broadband"

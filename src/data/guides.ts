@@ -369,55 +369,136 @@ export const guides: Guide[] = [
     relatedSlugs: ['cheap-broadband-uk', 'no-contract-broadband-uk'],
   },
   {
+    // Refreshed 17 Dec 2026 by the daily SEO job for the growing "gaming
+    // broadband" / "broadband for gaming" searches: ping, jitter and packet
+    // loss, cloud gaming, streaming upload, Wi-Fi, NAT and testing. Market facts
+    // are sourced below; OCCTA facts were checked on the live site the same day
+    // (/broadband, /broadband-for-gaming, /legal/network-management).
     slug: 'broadband-for-gaming',
     title: 'Best Broadband for Gaming UK: What You Need',
     metaTitle: 'Best Broadband for Gaming UK — Low Latency Guide',
-    description: 'Find the best broadband for gaming in the UK. Learn what speeds, latency, and connection types you need for lag-free online gaming.',
-    keywords: 'broadband for gaming, gaming broadband UK, best internet for gaming, low latency broadband, gaming internet, fast broadband gaming',
+    description: 'What broadband do you need for gaming? Ping, download and upload speeds and Wi-Fi explained, with figures from Ofcom, Xbox, PlayStation and Twitch.',
+    keywords: 'broadband for gaming, gaming broadband, best broadband for gaming UK, broadband for gamers, best internet for gaming, low latency broadband, good ping for gaming, cloud gaming broadband',
     category: 'broadband',
     categoryLabel: 'Broadband',
-    intro: 'Online gaming demands more from your broadband than casual browsing. Low latency, consistent speeds, and unlimited data are essential. Here is what you need to know to choose the right broadband for gaming.',
+    intro: 'Online games send surprisingly little data while you play. What decides whether a match feels smooth is latency (ping), how steady the connection is and your home Wi-Fi. Download speed matters most for installing games and updates and for everyone else using the connection at the same time, and upload speed matters if you stream. This guide explains what to look for, with figures from Ofcom, the console makers and Twitch, and how to check what your address can get.',
     sections: [
       {
-        heading: 'Speed vs Latency: What Matters More?',
+        heading: 'The Short Answer',
         paragraphs: [
-          'Many gamers focus on download speed, but latency (ping) is more important for online gaming. Latency is the time it takes for data to travel between your device and the game server. Lower ping means more responsive gameplay.',
-          'Fibre broadband typically offers the lowest latency. FTTP (full fibre) connections can deliver ping times under 10ms, while older ADSL connections often exceed 30ms.',
+          'For most players, the best broadband for gaming is a stable, low-latency connection with enough download speed for the whole household, used over an Ethernet cable rather than Wi-Fi where possible. Full fibre usually has the lowest latency, but your router, your Wi-Fi and the distance to the game server matter as much as the package you buy.',
         ],
-      },
-      {
-        heading: 'What Speed Do You Need?',
-        paragraphs: ['Here is a rough guide based on your gaming habits:'],
         bullets: [
-          'Casual online gaming (Fortnite, Minecraft): 10-30Mbps is sufficient',
-          'Competitive gaming (CS2, Valorant, Rocket League): 50Mbps+ recommended',
-          'Streaming while gaming (Twitch, YouTube): 150Mbps+ recommended',
-          'Household with multiple gamers: 300-500Mbps+',
-          'Downloading large games (50-100GB): Faster speeds save hours',
+          'Ping: under 50ms is a sensible target. Ofcom notes that some online gaming apps need a response time below 50ms.',
+          'Download: playing online needs little bandwidth, but cloud gaming needs around 13–20Mbps per stream, and big game downloads finish sooner on faster plans.',
+          'Upload: matters if you stream to Twitch or YouTube. Twitch suggests about 6Mbps for 1080p at 60 frames per second.',
+          'Connection: plug in by Ethernet if you can; otherwise use 5GHz Wi-Fi close to the router.',
         ],
       },
       {
-        heading: 'Wired vs Wireless',
+        heading: 'Ping, Jitter and Packet Loss Explained',
         paragraphs: [
-          'For the best gaming experience, use an Ethernet cable directly from your router. Wi-Fi adds latency and can be unstable. If you must use Wi-Fi, connect to the 5GHz band and stay close to your router.',
+          'Ping (latency) is the time data takes to reach the game server and come back, measured in milliseconds (ms). Lower is better: it is the delay between pressing a button and the server reacting.',
+          'Jitter is how much ping varies from moment to moment. A connection that swings between 15ms and 80ms can feel worse than one that sits steadily at 30ms. Packet loss means some data never arrives, which shows up as rubber-banding, players jumping around or being disconnected.',
+          'In Ofcom’s measurements of UK home broadband (March 2023), full fibre packages had the lowest latency, with median figures of 4.9ms to 7.3ms. Part-fibre (FTTC) packages were higher, at up to 12.5ms, and older ADSL2+ lines averaged around 24ms. These figures describe the broadband line itself. The ping you see in a game also depends on how far away that game’s server is, so a server in another country will always add delay.',
         ],
       },
       {
-        heading: 'OCCTA for Gaming',
+        heading: 'How Much Download Speed Do You Need for Gaming?',
         paragraphs: [
-          'OCCTA offers public broadband speed bands up to 1000Mbps where available. The address-specific technology, speed information and applicable usage terms are confirmed before acceptance. OCCTA offers Price Lock 24 and Flex 30 where available. Any plan change is subject to the terms and eligibility shown before you agree it.',
+          'Playing an online match uses far less bandwidth than streaming video, so a modest connection can play most games. Speed starts to matter in three situations: cloud gaming, downloading games and updates, and other people using the connection while you play.',
+        ],
+        bullets: [
+          'Cloud gaming: Xbox recommends at least 20Mbps for Xbox Cloud Gaming. For cloud streaming on PlayStation Portal, PlayStation lists 5Mbps as the minimum to start a session, 7Mbps for 720p and 13Mbps for 1080p.',
+          'A busy household: Which? suggests 50–100Mbps for a home with 4K video streaming on one or two devices, online gaming and a few smart devices.',
+          'Game downloads: a big game can be around 50GB. At the top of each OCCTA speed band, simple maths gives roughly 1 hour 23 minutes at 80Mbps, 20 minutes at 330Mbps, 12 minutes at 550Mbps and under 7 minutes at 1000Mbps. Real downloads are usually slower, because they also depend on the game’s download servers, your Wi-Fi and your console or PC.',
+        ],
+      },
+      {
+        heading: 'Upload Speed: Streaming, Voice Chat and Clips',
+        paragraphs: [
+          'Upload speed is what you send: your game inputs, voice chat and any live stream or clip you upload. Gameplay and chat use little, but live streaming uses a lot. Twitch’s broadcasting guidelines suggest a bitrate of about 6,000kbps (6Mbps) for 1080p at 60 frames per second and about 4,500kbps for 720p at 60. Leave headroom above that for the game itself, voice chat and anyone else in the house.',
+          'Full fibre usually uploads much faster than part-fibre lines, which Which? notes makes gaming and sharing online easier. On most home full-fibre plans, though, upload is still well below download: for example, Openreach’s older 220Mbps and 330Mbps full-fibre tiers uploaded at 20Mbps and 30Mbps. If you stream, check the upload estimate for your address before you order.',
+        ],
+      },
+      {
+        heading: 'Full Fibre or Part Fibre for Gaming?',
+        paragraphs: [
+          'Full fibre (FTTP) runs fibre all the way to your home. Part fibre (FTTC) uses fibre to the street cabinet and copper for the last stretch. Full fibre had the lowest latency in Ofcom’s tests and offers higher speeds in both directions, so it is the better choice for gaming where it is available.',
+          'A well set-up part-fibre connection can still game well. The latency gap in Ofcom’s figures is a few milliseconds, which is small compared with the delay a weak Wi-Fi signal or a distant server can add.',
+          'An address check shows which technology your home can get before you order. OCCTA’s Ultrafast (up to 550Mbps) and Gigabit (up to 1000Mbps) speed bands run on full fibre, where available.',
+        ],
+      },
+      {
+        heading: 'Wired vs Wi-Fi: Fix the Home Network First',
+        paragraphs: [
+          'Wi-Fi is a common cause of lag at home. Walls, distance, neighbouring networks and other devices can all add delay and make ping jump around. A wired Ethernet connection avoids most of that: Xbox recommends wired Ethernet for cloud gaming and, if you use Wi-Fi, connecting to the 5GHz band rather than 2.4GHz.',
+        ],
+        bullets: [
+          'Plug the console or PC into the router with an Ethernet cable if you can.',
+          'If the router is in another room, powerline adapters or a mesh system with a wired link between units can help.',
+          'On Wi-Fi, use the 5GHz band and keep the router out in the open, away from other electronics.',
+          'Pause big downloads, cloud backups and 4K streams on other devices during important matches.',
+        ],
+      },
+      {
+        heading: 'Router, NAT Type and Static IP',
+        paragraphs: [
+          'Consoles report a NAT type, such as open, moderate or strict (Type 1 to 3 on PlayStation). A strict NAT can stop voice chat or matchmaking with some players. Turning on UPnP in your router settings, or forwarding the ports your console maker lists, usually fixes it. Run your console’s network test first to see where you stand.',
+          'With OCCTA you can bring your own compatible router for £0 or choose a router option during your order, so a compatible gaming router you already own can stay. Most players do not need a static IP address; it is mainly useful if you host your own game server. OCCTA lists static IP as available on selected services.',
+        ],
+      },
+      {
+        heading: 'How to Test Your Connection for Gaming',
+        paragraphs: ['A few simple checks tell you whether the problem is your broadband, your Wi-Fi or the game:'],
+        bullets: [
+          'Run a speed test on a device plugged in by Ethernet, then again over Wi-Fi where you play, to see how much the Wi-Fi costs you.',
+          'Look at ping and jitter as well as download speed, and test in the evening, when networks are busiest.',
+          'Use your console’s own network test to check NAT type and packet loss.',
+          'If your wired speed is regularly well below the estimate in your contract, contact your provider.',
+        ],
+      },
+      {
+        heading: 'OCCTA Broadband for Gaming',
+        paragraphs: [
+          'OCCTA has four speed bands: Essential (up to 80Mbps), Superfast (up to 330Mbps), Ultrafast (up to 550Mbps) and Gigabit (up to 1000Mbps), with Ultrafast and Gigabit on full fibre where available. Your Contract Summary shows the address-specific speed estimate and, where available, a minimum guaranteed speed before you accept.',
+          'You can choose Price Lock 24, which has a 24-month minimum term, or Flex 30, which is 30-day rolling with no fixed minimum term and normally 30 days’ notice, where eligible. Current prices for each band are on the broadband page.',
+          'Standard residential broadband has no monthly data cap unless your order says otherwise. OCCTA does not intentionally block, slow down or prioritise lawful applications for commercial reasons, but may use reasonable, temporary network management, for example against security threats or exceptional congestion. There is no separate guarantee for latency, jitter or packet loss unless your order says so, but material quality faults are investigated with the network.',
         ],
       },
     ],
     faqs: [
-      { question: 'Is fibre broadband better for gaming?', answer: 'Yes. Fibre delivers lower latency and more consistent speeds than ADSL or mobile broadband.' },
-      { question: 'Does OCCTA throttle gaming traffic?', answer: 'No. We do not throttle, shape, or prioritise any traffic. All usage is treated equally.' },
-      { question: 'What is a good ping for gaming?', answer: 'Under 20ms is excellent. Under 50ms is good. Over 100ms will cause noticeable lag in fast-paced games.' },
-      { question: 'Can I game and stream at the same time?', answer: 'Yes, but you will need at least 150Mbps to do both comfortably without quality drops.' },
+      { question: 'What is a good ping for gaming?', answer: 'Lower is better. Under 50ms is a sensible target: Ofcom notes that some online gaming apps need a response time below 50ms. Fast-paced shooters and fighting games feel best with the lowest ping you can get, while turn-based and casual games are far more forgiving. The distance to the game server affects ping as much as your broadband does.' },
+      { question: 'How many Mbps do I need for gaming?', answer: 'Playing online needs little bandwidth. Cloud gaming needs more: Xbox recommends at least 20Mbps for Xbox Cloud Gaming, and PlayStation lists 13Mbps for 1080p cloud streaming on PlayStation Portal. Plan for the whole household too: Which? suggests 50–100Mbps for a home with 4K streaming on one or two devices plus online gaming.' },
+      { question: 'Is full fibre better for gaming?', answer: 'Usually, yes. Full fibre had the lowest latency in Ofcom’s measurements and uploads faster than part-fibre lines. Your Wi-Fi, router and the game server still matter, so plug in by Ethernet where you can.' },
+      { question: 'Does Wi-Fi cause lag in games?', answer: 'It can. Wi-Fi adds a little delay and can make ping jump around, especially through walls or on the 2.4GHz band. A wired Ethernet connection is the most reliable option, and Xbox recommends it for cloud gaming.' },
+      { question: 'What upload speed do I need to stream on Twitch?', answer: 'Twitch’s guidelines suggest a bitrate of about 6Mbps for 1080p at 60 frames per second and about 4.5Mbps for 720p at 60. Your upload speed needs to be comfortably above the bitrate you choose, to leave room for the game, voice chat and others in your home.' },
+      { question: 'Does OCCTA throttle gaming traffic?', answer: 'OCCTA does not intentionally block, slow down or prioritise lawful applications, services or content for commercial reasons, and standard residential broadband has no monthly data cap unless your order says otherwise. Reasonable, temporary network management may apply, for example against security threats or exceptional congestion. Our traffic management policy has the details.' },
+      { question: 'Do I need a static IP for gaming?', answer: 'Most players do not. A static IP is mainly useful if you host your own game server or need remote access to a device at home. OCCTA lists static IP as available on selected services, so ask before you order if you need one.' },
+      { question: 'Can I get gaming broadband without a long contract?', answer: 'Yes, where eligible. OCCTA Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days’ notice. Price Lock 24 has a 24-month minimum term and usually a lower monthly price for the same speed band.' },
     ],
+    dateModified: '2026-12-17',
     ctaText: 'View Broadband Plans',
     ctaLink: '/broadband',
-    relatedSlugs: ['cheap-broadband-uk', 'no-contract-broadband-uk'],
+    relatedSlugs: ['what-broadband-speed-do-i-need', 'broadband-for-working-from-home', 'no-contract-broadband-uk'],
+    links: [
+      { label: 'Check broadband at your address', to: '/order' },
+      { label: 'OCCTA broadband plans and prices', to: '/broadband' },
+      { label: 'Gaming broadband at OCCTA', to: '/broadband-for-gaming' },
+      { label: 'Full fibre broadband', to: '/full-fibre-broadband' },
+      { label: 'Mesh Wi-Fi: the guide', to: '/learn/mesh-wifi-guide' },
+      { label: 'Slow Wi-Fi fixes', to: '/help/slow-wifi-fix' },
+      { label: 'How to test your broadband speed properly', to: '/help/how-to-test-broadband-speed-correctly' },
+      { label: 'Traffic management and network policy', to: '/legal/network-management' },
+    ],
+    sources: [
+      { label: 'Ofcom: UK Home Broadband Performance (March 2023 data)', url: 'https://www.ofcom.org.uk/__data/assets/pdf_file/0032/267926/march-23-home-broadband-performance.pdf' },
+      { label: 'Which?: What broadband speed do I need?', url: 'https://www.which.co.uk/reviews/broadband/article/what-broadband-speed-do-i-need-aRxZX0q3jekp' },
+      { label: 'Xbox Wire: Getting started with Xbox Cloud Gaming', url: 'https://news.xbox.com/en-us/2025/12/19/getting-started-with-xbox-cloud-gaming/' },
+      { label: 'PlayStation Support: Cloud streaming on PlayStation Portal', url: 'https://www.playstation.com/en-us/support/subscriptions/psportal-cloud-game-streaming/' },
+      { label: 'Twitch Help: Broadcasting guidelines', url: 'https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US' },
+      { label: 'ISPreview: Openreach to withdraw some legacy FTTP speed tiers', url: 'https://www.ispreview.co.uk/index.php/2024/12/openreach-to-withdraw-some-legacy-uk-fttp-broadband-speed-tiers.html' },
+    ],
   },
   {
     slug: 'broadband-for-working-from-home',
@@ -450,7 +531,7 @@ export const guides: Guide[] = [
       {
         heading: 'Upload Speed Matters',
         paragraphs: [
-          'Most providers advertise download speeds but say little about uploads. For video calls, screen sharing, and cloud file syncing, upload speed is crucial. FTTP (full fibre) connections offer symmetrical or near-symmetrical speeds, making them ideal for remote work.',
+          'Most providers advertise download speeds but say little about uploads. For video calls, screen sharing, and cloud file syncing, upload speed is crucial. FTTP (full fibre) connections usually upload much faster than part-fibre (FTTC) lines, although on most home plans the upload speed is still lower than the download speed, so check the upload estimate for your address before you order.',
         ],
       },
       {
@@ -711,11 +792,11 @@ export const guides: Guide[] = [
     sections: [
       { heading: 'The rough rule', paragraphs: ['Allow about 25 Mbps per heavy user (4K streaming, video calls, online gaming). Add 5 Mbps per light user (browsing, music, social).'] },
       { heading: 'By household', paragraphs: [''], bullets: ['1–2 people, light use: 36 Mbps is plenty.', '2–4 people, mixed use: 100–150 Mbps hits the sweet spot.', '4+ people or serious WFH/gaming: 300–500 Mbps.', 'Smart home, multiple 4K TVs, content creators: gigabit.'] },
-      { heading: 'Upload speed matters too', paragraphs: ['If you do video calls, livestream, or back up to the cloud, upload speed is what stutters first. Full-fibre plans solve this — they\u2019re symmetric or near-symmetric.'] },
+      { heading: 'Upload speed matters too', paragraphs: ['If you do video calls, livestream, or back up to the cloud, upload speed is what stutters first. Full-fibre plans usually upload much faster than part-fibre lines, though on most home plans upload is still lower than download, so check the upload estimate for your address.'] },
     ],
     faqs: [
       { question: 'Is gigabit overkill for a normal home?', answer: 'For most homes, yes. Unless you have 5+ heavy users or do heavy uploads, 150–500 Mbps feels identical day-to-day.' },
-      { question: 'Why is my actual speed slower than advertised?', answer: 'It usually isn\u2019t — your Wi-Fi is. Test over Ethernet; that\u2019s the true line speed.' },
+      { question: 'Why is my actual speed slower than advertised?', answer: 'Often the bottleneck is Wi-Fi rather than the line. Test with a device plugged into the router by Ethernet to see the speed reaching your home. If that is regularly well below the speed estimate in your contract, contact your provider.' },
     ],
     ctaText: 'Check what\u2019s available',
     ctaLink: '/broadband',

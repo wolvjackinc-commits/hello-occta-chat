@@ -4,8 +4,8 @@ import LeadCaptureWidget from "@/components/marketing/LeadCaptureWidget";
 export default function SwitchBroadbandSeo() {
   return (
     <SeoContentLayout
-      title="Switch broadband provider — One Touch Switch in 14 days | OCCTA"
-      metaDescription="Switch to OCCTA broadband using One Touch Switch where it applies. Current prices, dates, downtime expectations and any promotional switch credit are confirmed before you order."
+      title="Switch Broadband Provider with One Touch Switch | OCCTA"
+      metaDescription="Switch to OCCTA broadband with One Touch Switch where it applies. Prices, your switch date, any downtime and any switch credit are confirmed before you order."
       canonical="/switch-broadband-provider"
       h1="Switch broadband — we coordinate eligible OTS switches"
       shortAnswer="Where One Touch Switch applies, the gaining provider coordinates the switch. Your expected activation or switch date, engineer requirement and any known downtime risk are confirmed for the actual order."

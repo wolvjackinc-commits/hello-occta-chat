@@ -35,8 +35,9 @@ reads this first so work isn't repeated.
   get_project and wait until `latest_commit_sha` equals that commit before
   deploy_project. A deploy started before the sync republishes the old code.
   Verify with scan_page about 3 minutes after the deploy. If the change still
-  isn't live after about 5 minutes, call deploy_project once more (on 16 Dec
-  one deploy never showed, and the next went live in 3 minutes).
+  isn't live after about 5 minutes, call deploy_project once more (on 16 and
+  17 Dec the first deploy never showed, and the next went live in 3-4
+  minutes).
 
 ---
 
@@ -437,3 +438,227 @@ follow-up shows from the next scan.
 - Article ideas: broadband with no setup fee or upfront costs (check overlap
   with /broadband-no-upfront-cost), unlimited data SIM (only if SIM ordering
   reopens).
+
+---
+
+## 2026-12-17 (Thursday) — run 3
+
+Reading taken: Thursday rotation (line % 7 == 3, 43 pages) plus the core
+pages. Not a Monday, and the last crawl_site started on 16 Dec, so the crawl
+decision was made after publishing (see below). Today's content piece is a
+refresh of /guides/broadband-for-gaming, the page Google already serves for the
+growing gaming searches, rather than a new /learn page that would compete with
+it.
+
+### Search Console (Rampify, 28 days to 14 Dec 2026)
+
+- Clicks **77**, impressions **101,586**, average position **34.1**, CTR 0.08%
+  (16 Dec run: 73 / 100,161 / 34.2 for the 28 days to 13 Dec).
+- Weekly impressions about 26.8k-27.1k for the last three weeks (flat at the
+  new level); weekly clicks 20-27.
+- Biggest pages: /guides/cheap-sim-only-deals 24,967 impressions (1 click, pos
+  48.1); /guides/no-contract-broadband-uk 9,388 (12, pos 22.7); /broadband
+  7,684 (1, pos 36.2); /business 7,582 (0, pos 44.5);
+  /learn/best-sim-only-deals-uk 7,532 (1, pos 28.6);
+  /guides/broadband-for-students 6,113 (3, pos 18.2);
+  /compare/no-contract-broadband 6,060 (9, pos 33.4); /business/broadband
+  4,926 (0, pos 38.3); /guides/broadband-for-gaming 2,559 (1, pos 23.7).
+- Queries view (weekly): 564 queries with 40+ impressions. Growing: student
+  queries (all pos 15-22, 0-1 clicks), "business telecoms" (7 to 101 a week,
+  pos 72), "fttp broadband" (22 to 97 a week, pos 34), gaming ("gaming
+  broadband" 0 to 54 a week pos 33, "broadband for gaming" 0 to 45 pos 32,
+  "broadband for gamers" 0 to 40 pos 31), "broadband no set up fee" / "no
+  setup fee" (197 + 181, pos 27-30, served by /broadband and the no-contract
+  pages, not /broadband-no-upfront-cost), "unlimited data sim only" (160, pos
+  17), "6 month broadband contract" (257, pos 31).
+- /broadband-no-credit-check still #6-8 for "broadband no credit check" (390)
+  and "no credit check broadband" (235) with 0 clicks from them.
+- Page changes flagged by Rampify: all seen before (cheap-sim-only rise,
+  digital-landline-power-cut drop, /business to /business/broadband shift,
+  router-lights guide not indexed, speed-test and without-landline drops). No
+  new drops.
+
+### Checks run
+
+- **Rampify get_issues:** 91 (0 critical, 43 warnings, 48 info): 32 crawled
+  not indexed, 9 discovered not indexed, 4 unknown to Google, 31 short
+  descriptions (Rampify counts under 120 characters), 9 schema-type
+  suggestions (/help, /blog, /pricing, /business/industries/*,
+  /help/own-router-setup), 3 not indexed (/business/billing, /business-sales,
+  /status: all deliberate noindex/redirects), 2 canonical mismatches
+  (/business/billing and /business-sales point at other pages on purpose),
+  trailing slash not enforced.
+- **Live site, 48 pages (Rampify scan_page, via a subagent):** the 5 core
+  pages and all 43 rotation pages returned HTTP 200 with one H1, a title, a
+  description, a self canonical and schema. No error pages. Full results were
+  kept in the run's scratchpad only.
+- **Live content findings:** /rolling-vs-fixed-broadband-comparison gave Price
+  Lock 24 a "12 / 18 / 24 months" minimum term, promised "No mid-contract
+  price hikes with OCCTA Flex 30" and said Flex 30's premium was "not with
+  OCCTA" (fixed today). Full fibre called "symmetrical" on
+  /guides/broadband-for-working-from-home and
+  /guides/what-broadband-speed-do-i-need (fixed). "Can I 30-day rolling
+  options available where eligible?" on 6 city pages and "Is there a setup
+  fee? No" on 2 (fixed). Reported only: see below. No Price Lock 24 called
+  "no contract", no card or phone payment, Care not called insurance,
+  /broadband has the Digital Voice power caveat, every PSTN date says 31
+  January 2027.
+- **Prices seen live (unchanged):** Price Lock 24 £34.99 / £43.99 / £51.99 /
+  £57.99; Flex 30 £37.99 / £45.99 / £52.99 / £57.99 (up to 80 / 330 / 550 /
+  1000Mbps; Ultrafast and Gigabit full fibre where available); Digital Voice
+  £4.95; Care £4.99 / £8.99; SIM "Indicative from £12.00/mo" (home) vs "from
+  £8/mo" (/learn).
+- **Snapshot audit (342 snapshots, 303 sitemap URLs):** no duplicate titles,
+  no titles over 65 characters, no descriptions over 160, one H1 everywhere,
+  canonicals self-referencing (except the deliberate
+  /guides/how-to-switch-broadband-uk), no noindex on public pages, JSON-LD
+  parses, no images without alt, no private routes in the sitemaps, every
+  sitemap URL has a snapshot. 41 descriptions end in "…" before today's
+  fixes. One internal link with no route:
+  /blog/monthly-rolling-vs-long-contracts links to
+  /guides/switching-broadband-provider-uk. That link is in the post body in
+  the kb_articles table (database), so it needs a data change, not code.
+- **Local build:** still not possible (lockfile resolves from Lovable's
+  mirror). CI is the build gate.
+
+### Reported, not changed (needs Saurabh)
+
+1. **Annual price adjustments vs "no inflation-linked rises":** /sim
+   (SimIndex.tsx), the SIM landings (ProductLanding.tsx, productLandings.ts)
+   say "annual price adjustments apply", while /about says "Our residential
+   contracts contain no CPI, RPI or percentage-based annual increases". If SIM
+   plans can rise each year, /about should scope its claim to broadband; if
+   not, the SIM wording is wrong.
+2. **OCCTA Care terms:** "Version care-2026-11-v4" sits next to "This is the
+   first version of the OCCTA Care terms" on /legal/occta-care-terms (terms
+   document, so not changed).
+3. **SIM ordering:** /sim says "Online plan listings are temporarily
+   unavailable" but its FAQ says to enter a PAC or choose eSIM "at checkout";
+   /o2-sim-only-deals is headed "Live plans" over "These plans aren't open for
+   online ordering right now" (same issue as /30-day-sim-only on 16 Dec).
+4. **SIM from-price** £12.00 (home) vs £8 (/learn): still open from 12 Dec.
+5. /broadband: "Save up to £7/mo when you bundle!" appears nowhere else
+   checked; confirm it's current. /help/billing mentions a "£10 late-payment
+   administration charge" (not checked elsewhere).
+
+### Changes shipped
+
+Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/179.
+CI passed (npm ci, typecheck, lint, unit and database tests, production
+build with the HTML prerender and seo-check-dist; Business Broadband
+Guardrail, SEO Growth Check and SWITCH50 checks green). Squash-merged as
+[3dd431a](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/3dd431a63f65541b46e2abf331918911dfa018ea).
+The SEO Snapshots workflow then committed
+[95126c7](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/95126c76439de85938452aa6a428e3b7d429f525)
+(181 snapshot files refreshed).
+
+**Publishing:** get_project showed latest_commit_sha 95126c76 before the
+first deploy_project call (533a08ec), but nothing showed live after about 5
+minutes. A second call (ab53b153) went live within about 4 minutes. Same
+pattern as 16 Dec: expect to deploy twice.
+
+Verified live with Rampify scan_page after the second deploy:
+/guides/broadband-for-gaming (new description, 9 new H2 sections, "Useful
+pages", "Sources", "Last checked 17 December 2026", 8 FAQs; Article +
+FAQPage + BreadcrumbList schema); /business title "Business Telecoms UK:
+Broadband, VoIP Phones & SIM | OCCTA"; /rolling-vs-fixed-broadband-comparison
+("24 months", "No scheduled CPI/RPI price rise on OCCTA Flex 30", "including
+at OCCTA"); /care/faq full description; /broadband-wakefield "Can I get a
+30-day rolling plan?"; home page HTTP 200 with the same prices (£34.99,
+£12.00, £4.95).
+
+1. **Content:** /guides/broadband-for-gaming (details under Article).
+2. **Factual corrections:** /rolling-vs-fixed-broadband-comparison (Price
+   Lock 24 term 24 months, Flex 30 price-rise wording, premium wording);
+   full fibre upload wording on /guides/broadband-for-working-from-home and
+   /guides/what-broadband-speed-do-i-need (plus the speed guide's "It usually
+   isn't — your Wi-Fi is" FAQ); city FAQs on Wolverhampton, Luton, York,
+   Bournemouth, Wakefield, Wigan (grammar) and Norwich, Middlesbrough (setup
+   fee).
+3. **Titles (consolidation plan #176 section 3):** /business "Business
+   Telecoms UK: Broadband, VoIP Phones & SIM"; /business/broadband
+   "Business Broadband UK: Fibre & Full Fibre Quotes". Baseline for 28 days
+   to 14 Dec: /business 0 clicks / 7,582 impressions (pos 44.5);
+   /business/broadband 0 / 4,926 (pos 38.3); "business telecoms" pos 72.8,
+   "business broadband" pos 49.1.
+4. **Descriptions and titles:** complete descriptions on /about, /care/faq,
+   /switch-broadband-provider; /switch-broadband-provider title without "in
+   14 days"; /learn/broadband-for-pensioners-uk title without "2026".
+
+### Article
+
+- **Refreshed /guides/broadband-for-gaming** (same URL; about 350 to about
+  1,600 words, 9 sections, 8 FAQs with FAQPage schema). Targets "gaming
+  broadband", "broadband for gaming", "broadband for gamers", "best
+  broadband for gaming", "good ping for gaming". Baseline (28 days to 14
+  Dec): 1 click / 2,559 impressions, pos 23.7. Sources: Ofcom UK Home
+  Broadband Performance (March 2023 latency: full fibre 4.9-7.3ms, FTTC up to
+  12.5ms, ADSL2+ about 24ms; "some online gaming apps require a response time
+  of less than 50ms"), Which? "What broadband speed do I need?" (50-100Mbps
+  for 4K on one or two devices plus gaming), Xbox Wire (20Mbps for cloud
+  gaming, wired Ethernet preferred, 5GHz), PlayStation Support (PS Portal
+  cloud streaming 5 / 7 / 13Mbps), Twitch broadcasting guidelines (6,000kbps
+  1080p60, 4,500kbps 720p60), ISPreview (Openreach 220/20 and 330/30 tiers).
+  OCCTA facts checked live today: speed bands and full fibre where available,
+  BYO router £0, static IP on selected services (/broadband); traffic
+  management, no data cap unless the order says otherwise, no latency
+  guarantee (/legal/network-management); Contract Summary speed estimate and
+  minimum guaranteed speed where available. The old FAQ "We do not throttle,
+  shape, or prioritise any traffic" contradicted the network policy and is
+  replaced. Links to /order (address check), /broadband,
+  /broadband-for-gaming, /full-fibre-broadband, the mesh and slow Wi-Fi
+  pages, the speed-test help page and the network policy. Search title kept;
+  description rewritten. Sitemap lastmod bumped (and for the corrected
+  pages).
+
+### Rampify data credits
+
+200 of 200 left (none used this week). crawl_site started at about 06:25 UTC
+(site check 31077d61) after publishing, because today changed about 20
+pages.
+
+### Backlog (next runs)
+
+- From about 26 Dec, compare CTR with the baselines: 12 Dec
+  (/guides/no-contract-broadband-uk 11 / 8,841; /learn/what-is-fttp 2 /
+  1,645), 16 Dec (/guides/broadband-for-students 2 / 6,084) and today
+  (/guides/broadband-for-gaming 1 / 2,559; /business 0 / 7,582;
+  /business/broadband 0 / 4,926).
+- PRs #175 and #176 still waiting for Saurabh.
+- /broadband-no-credit-check title: still needs Saurabh to say what checks
+  OCCTA runs.
+- "broadband no set up fee" / "broadband no setup fee" (378 impressions, pos
+  27-30) land on /broadband and the no-contract pages, not on
+  /broadband-no-upfront-cost. Check that page's content and internal links
+  before writing anything new.
+- /guides/what-broadband-speed-do-i-need: still thin (about 250 words) with
+  unsourced lines ("Most UK households are paying for speed they'll never
+  use"). Candidate refresh; it can now link to the gaming guide's sources.
+  Also check its overlap with /learn/broadband-speed-guide first.
+- "fttp broadband" grew to 97 a week at pos 34 (/learn/what-is-fttp,
+  refreshed 12 Dec): check position after the refresh settles.
+- "unlimited data sim only" 160 impressions at pos 17
+  (/guides/cheap-sim-only-deals): only worth work once SIM ordering reopens.
+- Thin pages: /guides/why-your-wifi-is-slow (190 words),
+  /business/contact-sales (71), /guides/fibre-vs-full-fibre-explained,
+  /business/bundles.
+- 38 descriptions still end in "…" after today's 3 (re-audited on the
+  refreshed snapshots; /no-contract-broadband-uk is covered by PR #175): /compare/occta-vs-* (4), /care pages (3),
+  /business/industries/* (5), legal pages, /switching, /refer-a-friend.
+- Home page: Ultrafast and Gigabit in the speed slider have no "where
+  available" next to them (the general availability note covers it); Digital
+  Voice cards on /, /about, /full-fibre-broadband, /switch-broadband-provider
+  mention broadband but not power. Small wording fix candidates (home page
+  copy is content, not design).
+- H1s that read as run-ons: /full-fibre-broadband ("Full fibre broadband
+  fibre all the way in"), /o2-sim-only-deals.
+- Town pages say "not a city-wide promise" for towns (Stockport,
+  Bournemouth, Middlesbrough, Wrexham).
+- /blog/monthly-rolling-vs-long-contracts → /guides/switching-broadband-provider-uk
+  (no route): the link is in kb_articles (database). Either a data fix (use
+  the occta-db-change-check skill) or a client-side alias in KbArticleView.
+- Schema types: CollectionPage for /help and /blog, Service for
+  /business/industries/*.
+- Authority /learn articles carry their JSON-LD twice (from 12 Dec).
+- Router-lights guide "crawled - not indexed": differentiate or merge.
+- Trailing-slash duplicates: test a _redirects rule in a separate PR.

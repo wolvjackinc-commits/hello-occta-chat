@@ -448,7 +448,7 @@ export const seoGrowthArticles: SeoArticle[] = [
   {
     slug: "broadband-for-pensioners-uk",
     category: "broadband",
-    title: "Broadband for Pensioners & Older People UK: 2026 Guide | OCCTA",
+    title: "Broadband for Pensioners & Older People: UK Guide | OCCTA",
     metaDescription:
       "A practical UK broadband guide for pensioners and older people covering speed, home phone, social tariffs, simple setup, support and the 2027 landline switch.",
     h1: "Broadband for pensioners and older people: what actually matters?",

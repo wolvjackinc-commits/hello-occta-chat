@@ -239,7 +239,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Wolverhampton?", answer: "Yes \u2014 OCCTA covers Wolverhampton and the West Midlands via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Can I 30-day rolling options available where eligible?", answer: "Yes \u2014 no remaining-month early termination charge on Flex 30, no minimum term." },
+      { question: "Can I get a 30-day rolling plan?", answer: "Yes, where eligible. Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days\u2019 notice, and there is no remaining-month early termination charge." },
     ],
   },
   {
@@ -311,7 +311,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Norwich?", answer: "Yes \u2014 OCCTA covers Norwich and Norfolk via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is there a setup fee?", answer: "No \u2014 setup and router options available at checkout." },
+      { question: "Is there a setup fee?", answer: "Setup and installation depend on the address, network and selected service. Any engineer, activation, router or other one-off charge is shown before acceptance." },
     ],
   },
   {
@@ -323,7 +323,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Is OCCTA available in Luton?", answer: "Yes \u2014 OCCTA covers Luton and Bedfordshire via the access network available at the address." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Can I 30-day rolling options available where eligible?", answer: "Yes \u2014 no remaining-month early termination charge on Flex 30, no minimum term." },
+      { question: "Can I get a 30-day rolling plan?", answer: "Yes, where eligible. Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days\u2019 notice, and there is no remaining-month early termination charge." },
     ],
   },
   {
@@ -383,7 +383,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in York?", answer: "Yes \u2014 OCCTA covers York and North Yorkshire via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Can I 30-day rolling options available where eligible?", answer: "Yes \u2014 no remaining-month early termination charge on Flex 30, no minimum term." },
+      { question: "Can I get a 30-day rolling plan?", answer: "Yes, where eligible. Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days\u2019 notice, and there is no remaining-month early termination charge." },
     ],
   },
   {
@@ -455,7 +455,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Bournemouth?", answer: "Yes \u2014 OCCTA covers Bournemouth and Dorset via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Can I 30-day rolling options available where eligible?", answer: "Yes \u2014 no remaining-month early termination charge on Flex 30, no minimum term." },
+      { question: "Can I get a 30-day rolling plan?", answer: "Yes, where eligible. Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days\u2019 notice, and there is no remaining-month early termination charge." },
     ],
   },
   {
@@ -467,7 +467,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Is OCCTA available in Middlesbrough?", answer: "Yes \u2014 OCCTA covers Middlesbrough via the access network available at the address." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is there a setup fee?", answer: "No \u2014 setup and router options available at checkout." },
+      { question: "Is there a setup fee?", answer: "Setup and installation depend on the address, network and selected service. Any engineer, activation, router or other one-off charge is shown before acceptance." },
     ],
   },
   {
@@ -539,7 +539,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Is OCCTA available in Wakefield?", answer: "Yes \u2014 OCCTA covers Wakefield via the access network available at the address." },
       { question: "What speeds can I get?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Can I 30-day rolling options available where eligible?", answer: "Yes \u2014 no remaining-month early termination charge on Flex 30, no minimum term." },
+      { question: "Can I get a 30-day rolling plan?", answer: "Yes, where eligible. Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days\u2019 notice, and there is no remaining-month early termination charge." },
     ],
   },
   {
@@ -599,7 +599,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Can I get OCCTA in Wigan?", answer: "Yes \u2014 OCCTA covers Wigan via the access network available at the address." },
       { question: "What speeds are available?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Can I 30-day rolling options available where eligible?", answer: "Yes \u2014 no remaining-month early termination charge on Flex 30, no minimum term." },
+      { question: "Can I get a 30-day rolling plan?", answer: "Yes, where eligible. Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days\u2019 notice, and there is no remaining-month early termination charge." },
     ],
   },
   {

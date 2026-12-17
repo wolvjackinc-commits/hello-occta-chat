@@ -22,10 +22,10 @@ const services: { art: ReactNode; title: string; desc: string; to: string; price
 const BusinessHub = () => (
   <Layout>
     <SEO
-      title="Business Broadband, VoIP & SIM — UK"
-      description="Business broadband from £34.99 ex VAT (£41.99 inc VAT), plus hosted VoIP and business SIM. Quotes are based on your address and confirmed before you order."
+      title="Business Telecoms UK: Broadband, VoIP Phones & SIM"
+      description="Business telecoms from one UK provider: broadband from £34.99 ex VAT (£41.99 inc VAT), hosted VoIP and business SIMs, quoted for your address before you order."
       canonical="/business"
-      keywords="business broadband UK, hosted VoIP UK, business SIM, SIP trunks UK, small business telecom, leased line UK"
+      keywords="business telecoms, business telecoms provider, business phone and broadband, business broadband UK, hosted VoIP UK, business SIM, SIP trunks UK, small business telecom, leased line UK"
     />
 
     <MotionConfig reducedMotion="user">

@@ -11,7 +11,7 @@ import { BrandSection, HeroKicker, HeroTitle, PosterBreadcrumb, PosterStage, Rev
 import { LockStripArt, RollingDialArt } from "@/components/brand/illustrations";
 
 const rows = [
-  { feature: "Minimum term", rolling: "30 days", fixed: "12 / 18 / 24 months" },
+  { feature: "Minimum term", rolling: "30 days", fixed: "24 months" },
   { feature: "Ending the service", rolling: "No remaining-month ETF; network charge may apply where valid", fixed: "ETF may apply during minimum term; network charge may also apply where valid" },
   { feature: "Scheduled price rises", rolling: "No scheduled CPI/RPI rise on OCCTA Flex 30", fixed: "OCCTA Price Lock 24 has no scheduled CPI/RPI rise" },
   { feature: "Price certainty", rolling: "Month by month", fixed: "Locked for term (OCCTA Price Lock 24)" },
@@ -22,11 +22,11 @@ const rows = [
 const rollingPros = [
   "Cancel any time after the 30-day notice period",
   "No remaining-month ETF on Flex 30",
-  "No mid-contract price hikes with OCCTA Flex 30",
+  "No scheduled CPI/RPI price rise on OCCTA Flex 30",
   "Ideal for renters, students and short-term lets",
 ];
 const rollingCons = [
-  "Historically a small premium vs the cheapest 24-month deals (not with OCCTA)",
+  "Usually costs a little more each month than a 24-month term, including at OCCTA",
   "Fewer new-customer 'introductory' discounts",
 ];
 const fixedPros = [

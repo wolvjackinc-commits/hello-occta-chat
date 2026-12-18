@@ -662,3 +662,207 @@ pages.
 - Authority /learn articles carry their JSON-LD twice (from 12 Dec).
 - Router-lights guide "crawled - not indexed": differentiate or merge.
 - Trailing-slash duplicates: test a _redirects rule in a separate PR.
+
+---
+
+## 2026-12-18 (Friday) — run 4
+
+Reading taken: Friday rotation (line % 7 == 4, 43 pages) plus the core pages.
+Not a Monday, and the last crawl_site (17 Dec, 276 pages) had finished, so no
+crawl today. Today's content piece is a refresh of
+/learn/help-parents-landline-switch, the only page Google serves for a new
+query at position 11, rather than a new page that would compete with it.
+
+### Search Console (Rampify, 28 days to 15 Dec 2026)
+
+- Clicks **80**, impressions **103,073**, average position **33.8**, CTR 0.08%
+  (17 Dec run: 77 / 101,586 / 34.1 for the 28 days to 14 Dec).
+- Weekly impressions 25.9k-27.2k for the last four weeks; weekly clicks 11, 20,
+  20, 29 (the latest week is the best since early November).
+- Biggest pages: /guides/cheap-sim-only-deals 25,455 impressions (1 click, pos
+  48.0); /guides/no-contract-broadband-uk 9,721 (14, pos 22.0); /broadband
+  7,708 (1, pos 36.3); /business 7,598 (0, pos 44.6);
+  /learn/best-sim-only-deals-uk 7,312 (1, pos 28.1);
+  /guides/broadband-for-students 6,189 (3, pos 18.2);
+  /compare/no-contract-broadband 6,166 (10, pos 32.9); /business/broadband
+  5,076 (0, pos 38.2); /guides/broadband-for-gaming 2,552 (1, pos 23.5).
+- New query: "helping elderly with landline switch" 578 impressions in its
+  first week, pos 11.0, 0 clicks, served only by
+  /learn/help-parents-landline-switch (606 impressions, 2 clicks, pos 10.8).
+  Refreshed today.
+- New rises flagged by Rampify: /learn/how-to-switch-broadband from 6 Dec
+  (30 to 67 impressions a day; 1,317 in 28 days, pos 40, 0 clicks) and
+  /business/voice from 13 Nov (4 to 79 a day; 1,843, pos 45.9, 0 clicks). No
+  new drops (the drops listed are the ones investigated on 12 and 16 Dec).
+- /broadband-no-credit-check: 1,596 impressions, 3 clicks, pos 10.1 ("broadband
+  no credit check" pos 8.2, 390 impressions, 0 clicks).
+
+### Checks run
+
+- **Rampify get_issues:** 91 (0 critical, 41 warnings, 50 info): 30 crawled
+  not indexed (city pages, plus /sim, /help/digital-voice-setup,
+  /help/move-home, /help/own-router-setup, /broadband-for-gaming,
+  /broadband-for-working-from-home, /guides/fibre-broadband-explained,
+  /cheap-broadband-near-me), 9 discovered not indexed (including /pricing,
+  /contact, /broadband-for-students, /guides/how-to-switch-broadband), 6
+  unknown to Google, 31 short descriptions (under 120 characters), 9
+  schema-type suggestions, 3 deliberate noindex/redirects, 2 deliberate
+  canonical mismatches, trailing slash not enforced. Odd one: Rampify lists
+  /guides/router-lights-and-broadband-trustypocket as unknown to Google; no
+  such link exists in the repo or sitemaps (probably an external typo link).
+- **Live site, 48 pages (Rampify scan_page, via a subagent):** the 5 core
+  pages and all 43 rotation pages returned HTTP 200 with one H1, a title, a
+  description, a self canonical and schema. No error pages.
+- **Live content findings (fixed today):** /guides/how-to-switch-broadband
+  said "There is no minimum term" on a page offering Price Lock 24; /routers
+  mentioned a "74Mbps plan"; /learn/digital-voice-explained said "999 calls
+  are prioritised… we can provide a battery back-up unit" with no power-cut
+  caveat; /learn/leaving-talktalk mixed Flex 30 exit terms into TalkTalk
+  advice; 78 city and town pages used "City centre" / "Town centre" as a place
+  name ("I live in City centre."); Nottingham FAQ "Is there really flexible
+  monthly…? Correct —"; /partners/letting-agents title cut to "… £25 per |
+  OCCTA". No Price Lock 24 called "no contract" elsewhere, no card or phone
+  payment, Care not called insurance, speeds say "up to" with "where
+  available".
+- **Prices seen live (unchanged):** Price Lock 24 £34.99 / £43.99 / £51.99 /
+  £57.99; Flex 30 £37.99 / £45.99 / £52.99 / £57.99; Digital Voice £4.95
+  (+£3 unlimited UK calls, +£5 international, DECT handset £29); SIM
+  "Indicative from £12.00/mo" (home) vs "from £8/mo" (/learn); static IP
+  £5/mo and mesh kits £99 / £179 / £249 (/routers).
+- **Snapshot audit (342 snapshots, 303 sitemap URLs):** no duplicate titles,
+  no descriptions over 160, one H1 everywhere, canonicals self-referencing
+  (except the deliberate /guides/how-to-switch-broadband-uk), no noindex on
+  public pages, JSON-LD parses, no images without alt, no private routes in
+  the sitemaps, every sitemap URL has a snapshot. 38 descriptions ended in
+  "…" before today's fixes, 27 after; 14 titles of 61-64 characters before,
+  10 after. Footer links to /status, /track-order and /business/support have
+  no snapshot (app routes, not SEO pages; fine).
+- **Local build:** still not possible (lockfile resolves from Lovable's
+  mirror). CI is the build gate; changed files passed a standalone TypeScript
+  syntax check.
+
+### Reported, not changed (needs Saurabh)
+
+1. **Complaints target:** /complaints says "We aim to resolve complaints within
+   5 working days"; /help/how-to-complain says "within 10 working days".
+   Complaints policy, so not changed.
+2. **Digital Voice card on /landline:** the bullet "30-day and fixed-term
+   options are shown in the live SIM catalogue" is SIM wording. It lives in
+   src/lib/pricing/retailCards.ts, which feeds the pricing engine and order
+   journey, so it needs approval.
+3. **Back-up equipment cost:** /help/digital-voice-telecare says "If equipment
+   is involved, we'll explain any cost", while Ofcom's guidance (quoted on
+   /learn/digital-landline-power-cut) says at least one solution should be
+   free for customers who depend on their landline. Confirm OCCTA's policy.
+4. **Pricing page:** /broadband-cashback-offer says "Current prices are shown
+   on our pricing page", but /pricing shows no prices.
+5. **Static IP:** /routers offers it as a "£5/mo add-on for FTTC/FTTP plans";
+   /broadband lists it only on Ultrafast and Gigabit ("selected services").
+6. Still open: SIM from-price £12.00 vs £8; SIM pages that say ordering is
+   unavailable online but mention "checkout"; annual price adjustments on SIM
+   vs /about; PRs #175 and #176.
+
+### Changes shipped
+
+Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/181.
+CI passed (CI, SEO Growth Check, Business Broadband Guardrail, SWITCH50
+verification). Squash-merged as
+[7a9d6b4](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/7a9d6b4d47fca13419b87d01084953bb50783a82).
+The SEO Snapshots workflow then committed
+[2fa9c21](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/2fa9c21edec4cddc379c0e73049d267ac58e174e)
+(193 snapshot files refreshed).
+
+**Publishing:** get_project showed latest_commit_sha 2fa9c21 before the first
+deploy_project call (58ea7b1c); nothing showed live after about 6 minutes. A
+second call (1ae18b5e) went live within about 4 minutes. Third day running:
+expect to deploy twice.
+
+Verified live with Rampify scan_page after the second deploy:
+/learn/help-parents-landline-switch (new title, description and H1, 11
+sections, 8 FAQs, Article + FAQPage + BreadcrumbList schema, "last reviewed
+2026-12-18", 2,085 words on the page); /broadband-derby ("the city centre" in
+the description, intro and FAQs); /guides/how-to-switch-broadband (both terms
+stated); /compare/occta-vs-hyperoptic (complete description); home page HTTP
+200 with the same prices (£34.99, £12.00, £4.95).
+
+1. **Content:** /learn/help-parents-landline-switch (details under Article).
+2. **Factual corrections:** /guides/how-to-switch-broadband,
+   /routers, /learn/digital-voice-explained (999 FAQ), /learn/leaving-talktalk.
+3. **City pages:** "the city centre" / "the town centre" on 78 pages
+   (src/data/locationLocal.ts); Nottingham FAQ reworded. Sitemap lastmod not
+   bumped for these (grammar only).
+4. **Titles and descriptions:** /compare/occta-vs-* template (4 cut
+   descriptions fixed), /business/industries/* (5 descriptions; titles now
+   under 60 without "— UK"), /switching, /learn/broadband-social-tariffs-
+   pension-credit, /partners/letting-agents title and description.
+
+### Article
+
+- **Refreshed /learn/help-parents-landline-switch** (same URL; about 600 to
+  about 1,650 words, 11 sections, 8 FAQs with FAQPage schema). Targets
+  "helping elderly with landline switch" and related searches. Baseline (28
+  days to 15 Dec): 2 clicks / 606 impressions, pos 10.8; the query itself
+  578 impressions, pos 11.0, 0 clicks. New title "Helping Elderly Parents With
+  the Landline Switch | OCCTA", new H1 and description. Sources: GOV.UK moving
+  landlines to digital technologies (January 2027; plug into the router;
+  interim landline service until a digital option or 2030), GOV.UK PSTN
+  charter (no telecare user moved without a compatible, functioning
+  solution), Ofcom 2018 power-cut guidance (at least one hour, free for
+  landline-dependent customers), Age UK (keep the number in most cases; don't
+  buy new analogue alarms; scam warning), Which? (scam BT calls; switchover
+  itself involves no fees), ISPreview 11 Dec 2026 (Openreach: just under
+  800,000 lines left; 31 January 2027; no hard disconnection, eVAC). OCCTA
+  facts checked live today: /landline (needs OCCTA broadband, from £4.95/month
+  where eligible, phones plug into the router, keep your number),
+  /help/digital-voice-setup (don't cancel before the port),
+  /help/authorised-account-holder (nominated contact, power of attorney),
+  /help/vulnerable-customer-support (free, confidential, no evidence needed),
+  /help/accessible-formats (large print, braille, audio; Relay UK), /support
+  (Direct Debit or bank transfer only; never asks for passwords or codes).
+  Links to /landline, /order, the telecare, power-cut and pensioners guides
+  and two help pages; new inbound link from /learn/digital-voice-explained.
+  Sitemap lastmod and llms.txt label updated.
+
+### Rampify data credits
+
+200 of 200 left (none used this week). No crawl_site today; the next one is
+due Monday 21 Dec (today's changes are mostly one template plus wording).
+
+### Backlog (next runs)
+
+- From about 26 Dec, compare CTR with the baselines: 12 Dec
+  (/guides/no-contract-broadband-uk 11 / 8,841; /learn/what-is-fttp 2 /
+  1,645), 16 Dec (/guides/broadband-for-students 2 / 6,084), 17 Dec
+  (/guides/broadband-for-gaming 1 / 2,559; /business 0 / 7,582;
+  /business/broadband 0 / 4,926) and today
+  (/learn/help-parents-landline-switch 2 / 606, pos 10.8).
+- /learn/how-to-switch-broadband is rising (1,317 impressions, pos 40, 0
+  clicks). It overlaps /guides/how-to-switch-broadband (discovered, not
+  indexed) and /switching. Check its queries and title before writing
+  anything; possibly part of the consolidation plan.
+- /business/voice rising (1,843 impressions, pos 45.9, 0 clicks): check its
+  queries, title and description.
+- PRs #175 and #176 still waiting for Saurabh.
+- /broadband-no-credit-check title: still needs Saurabh to say what checks
+  OCCTA runs.
+- "broadband no set up fee" / "no setup fee" (pos 27-30): check
+  /broadband-no-upfront-cost content and internal links first.
+- /guides/what-broadband-speed-do-i-need: still thin; check overlap with
+  /learn/broadband-speed-guide first.
+- 27 descriptions still end in "…": /care pages (3), legal pages (9, metadata
+  only), /billing-explained, /broadband/contract-saver, /business/bundles,
+  /fibre-broadband, /sim-only-plans, /refer-a-friend, /small-business-telecom,
+  /vulnerable-customers, /cheap-broadband-near-me, /blog and guide pages.
+- Content glitches from today's rotation, not yet fixed: /ee-sim-only-deals H1
+  "SIM only on EE OCCTA plans, clear terms"; /compare/occta-vs-hyperoptic H1
+  all capitals; /landline "OCCTA Router" heading over "use your own router";
+  /learn/leaving-bt "you never speak to BT retention" (absolute).
+- Home page Ultrafast/Gigabit "where available" and Digital Voice power
+  caveat on /, /about, /full-fibre-broadband, /switch-broadband-provider.
+- /blog/monthly-rolling-vs-long-contracts → /guides/switching-broadband-provider-uk
+  (no route; link is in kb_articles, use occta-db-change-check).
+- Schema types: CollectionPage for /help and /blog, Service for
+  /business/industries/*.
+- Authority /learn articles carry their JSON-LD twice (from 12 Dec).
+- Router-lights guide "crawled - not indexed": differentiate or merge.
+- Trailing-slash duplicates: test a _redirects rule in a separate PR.

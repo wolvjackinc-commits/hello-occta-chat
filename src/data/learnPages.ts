@@ -276,7 +276,7 @@ export const learnPages: LearnPage[] = [
     title: "Leaving TalkTalk — how to switch away — OCCTA",
     metaDescription: "Leaving TalkTalk broadband: how switching works, what to check about existing-provider charges, and how to compare an OCCTA address-specific offer.",
     h1: "Leaving TalkTalk",
-    shortAnswer: "Sign up with a new provider — they trigger One Touch Switch and cancel TalkTalk for you. If you're outside your minimum term there's no remaining-month early termination charge on Flex 30.",
+    shortAnswer: "Sign up with a new provider — they trigger One Touch Switch and cancel TalkTalk for you. Check your TalkTalk minimum term first: leaving inside it can mean an early exit charge from TalkTalk.",
     intro: "TalkTalk uses Openreach, so switching is fully automatic under the One Touch Switch rules. You never need to phone TalkTalk retention.",
     sections: [
       { heading: "Check your contract term", body: "Log into MyAccount to see when your minimum term ends. Outside it, switching is free." },
@@ -375,9 +375,9 @@ export const learnPages: LearnPage[] = [
     faqs: [
       { question: "When does PSTN switch off?", answer: "By end of January 2027 for all UK addresses, though many areas have already migrated." },
       { question: "Do I need to buy a new phone?", answer: "No. Any regular corded or cordless phone plugs into the Digital Voice adapter on your router." },
-      { question: "Will 999 still work?", answer: "Yes — 999 calls are prioritised. If you rely on the phone for medical alarms, we can provide a battery back-up unit for power cuts." },
+      { question: "Will 999 still work?", answer: "Yes, 999 and 112 calls work over Digital Voice while your broadband and router are working. In a power cut a digital phone stops working unless it has battery back-up, so keep a charged mobile for emergencies. If you rely on the landline or a medical alarm, tell us so we can discuss back-up options." },
     ],
-    related: [VOICE, { label: "Keep your landline number", to: "/learn/keeping-your-landline-number" }, BROADBAND, CHECK],
+    related: [VOICE, { label: "Keep your landline number", to: "/learn/keeping-your-landline-number" }, { label: "Helping an elderly parent with the switch", to: "/learn/help-parents-landline-switch" }, BROADBAND, CHECK],
     keywords: "digital voice UK, PSTN switch off, landline switch off 2027, VoIP home phone UK",
   },
   {

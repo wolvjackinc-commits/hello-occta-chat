@@ -125,7 +125,7 @@ export const seoGrowthArticles: SeoArticle[] = [
           "Tell your telecom and telecare providers before migration. Government charters say known telecare customers should not be migrated until a compatible, functioning telecare solution has been confirmed.",
       },
     ],
-    related: [VOICE, CHECK, { label: "Digital landline and power cuts", to: "/learn/digital-landline-power-cut" }, { label: "Help a parent with the digital switch", to: "/learn/help-parents-landline-switch" }, { label: "PSTN switch-off checklist for businesses", to: "/learn/pstn-switch-off-business-checklist" }],
+    related: [VOICE, CHECK, { label: "Digital landline and power cuts", to: "/learn/digital-landline-power-cut" }, { label: "Help an elderly parent with the landline switch", to: "/learn/help-parents-landline-switch" }, { label: "PSTN switch-off checklist for businesses", to: "/learn/pstn-switch-off-business-checklist" }],
     keywords:
       "landline switch off 2027, UK landline switch off, PSTN switch off 2027, digital landline 2027, old phone line switch off, BT landline switch off 2027",
     authorName: AUTHOR,
@@ -386,63 +386,103 @@ export const seoGrowthArticles: SeoArticle[] = [
   {
     slug: "help-parents-landline-switch",
     category: "voice",
-    title: "Helping Parents With the 2027 Landline Switch | OCCTA",
+    title: "Helping Elderly Parents With the Landline Switch | OCCTA",
     metaDescription:
-      "Helping an older parent or relative move to a digital landline? Use this practical checklist for phones, telecare, power cuts, number transfer and support.",
-    h1: "Helping Mum, Dad or a relative with the digital landline switch",
+      "Helping an elderly parent with the digital landline switch? A plain checklist for telecare, power cuts, keeping their number, scam calls and consent.",
+    h1: "Helping an elderly parent or relative with the digital landline switch",
     shortAnswer:
-      "Start with the person's real needs, not the technology. Check whether they use only the phone or also broadband, whether they have telecare, whether they need their existing number and how they would contact emergency services in a power cut.",
+      "Start with what the landline is used for, then check four things before anything changes: any telecare or pendant alarm, how they would call 999 in a power cut, whether they want to keep their number, and who they trust to help with the account. For many homes the switch is as simple as plugging the phone into the broadband router, but those checks matter more than the equipment.",
     intro:
-      "Many 2027 landline-switch questions will be handled by sons, daughters, carers or trusted relatives rather than the account holder alone. A calm checklist is more useful than telling someone they need 'VoIP'. This guide is designed for exactly that conversation.",
+      "Many landline-switch questions are handled by sons, daughters, carers or neighbours rather than the account holder alone. You don't need to explain 'VoIP' or 'PSTN'. What helps is a calm conversation about what the phone does for them, and a short list of things to check with their phone provider and any alarm company. This guide gives you that list, the rules providers are expected to follow, and what to check on switch day.",
     sections: [
       {
-        heading: "First ask what the landline is used for",
+        heading: "What is changing, and when",
         body:
-          "Some people use a landline mainly for family calls. Others depend on it for doctors, care providers, a pendant alarm or emergency contact because mobile coverage is poor. Write down every use before discussing a replacement service. The safest migration plan is based on what must keep working.",
+          "The UK's old analogue phone network (the PSTN) is being retired, and home phones are moving to digital lines that carry calls over a broadband connection. GOV.UK says landlines and other devices that rely on the old network need to be upgraded by January 2027, and Openreach is aiming to finish by 31 January 2027. In December 2026 ISPreview reported Openreach's figure of just under 800,000 lines still to move, and said remaining lines will not face a hard disconnection at the end of January: some will move to a temporary emergency voice service instead. That is a safety net, not a reason to wait. Sorting things out now, while you can choose the timing, is far less stressful than a rushed change later.",
       },
       {
-        heading: "Check whether there is already broadband in the home",
+        heading: "Start with what the phone is used for",
         body:
-          "A digital home phone normally uses a broadband connection. If broadband is already present, ask the provider how the phone will connect to the existing router. If the person has never used broadband, explain that a digital voice service may still use broadband technology even if they do not intend to browse the internet.",
+          "Before you look at any products, write down everything the landline does. Some people use it mainly for family calls. Others rely on it to reach their GP, carers or a pendant alarm, or because mobile signal in the house is poor. Note anything else plugged into the phone socket too, such as a telecare base unit, an older burglar alarm or a door-entry system. The safest plan is built around what must keep working, not around which package is cheapest or fastest. A digital phone does not by itself need a very fast connection, so there is no reason to buy more speed than the household would use for other things.",
       },
       {
-        heading: "Look for telecare and alarm equipment",
+        heading: "Check for telecare and pendant alarms first",
         body:
-          "Do not assume a pendant or lifeline is simply another telephone. Find the provider name and model if possible, then contact the telecare company. Known telecare users should have a compatible, functioning solution confirmed before migration from the analogue line.",
+          "A pendant, fall detector or lifeline unit is not just another phone, and older analogue units may not work reliably on a digital line. Find the alarm company's name (it is usually on the base unit or in the paperwork), call them and ask whether the device works on digital lines or needs replacing. Then tell the phone provider about it before the switch. Under the PSTN charter agreed with government, providers have committed that no telecare user will be moved to a digital line until the provider, the customer or the telecare company has confirmed that a compatible, functioning solution is in place. Age UK advises against buying a new analogue alarm now. After the switch, ask the alarm company to help you run a test alert so you know it actually gets through.",
       },
       {
-        heading: "Talk about power cuts without causing unnecessary alarm",
+        heading: "Plan for power cuts without causing alarm",
         body:
-          "Explain that digital phone equipment needs electricity. Ask whether the person has a usable mobile phone and reliable signal. If not, tell the telecom provider that the landline may be needed for emergency calls so the correct resilience solution can be considered.",
+          "A digital home phone runs through the broadband router, and the router needs mains electricity, so in a power cut the phone stops working unless there is battery back-up. A cordless phone's base station needs mains power too. Ofcom's guidance says providers should have at least one way to reach the emergency services for at least one hour during a power cut, offered free of charge to people who are at risk because they depend on their landline. If your parent has no mobile phone, or no reliable signal at home, say so clearly when the new service is ordered so the provider can look at back-up options. A charged mobile kept somewhere easy to find is still the simplest back-up for most people.",
       },
       {
-        heading: "Keep the familiar number where possible",
+        heading: "Check whether there is broadband in the home",
         body:
-          "For many older customers, the phone number has been shared for decades. Make number retention a clear requirement at the start of the order. Do not cancel the old line yourself while a transfer is being arranged.",
+          "Digital home phones work over a broadband connection. If your parent already has broadband, GOV.UK says the change may be as simple as plugging the phone into the router instead of the wall socket, although some homes need an engineer visit. If they have never had broadband and don't want the internet, explain that the line still uses broadband technology even if they only ever make calls. GOV.UK also says people without broadband may be offered an interim dedicated landline service until a digital option is available or until 2030, whichever comes sooner, so ask their current phone provider what applies to them before agreeing to anything new.",
       },
       {
-        heading: "Respect consent and account security",
+        heading: "Keep the number they know",
         body:
-          "A relative can help with research and equipment, but the provider may need permission from the account holder before discussing private account information or making changes. Ask what nominated-person or accessibility arrangements are available. Never ask the customer to share banking passwords, one-time passcodes or unnecessary sensitive information.",
+          "Many older people have had the same number for decades, and friends, family and their GP all have it. Age UK says that in most cases you can keep your current number when the line goes digital. Make keeping the number a clear requirement at the start of any order, and don't cancel the old line yourself while a move is being arranged, because cancelling first can mean losing the number. When you move to a new provider, the new provider arranges the number transfer.",
+      },
+      {
+        heading: "Make the handset easy to use",
+        body:
+          "Most standard corded and cordless phones keep working after the switch: they plug into the phone port on the router rather than the wall socket. If your parent struggles with small buttons or hearing calls, this is a good moment to choose a big-button or amplified phone. Remember that a cordless phone's base needs mains power, so a cordless phone on its own is not a power-cut plan. Put a small label on the router's phone port so that anyone visiting can plug the phone back in if it gets moved.",
+      },
+      {
+        heading: "Watch out for switchover scams",
+        body:
+          "Criminals use the switchover as a cover story. Which? has reported cold calls claiming to be from BT that ask for personal and payment details and threaten to disconnect the landline immediately. Which? says the switchover itself involves no fees and that legitimate organisations don't use pressure tactics, and Age UK warns that scams can arrive by phone, email or on the doorstep, including people selling equipment that isn't needed. Agree a simple rule with your parent: never give bank details, passwords or codes to anyone who calls, hang up, and call the provider back on the number printed on a bill. OCCTA never takes card payments, never asks for passwords or one-time codes, and its bank details never change.",
+      },
+      {
+        heading: "Helping with the account: consent and nominated contacts",
+        body:
+          "You can help with research, equipment and setting things up, but a provider usually needs the account holder's permission before it discusses their account with you or makes changes. Ask the provider how to add a nominated contact or register a power of attorney. At OCCTA, an account holder can nominate someone to speak to us on their behalf, and we can add a registered power of attorney to the account. Ask about extra support too: OCCTA provides large print, braille or audio on request, free of charge, and takes calls through Relay UK. Telling us about extra needs is free and confidential, and no evidence is needed.",
+      },
+      {
+        heading: "A switch-day checklist",
+        body:
+          "On the day the line goes digital, stay with your parent or call them afterwards and go through a few checks together. Make a call out and ask someone to ring back in. If there is an alarm, ask the alarm company to help run a test alert. Check that the phone is plugged into the router's phone port, not the wall socket, and that caller display and voicemail work if they use them. Make sure the mobile is charged, that they know who to call if the phone stops working, and that the provider's support number is written down somewhere easy to find. Keep the alarm paperwork and old handset until everything has worked for a week or two.",
+      },
+      {
+        heading: "How OCCTA can help",
+        body:
+          "OCCTA Digital Home Phone is an add-on to OCCTA broadband, from £4.95 a month where eligible, and most existing phones plug straight into the router. You can keep your existing number. If anyone in the home relies on the line for telecare or safety, tell us when you order so we can discuss back-up options. Start by checking broadband at the address: the order journey confirms availability, speed and price for that property before you accept. Payment is by Direct Debit or bank transfer only.",
       },
     ],
     faqs: [
-      { question: "Can I arrange a digital landline for my elderly parent?", answer: "You can help research and prepare, but the provider may need the account holder's consent or an approved representative arrangement before making account changes." },
-      { question: "Does my parent need internet skills to use a digital phone?", answer: "No. A provider-managed digital home phone can still be used as a normal telephone even though the calls travel over broadband technology." },
-      { question: "What is the most important safety question?", answer: "Ask whether they use telecare or depend on the landline for emergency calls, especially where mobile coverage is poor." },
-      { question: "Should we buy the fastest broadband for the new phone?", answer: "No. Choose a service that fits the household. A digital phone does not by itself require a very high broadband speed." },
+      { question: "Can I arrange a digital landline for my elderly parent?", answer: "You can research options, prepare equipment and help on the day. The provider will usually need the account holder's consent before discussing the account with you or making changes, through a nominated-contact arrangement or a registered power of attorney." },
+      { question: "Does my parent need to use the internet to have a digital phone?", answer: "No. A digital home phone is used like a normal phone. The calls travel over a broadband connection, but your parent doesn't need to browse the internet or use a computer." },
+      { question: "Will their phone work in a power cut?", answer: "Not on its own. The router needs mains power, so a digital phone stops working in a power cut unless it has battery back-up. Ofcom's guidance says providers should offer at least one way to reach the emergency services for at least one hour, free of charge to people who depend on their landline. Keep a charged mobile as well." },
+      { question: "What should we do if they have a pendant alarm?", answer: "Contact the alarm company to check the device works on digital lines, then tell the phone provider before the switch. Under the PSTN charter, telecare users should not be moved until a compatible, functioning solution is confirmed." },
+      { question: "Can they keep their phone number?", answer: "In most cases, yes. Ask for it at the start of the order and don't cancel the old line until the number has moved." },
+      { question: "What if they don't have broadband and don't want it?", answer: "Ask their current phone provider what it offers. GOV.UK says people without broadband may get an interim dedicated landline service until a digital option is available or 2030, whichever is sooner. OCCTA Digital Home Phone needs OCCTA broadband, so it isn't a phone-only service." },
+      { question: "Someone rang saying the landline will be cut off unless they pay. Is that real?", answer: "Treat it as a scam. Hang up, don't give any details, and call the provider on the number from a bill. Which? says the switchover itself involves no fees and genuine organisations don't use pressure tactics. If bank details were given, call the bank straight away." },
+      { question: "Is there a deadline?", answer: "Openreach is aiming to finish moving lines by 31 January 2027. Lines that haven't moved by then are not expected to be cut off on the day, but sorting it out early means you choose the timing." },
     ],
-    related: [{ label: "Broadband for pensioners and older people", to: "/learn/broadband-for-pensioners-uk" }, { label: "Telecare and personal alarms", to: "/learn/telecare-personal-alarm-digital-landline" }, { label: "Digital landline power cuts", to: "/learn/digital-landline-power-cut" }, CHECK],
+    related: [
+      VOICE,
+      CHECK,
+      { label: "Telecare and personal alarms", to: "/learn/telecare-personal-alarm-digital-landline" },
+      { label: "Digital landline power cuts", to: "/learn/digital-landline-power-cut" },
+      { label: "Broadband for pensioners and older people", to: "/learn/broadband-for-pensioners-uk" },
+      { label: "Extra help and accessible formats", to: "/help/vulnerable-customer-support" },
+      { label: "Add a nominated contact", to: "/help/authorised-account-holder" },
+    ],
     keywords:
-      "help parents landline switch, elderly digital landline, digital phone for elderly UK, helping parents switch broadband, old people landline switch off 2027",
+      "helping elderly with landline switch, help elderly parents digital landline, digital landline for elderly, elderly digital phone switchover, help parents landline switch, landline switch off 2027 elderly",
     authorName: AUTHOR,
     reviewedBy: REVIEWER,
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-18",
     sources: [
-      { label: "Ofcom: protecting customers during digital landline migration", url: OFCOM_PROTECT },
+      { label: "GOV.UK: moving landlines to digital technologies", url: "https://www.gov.uk/guidance/moving-landlines-to-digital-technologies" },
       { label: "GOV.UK: Public Switched Telephone Network charter", url: GOV_PSTN_CHARTER },
-      { label: "Ofcom: upgrading landlines to digital technology", url: OFCOM_DIGITAL },
+      { label: "Ofcom: guidance on access to emergency services in a power cut", url: "https://www.ofcom.org.uk/__data/assets/pdf_file/0016/123118/guidance-emergency-access-power-cut.pdf" },
+      { label: "Age UK: changes to landline telephones", url: "https://www.ageuk.org.uk/information-advice/money-legal/consumer-issues/changes-to-landline-telephones/" },
+      { label: "Which?: scam BT calls demanding payment for the digital landline switchover", url: "https://www.which.co.uk/news/article/scam-bt-calls-demanding-payment-for-digital-landline-switchover-a5bXA2n7pMqD" },
+      { label: "ISPreview: Openreach update on lines still to switch (11 December 2026)", url: "https://www.ispreview.co.uk/index.php/2026/12/openreach-warn-800000-legacy-uk-phone-lines-yet-to-make-digital-switch.html" },
     ],
   },
   {
@@ -512,7 +552,7 @@ export const seoGrowthArticles: SeoArticle[] = [
     category: "broadband",
     title: "Broadband Social Tariffs & Pension Credit: UK Guide | OCCTA",
     metaDescription:
-      "On Pension Credit or another qualifying benefit? Learn how UK broadband social tariffs work, typical features, eligibility checks and what to compare before switching.",
+      "On Pension Credit or another qualifying benefit? How UK broadband social tariffs work, who is eligible and what to compare before you switch.",
     h1: "Broadband social tariffs and Pension Credit: what to check",
     shortAnswer:
       "Social tariffs are lower-cost broadband or phone packages for eligible households receiving certain benefits. Ofcom says major providers include Pension Credit, and current social tariffs generally have low prices, small setup costs and no exit fee, but the exact provider and eligibility rules must be checked.",

@@ -32,7 +32,7 @@ export default function SwitchingPage() {
     <Layout>
       <SEO
         title="Switching your broadband to OCCTA"
-        description="How OCCTA handles your broadband switch using One Touch Switch. Your current provider, dates, fees and any downtime risks are confirmed in your Contract Summary before you pay."
+        description="How your broadband switch to OCCTA works with One Touch Switch. Dates, fees and any downtime risks are confirmed in your Contract Summary."
         canonical="/switching"
       />
       <MotionConfig reducedMotion="user">

@@ -4,8 +4,8 @@ import PartnerEnquiryForm from "@/components/partners/PartnerEnquiryForm";
 export default function LettingAgentPartners() {
   return (
     <SeoContentLayout
-      title="Letting agent broadband partner programme — £25 per tenant | OCCTA"
-      metaDescription="UK broadband provider OCCTA pays letting agents and landlords £25 for each tenant who signs up through their link. Tenants get 30-day rolling broadband where available."
+      title="Letting Agent Broadband Partners: £25 per Tenant | OCCTA"
+      metaDescription="OCCTA pays letting agents and landlords £25 for each tenant who signs up through their link. Tenants can choose 30-day rolling Flex 30 where available."
       canonical="/partners/letting-agents"
       h1="Broadband for your tenants. £25 for your agency."
       shortAnswer="Add your OCCTA partner link to your tenant welcome email or move-in pack. Tenants order themselves, and we pay your agency £25 for each one who signs up, once their second Direct Debit has been collected."

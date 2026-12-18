@@ -20,8 +20,8 @@ const BusinessIndustryPage = () => {
   return (
     <Layout>
       <SEO
-        title={`Business Broadband & Phones for ${industry.name} — UK`}
-        description={`${industry.hero} OCCTA designs business broadband, VoIP and mobile options around the exact site, with transparent VAT and service terms confirmed before order.`}
+        title={`Business Broadband & Phones for ${industry.name}`}
+        description={`${industry.hero} Broadband, VoIP and mobile planned for your site, with terms confirmed before order.`}
         canonical={`/business/industries/${industry.slug}`}
         keywords={`business broadband for ${industry.name.toLowerCase()}, ${industry.name.toLowerCase()} phone system, business wifi ${industry.name.toLowerCase()}`}
       />

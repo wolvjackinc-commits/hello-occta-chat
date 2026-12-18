@@ -14,7 +14,7 @@ export default function RoutersPage() {
         { heading: "Getting a router from us", body: "Choose an OCCTA Wi-Fi 6 router during your order, one-off or monthly where offered. It arrives pre-configured — no logins, no CDs — so you plug it in and get online. The price is shown in your order before you accept." },
         { heading: "Bring your own router (BYOR)", body: "Own a Netgear, ASUS, TP-Link, Google Nest, eero or Deco? Slot in your OCCTA credentials on FTTC, or connect directly to the fibre ONT on FTTP. We support both — no extra charge." },
         { heading: "When to add mesh Wi-Fi", body: "Homes over 120 m², thick walls, or multiple floors usually benefit from a mesh system. See our mesh Wi-Fi guide for our recommended kits at £99, £179 and £249 price points." },
-        { heading: "Speeds and Wi-Fi 6 vs Wi-Fi 5", body: "If you're paying for 500Mbps+, Wi-Fi 6 makes a real difference on modern phones and laptops. On a 74Mbps plan any Wi-Fi 5 router will keep up." },
+        { heading: "Speeds and Wi-Fi 6 vs Wi-Fi 5", body: "If you're paying for 500Mbps+, Wi-Fi 6 makes a real difference on modern phones and laptops. On an up to 80Mbps plan any Wi-Fi 5 router will keep up." },
       ]}
       faqs={[
         { question: "Do I have to get a router from OCCTA?", answer: "No. You can use your own compatible router for £0, or choose an OCCTA router during your order. Any router charge is shown in your order before you accept." },

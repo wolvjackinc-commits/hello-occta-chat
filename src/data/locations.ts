@@ -130,7 +130,7 @@ export const locations: Location[] = [
     faqs: [
       { question: "Is OCCTA broadband available in Nottingham?", answer: "Yes \u2014 OCCTA covers Nottingham and the wider East Midlands via the access network available at the address. Enter your postcode to check speeds and plans available at your address." },
       { question: "What speeds can I get in Nottingham?", answer: "Available speeds depend on the exact address, access technology and supplier product. The order journey confirms the address-specific estimate and contractual speed information before acceptance." },
-      { question: "Is there really flexible monthly for Nottingham broadband?", answer: "Correct \u2014 OCCTA offers Price Lock 24 and Flex 30 where eligible. Your exact term, price, technology, speed and charges are confirmed before acceptance." },
+      { question: "Is there a 30-day rolling option for Nottingham broadband?", answer: "Yes, where the address is eligible. Flex 30 is 30-day rolling with no fixed minimum term, and Price Lock 24 has a 24-month minimum term. Your exact term, price, technology, speed and charges are confirmed before acceptance." },
     ],
   },
   // ─── New cities (11–50) ───

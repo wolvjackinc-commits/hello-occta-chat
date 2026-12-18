@@ -190,7 +190,7 @@ export const guides: Guide[] = [
       {
         heading: 'Switching to OCCTA',
         paragraphs: [
-          'Switching to OCCTA is straightforward. Enter your postcode on our broadband page, choose a plan, and we handle the rest. There is no minimum term, so if it does not work out, you can switch again without penalty.',
+          'Switching to OCCTA is straightforward. Enter your postcode on our broadband page, choose a plan, and we handle the rest. Price Lock 24 has a 24-month minimum term; Flex 30 is 30-day rolling with no fixed minimum term and normally 30 days’ notice. The term, price and any charges for your address are shown before you accept.',
         ],
       },
     ],

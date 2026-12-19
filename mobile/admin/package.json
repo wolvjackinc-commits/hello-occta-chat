@@ -1,0 +1,12 @@
+{
+  "name": "occta-admin-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OCCTA Admin mobile app (Capacitor shell around www.occta.co.uk/admin)",
+  "scripts": { "sync": "cap sync", "assets": "capacitor-assets generate --iconBackgroundColor '#0D0D0D' --splashBackgroundColor '#0D0D0D'" },
+  "dependencies": {
+    "@capacitor/android": "^7", "@capacitor/app": "^7", "@capacitor/core": "^7", "@capacitor/ios": "^7",
+    "@capacitor/splash-screen": "^7", "@capacitor/status-bar": "^7"
+  },
+  "devDependencies": { "@capacitor/cli": "^7", "@capacitor/assets": "^3" }
+}

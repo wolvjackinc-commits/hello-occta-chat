@@ -38,9 +38,9 @@ export interface AddonChoice {
  * Advertise prices from chargedPrices.ts instead.
  * Starting headline prices (incl. VAT, residential):
  *   Essential up to 80    — PL24 £34.99 / Flex £36.99
- *   Superfast up to 330   — PL24 £39.99 / Flex £44.99
- *   Ultrafast up to 550   — PL24 £49.99 / Flex £52.99
- *   Gigabit up to 1000    — PL24 £49.99 / Flex £52.99
+ *   Superfast up to 330   — PL24 £39.99 / Flex £40.99 (resolver may bump to £41.99)
+ *   Ultrafast up to 550   — PL24 £50.99 / Flex £51.99
+ *   Gigabit up to 1000    — PL24 £54.99 / Flex £55.99
  * The server-side margin resolver remains authoritative and may auto-bump a
  * displayed price when the selected supplier product requires it.
  */

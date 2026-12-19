@@ -24,6 +24,7 @@ import { isTwoDocEnabledFor, logPilotEvent, callerUserIdFromRequest } from "../_
 import { PRODUCTION_CONTRACT_SECTIONS, PRODUCTION_CONTRACT_VERSION } from "../_shared/productionConsumerContract.ts";
 import { buildContractSpeedMatrix, speedMatrixStatement, type VerifiedContractSpeedMatrix } from "../_shared/networkEvidence.ts";
 import { pdfSha256 } from "../_shared/pdfHash.ts";
+import { introContractBroadbandTotal, parsePromoTerms } from "../_shared/promoTerms.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -284,6 +285,15 @@ function renderPackPdf(opts: {
   }
   if ((opts.quote as any).likely_service_date) {
     para(`Initial likely service date: ${String((opts.quote as any).likely_service_date)}. This is the customer-selected target date and remains provisional until the network confirms the appointment or activation.`);
+  }
+
+  const promoTerms = parsePromoTerms((opts.quote as any).promo_terms);
+  if (promoTerms?.intro_offer || promoTerms?.setup_credit) {
+    heading("Offers on this order");
+    if (promoTerms.intro_offer) {
+      para(`${promoTerms.intro_offer.summary} Broadband total over the 24-month minimum term: £${introContractBroadbandTotal(promoTerms.intro_offer).toFixed(2)}. Router and extras are charged at their normal price. If you leave during the minimum term, any Early Termination Charge starts from the broadband charges still to come under this offer: the intro price for any intro months left and the normal price for the months after.`);
+    }
+    if (promoTerms.setup_credit) para(promoTerms.setup_credit.summary);
   }
 
   const promotion = opts.quote.campaign_snapshot;

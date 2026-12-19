@@ -17,6 +17,7 @@ import {
   NETWORK_CEASE_CAP_WITHIN_12M_INCL_VAT, NETWORK_CEASE_CAP_AFTER_12M_INCL_VAT,
 } from "../_shared/manualQuoteContract.ts";
 import { afterResponse } from "../_shared/background.ts";
+import { parsePromoTerms, promoScheduleText } from "../_shared/promoTerms.ts";
 
 const CONTRACT_TERMS_VERSION = "2026.10.1";
 const money = (n: number) => `£${Number(n).toFixed(2)}`;
@@ -273,6 +274,8 @@ ${speedMatrixStatement(contractSpeedMatrix)}`
     speed_matrix: contractSpeedMatrix,
     supplier_availability_sha256: q.supplier_availability_sha256 ?? null,
   }];
+  const promoTerms = parsePromoTerms((q as any).promo_terms);
+  const promoText = promoScheduleText(promoTerms);
   const logicalBodySnapshot = {
     contract_terms_version: CONTRACT_TERMS_VERSION,
     customer_name: qr?.full_name ?? null,
@@ -295,6 +298,7 @@ ${speedMatrixStatement(contractSpeedMatrix)}`
     likely_service_date: q.likely_service_date ?? null,
     digital_voice_selected: isVoice,
     billing_start_rule: "confirmed_service_live",
+    ...(promoTerms ? { promo_terms: promoTerms } : {}),
   };
   const bodySnapshotSha256 = await sha256Hex(JSON.stringify(logicalBodySnapshot));
 
@@ -353,7 +357,8 @@ ${speedMatrixStatement(contractSpeedMatrix)}`
     digital_voice_warning: isVoice ? DIGITAL_VOICE_WARNING_TEXT : null,
     vulnerable_customer_note: VULNERABLE_CUSTOMER_NOTE_TEXT,
     complaints_adr_info: COMPLAINTS_ADR_INFO_TEXT,
-    payment_schedule: PAYMENT_SCHEDULE_TEXT_MONTHLY,
+    payment_schedule: promoText ? `${PAYMENT_SCHEDULE_TEXT_MONTHLY} ${promoText}` : PAYMENT_SCHEDULE_TEXT_MONTHLY,
+    ...(promoTerms ? { promo_terms: promoTerms } : {}),
     terms_version: CONTRACT_TERMS_VERSION,
     privacy_version: LEGAL_TEXT_VERSION,
     public_token_hash: hash,

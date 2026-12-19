@@ -18,6 +18,7 @@ import {
 import { assertServiceLive } from "../_shared/billingGate.ts";
 import { buildContractMonthlyLines } from "../_shared/contractMonthlyLines.ts";
 import { firstBillingPeriod } from "../_shared/billingCycle.ts";
+import { parsePromoTerms, promoBillLines } from "../_shared/promoTerms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -98,11 +99,12 @@ Deno.serve(perfServe("process-first-billing", async (req) => {
       // HARD GUARD (Priority 1): never bill an order whose Contract Summary
       // is not accepted. Server-side, no exceptions.
       if (!ord.contract_summary_id) throw new Error("contract_summary_missing");
-      let acceptedCs: { selected_addons?: unknown } | null = null;
+      let acceptedCs: { selected_addons?: unknown; promo_terms?: unknown } | null = null;
       {
         const { data: cs } = await supabase
           .from("contract_summaries")
-          .select("status, accepted_at, selected_addons")
+          // "*" so billing keeps working even before the promo_terms column exists.
+          .select("*")
           .eq("id", ord.contract_summary_id).maybeSingle();
         if (!cs || cs.status !== "accepted" || !cs.accepted_at) {
           throw new Error("contract_summary_not_accepted");
@@ -188,6 +190,15 @@ Deno.serve(perfServe("process-first-billing", async (req) => {
       });
       const rawLines: RawLine[] = [...monthlyLines.lines];
       const contractAddonSnapshot = monthlyLines.addons;
+      // V2 intro offer: the first bill is either a part-month (pro-rata) bill or,
+      // when service starts on the bill day, the first full monthly bill.
+      rawLines.push(...promoBillLines({
+        promo: parsePromoTerms(acceptedCs?.promo_terms),
+        billKind: period.is_pro_rata ? "first_part_month" : "monthly",
+        priorMonthlyBills: 0,
+        prorate,
+        periodLabel: billingPeriodLabel,
+      }));
 
       // One-off charges: prefer the itemised `one_off_lines` snapshot when
       // present, otherwise fall back to a single `activation_fee_minor` line.

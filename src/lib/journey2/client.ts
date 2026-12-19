@@ -20,6 +20,10 @@ export type CatalogueTerm = {
   setup_one_off?: number; setup_label?: string;
   /** Normal setup charge while a limited offer makes it free (display only). */
   setup_was_one_off?: number;
+  /** V2 24-month intro offer, when open. */
+  intro_offer?: { broadband_monthly_incl_vat: number; full_months: number; order_deadline: string; normal_broadband_monthly_incl_vat: number };
+  /** V2 no-contract set-up credit: the monthly bill that pays the set-up back. */
+  setup_credit_on_bill?: number;
 };
 
 export type ContractSpeedMatrix = {

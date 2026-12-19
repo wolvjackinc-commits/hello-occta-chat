@@ -185,6 +185,7 @@ import Accessibility from "./pages/legal/Accessibility";
 import ModernSlavery from "./pages/legal/ModernSlavery";
 import CodeOfPractice from "./pages/legal/CodeOfPractice";
 import PriceTransparency from "./pages/legal/PriceTransparency";
+import PlanTerms from "./pages/legal/PlanTerms";
 import SwitchingPolicy from "./pages/legal/SwitchingPolicy";
 import NetworkManagement from "./pages/legal/NetworkManagement";
 import ReferAFriendTerms from "./pages/legal/ReferAFriendTerms";
@@ -350,6 +351,7 @@ const AnimatedRoutes = () => {
         <Route path="/legal/modern-slavery" element={<ModernSlavery />} />
         <Route path="/legal/code-of-practice" element={<CodeOfPractice />} />
         <Route path="/legal/price-transparency" element={<PriceTransparency />} />
+        <Route path="/legal/plan-terms" element={<PlanTerms />} />
         <Route path="/legal/switching-policy" element={<SwitchingPolicy />} />
         <Route path="/legal/network-management" element={<NetworkManagement />} />
         <Route path="/legal/refer-a-friend-terms" element={<ReferAFriendTerms />} />

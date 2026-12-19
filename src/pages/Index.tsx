@@ -3,8 +3,6 @@ import { MotionConfig } from "framer-motion";
 import Layout from "@/components/layout/Layout";
 import AppLayout from "@/components/app/AppLayout";
 import HeroSection from "@/components/home/HeroSection";
-import SamePriceSection from "@/components/home/SamePriceSection";
-import HowItWorksStrip from "@/components/home/HowItWorksStrip";
 import { useAppMode } from "@/hooks/useAppMode";
 import { supabase } from "@/integrations/supabase/client";
 import { SEO, StructuredData } from "@/components/seo";
@@ -12,14 +10,8 @@ import { getFromPrices } from "@/lib/pricing/engine";
 import { CHARGED_PRICES } from "@/lib/pricing/chargedPrices";
 import { AvailabilityProvider } from "@/contexts/AvailabilityContext";
 
-// Lazy-load below-fold & non-critical components
-const ServicesSection = lazy(() => import("@/components/home/ServicesSection"));
-const WhyUsSection = lazy(() => import("@/components/home/WhyUsSection"));
-const CustomerLoveSection = lazy(() => import("@/components/home/CustomerLoveSection"));
-const CTASection = lazy(() => import("@/components/home/CTASection"));
-const FairBroadbandPromise = lazy(() => import("@/components/home/FairBroadbandPromise"));
-const SpeedLabSection = lazy(() => import("@/components/home/SpeedLabSection"));
-const IncludedFreeSection = lazy(() => import("@/components/home/IncludedFreeSection"));
+// Lazy-load the below-fold V2 home page sections
+const HomeV2Sections = lazy(() => import("@/components/home/v2/HomeV2Sections"));
 const AppHome = lazy(() => import("@/components/app/AppHome"));
 const AppWelcome = lazy(() => import("@/components/app/AppWelcome"));
 
@@ -60,8 +52,8 @@ const Index = () => {
     <AvailabilityProvider>
       <Layout>
         <SEO
-          title="UK Broadband, SIM & Digital Voice"
-          description={`UK broadband from £${getFromPrices().broadband}/mo, 5G SIM from £${getFromPrices().sim}, digital home phone from £${getFromPrices().landline}. Simple telecom. Clear terms.`}
+          title="No-Contract Broadband, SIM & Digital Voice"
+          description={`No-contract UK broadband from £${CHARGED_PRICES.essential.flex30.toFixed(2)}/mo, leave on 30 days' notice. Or lock your price for 24 months from £${getFromPrices().broadband}. SIM from £${getFromPrices().sim}, home phone from £${getFromPrices().landline}.`}
           canonical="/"
           keywords="UK broadband, flexible broadband, price lock broadband, affordable internet UK, 5G SIM UK, SIM deals UK, fibre broadband UK, digital home phone UK, OCCTA broadband"
           price={getFromPrices().broadband}
@@ -88,16 +80,8 @@ const Index = () => {
         {/* Section reveals honour the visitor's reduced-motion setting */}
         <MotionConfig reducedMotion="user">
           <HeroSection />
-          <SamePriceSection />
-          <HowItWorksStrip />
           <Suspense fallback={null}>
-            <FairBroadbandPromise />
-            <ServicesSection />
-            <SpeedLabSection />
-            <IncludedFreeSection />
-            <WhyUsSection />
-            <CustomerLoveSection />
-            <CTASection />
+            <HomeV2Sections />
           </Suspense>
         </MotionConfig>
       </Layout>

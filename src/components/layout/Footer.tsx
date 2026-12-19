@@ -58,6 +58,7 @@ const Footer = () => {
       { name: "Complaints Code", path: "/legal/complaints-code" },
       { name: "Vulnerable Customers", path: "/legal/vulnerable-customers" },
       { name: "Price Transparency", path: "/legal/price-transparency" },
+      { name: "Plan and Offer Terms", path: "/legal/plan-terms" },
       { name: "Switching Policy", path: "/legal/switching-policy" },
       { name: "Acceptable Use", path: "/legal/acceptable-use" },
       { name: "Network Management", path: "/legal/network-management" },

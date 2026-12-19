@@ -83,3 +83,36 @@ describe("no-contract set-up credit", () => {
     expect(parsePromoTerms({ intro_offer: { code: "X" } })).toBeNull();
   });
 });
+
+describe("resolver: Flex 30 set-up from flexSetup", () => {
+  it("charges the flat set-up only when switched on, and the first-50 waiver still makes it free", async () => {
+    const { resolveBuildPlanPrice } = await import("../../../../supabase/functions/_shared/buildPlanResolver");
+    const { FAIR_PRICING_DEFAULTS } = await import("../fairPricing");
+    const cand = {
+      id: "c1", product_name: "Giacom FTTP 80/20", network: "CityFibre", technology: "FTTP",
+      download_speed_mbps: 80, upload_speed_mbps: 20, min_term_months: 1, supplier_monthly_net: 18,
+      supplier_router_net: 72, care_level_uplift_net: 0, connection_fee_net: 0, migration_fee_net: 0,
+      router_required: false, router_compatible: "yes", etf_applies: false, disconnect_fee_in_12m_net: 75,
+      disconnect_fee_after_12m_net: 25, bucket_hint: "essential", quote_only: false, active: true,
+      service_type: "broadband", tags: [],
+    } as any;
+    const input = (plan_term: "flex_30" | "price_lock_24") => ({
+      speed_bucket: "essential", plan_term, router_option: "own", router_payment_type: "none",
+      setup_option: "remote", addons: [], customer_type: "residential", max_download: 1000, primary_technology: "FTTP",
+    }) as any;
+    const fp = (extra: Record<string, unknown>) => ({ ...FAIR_PRICING_DEFAULTS, fallback: "auto_bump", ...extra });
+    const off = resolveBuildPlanPrice(input("flex_30"), fp({}), [cand]) as any;
+    const on = resolveBuildPlanPrice(input("flex_30"), fp({ flexSetup: { enabled: true, amountInclVat: 29.99, creditOnBill: 13 } }), [cand]) as any;
+    const waived = resolveBuildPlanPrice(input("flex_30"), fp({ flexSetup: { enabled: true, amountInclVat: 29.99, creditOnBill: 13 }, setup: { ...(FAIR_PRICING_DEFAULTS as any).setup, activationWaived: true } }), [cand]) as any;
+    const lock = resolveBuildPlanPrice(input("price_lock_24"), fp({ flexSetup: { enabled: true, amountInclVat: 29.99, creditOnBill: 13 } }), [{ ...cand, min_term_months: 24 }]) as any;
+    expect(lock.quote_only).toBe(false);
+    expect(on.setup.oneOff).toBe(29.99);
+    expect(on.setup.label).toContain("bill 13");
+    expect(waived.setup.oneOff).toBe(0);
+    expect(waived.setup.wasOneOff).toBe(29.99);
+    expect(waived.setup.label).toBe("Set-up");
+    expect(off.setup.label).not.toContain("bill 13");
+    expect(lock.setup.label).not.toContain("bill 13");
+    expect(on.monthly_total_incl_vat).toBe(off.monthly_total_incl_vat);
+  });
+});

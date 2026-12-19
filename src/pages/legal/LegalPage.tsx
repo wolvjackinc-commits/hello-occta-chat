@@ -10,6 +10,7 @@ const POLICIES = [
   { to: "/legal/code-of-practice", label: "Code of Practice" },
   { to: "/legal/complaints-code", label: "Complaints Code" },
   { to: "/legal/price-transparency", label: "Price Transparency" },
+  { to: "/legal/plan-terms", label: "Plan and Offer Terms" },
   { to: "/legal/switching-policy", label: "Switching Policy" },
   { to: "/legal/vulnerable-customers", label: "Vulnerable Customers Policy" },
   { to: "/legal/accessibility", label: "Accessibility Statement" },

@@ -272,14 +272,18 @@ export function resolveBuildPlanPrice(
   // bill (see _shared/promoTerms.ts). Applies only when switched on.
   const v2FlexSetup = i.plan_term === "flex_30" && i.setup_option === "remote" ? flexSetupCharge(fp.raw) : null;
   if (v2FlexSetup != null) {
-    setupOneOff = v2FlexSetup;
-    setupLabel = `Set-up (paid back on monthly bill ${readFlexSetupSettings(fp.raw).creditOnBill})`;
+    // Never below the supplier's own connection cost.
+    setupOneOff = Math.max(v2FlexSetup, connectionFloor);
+    setupLabel = "Set-up";
   }
   // Owner-set limited offer: standard (remote) network activation is free.
   let setupWasOneOff: number | undefined;
   if (i.setup_option === "remote" && setupOneOff > 0 && fp.raw?.setup?.activationWaived === true) {
     setupWasOneOff = round2(setupOneOff);
     setupOneOff = 0;
+  }
+  if (v2FlexSetup != null && setupOneOff > 0) {
+    setupLabel = `Set-up (paid back on monthly bill ${readFlexSetupSettings(fp.raw).creditOnBill})`;
   }
 
   let addonsMonthly = 0;

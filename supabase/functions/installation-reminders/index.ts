@@ -3,6 +3,7 @@ import { getCronSecret, isCronSecret } from "../_shared/cronSecret.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@2.0.0";
+import { sendCustomerSms, smsDate } from "../_shared/customerSms.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -261,6 +262,27 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log(`Found ${bookings?.length || 0} bookings needing reminders`);
 
+    // "Engineer visit booked" text: once per confirmed booking from today on.
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const { data: booked } = await supabase
+      .from("installation_bookings")
+      .select("id, customer_email, customer_phone, installation_slots!inner(slot_date, slot_time)")
+      .gte("installation_slots.slot_date", todayStr)
+      .eq("status", "confirmed")
+      .limit(200);
+    for (const raw of booked || []) {
+      const b = raw as any;
+      if (await isDeletedCustomerEmail(supabase, b.customer_email)) continue;
+      const slot = TIME_SLOT_LABELS[b.installation_slots?.slot_time] || b.installation_slots?.slot_time || "";
+      await sendCustomerSms(supabase, {
+        userId: null,
+        phone: b.customer_phone,
+        kind: "engineer_visit",
+        dedupeKey: `engineer_booked:${b.id}:${b.installation_slots?.slot_date}`,
+        message: `OCCTA: Your engineer visit is booked for ${smsDate(b.installation_slots?.slot_date)}${slot ? `, ${slot}` : ""}. Someone over 18 needs to be home. To change it call 0800 260 6626.`,
+      });
+    }
+
     const results = [];
 
     for (const rawBooking of bookings || []) {
@@ -284,6 +306,15 @@ const handler = async (req: Request): Promise<Response> => {
         // Send email reminder
         const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") || "hello@occta.co.uk";
         const slotTime = TIME_SLOT_LABELS[booking.installation_slots?.slot_time] || booking.installation_slots?.slot_time || "scheduled time";
+
+        // Text reminder (sent even if the customer has no email address).
+        await sendCustomerSms(supabase, {
+          userId: null,
+          phone: booking.customer_phone,
+          kind: "engineer_visit",
+          dedupeKey: `engineer_reminder:${booking.id}`,
+          message: `OCCTA: Reminder, your engineer visit is tomorrow (${slotTime}). Please make sure someone over 18 is home. Need to change it? Call 0800 260 6626.`,
+        });
         
         const emailResult = await resend.emails.send({
           from: `OCCTA <${fromEmail}>`,

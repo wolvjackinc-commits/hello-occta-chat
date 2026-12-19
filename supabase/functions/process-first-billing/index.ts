@@ -20,6 +20,7 @@ import { assertServiceLive } from "../_shared/billingGate.ts";
 import { buildContractMonthlyLines } from "../_shared/contractMonthlyLines.ts";
 import { firstBillingPeriod } from "../_shared/billingCycle.ts";
 import { parsePromoTerms, promoBillLines } from "../_shared/promoTerms.ts";
+import { billReadyText, sendCustomerSms } from "../_shared/customerSms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -477,6 +478,13 @@ Deno.serve(perfServe("process-first-billing", async (req) => {
           email_provider_message_id: emailMessageId,
           email_error: null,
         }).eq("id", invoiceId);
+
+        await sendCustomerSms(supabase, {
+          userId: svc.user_id,
+          kind: "bill_ready",
+          dedupeKey: `bill_ready:${invoiceId}`,
+          message: billReadyText({ invoiceNumber, total, dueDate: dueDateIso, directDebit: nextStatus === "awaiting_dd_collection" }),
+        });
 
         await supabase.from("communications_log").insert({
           invoice_id: invoiceId,

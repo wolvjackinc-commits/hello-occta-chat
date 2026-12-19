@@ -7,6 +7,7 @@ import { fetchHelpfulLinksHtml } from "../_shared/helpfulLinks.ts";
 import { getStandardFooter as sharedFooter, HELPFUL_LINKS_SLOT } from "../_shared/emailFooter.ts";
 import { bankTransferBoxHtml, bankTransferReference } from "../_shared/paymentOptions.ts";
 import { invoicePaymentRoute } from "../_shared/ddCollection.ts";
+import { sendCustomerSms, smsDate, smsMoney } from "../_shared/customerSms.ts";
 
 const resendApiKey = Deno.env.get("RESEND_API_KEY");
 const resend = new Resend(resendApiKey);
@@ -293,6 +294,22 @@ serve(async (req) => {
           skipped.push(`${invoice.invoice_number}: customer deleted`);
           continue;
         }
+        // Text the customer too (sent even when there is no email address).
+        const smsText: Partial<Record<string, string>> = {
+          due_soon: `OCCTA: Your bill ${invoice.invoice_number} for ${smsMoney(invoice.total)} is due on ${smsDate(invoice.due_date)}. On Direct Debit? We'll collect it automatically. Details: occta.co.uk/dashboard`,
+          due_today: `OCCTA: Your bill ${invoice.invoice_number} for ${smsMoney(invoice.total)} is due today. On Direct Debit? Nothing to do. Otherwise see occta.co.uk/dashboard or call 0800 260 6626.`,
+          overdue_7: `OCCTA: Your bill ${invoice.invoice_number} for ${smsMoney(invoice.total)} is now overdue. Please pay by bank transfer (details at occta.co.uk/dashboard) or call us free on 0800 260 6626.`,
+          overdue_14: `OCCTA: Your bill ${invoice.invoice_number} for ${smsMoney(invoice.total)} is still unpaid. Please call us free on 0800 260 6626 so we can help.`,
+        };
+        if (smsText[template]) {
+          await sendCustomerSms(supabase, {
+            userId: invoice.user_id,
+            kind: template.startsWith("overdue") ? "payment_failed" : "payment_due",
+            dedupeKey: `invoice_${template}:${invoice.id}`,
+            message: smsText[template]!,
+          });
+        }
+
         if (!profile?.email) {
           console.log(`Skipping invoice ${invoice.invoice_number} - no email found`);
           skipped.push(`${invoice.invoice_number}: no email`);

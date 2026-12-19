@@ -21,6 +21,7 @@ import { assertServiceLive } from "../_shared/billingGate.ts";
 import { buildContractMonthlyLines } from "../_shared/contractMonthlyLines.ts";
 import { mergeReferralCredit, parseReferralCreditRows } from "../_shared/referralCredit.ts";
 import { parsePromoTerms, promoBillLines, type PromoTerms } from "../_shared/promoTerms.ts";
+import { billReadyText, sendCustomerSms } from "../_shared/customerSms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -420,6 +421,13 @@ Deno.serve(perfServe("process-recurring-billing", async (req) => {
           email_provider_message_id: emailMessageId,
           email_error: null,
         }).eq("id", invoiceId);
+
+        await sendCustomerSms(supabase, {
+          userId: svc.user_id,
+          kind: "bill_ready",
+          dedupeKey: `bill_ready:${invoiceId}`,
+          message: billReadyText({ invoiceNumber, total, dueDate: dueDateIso, directDebit: nextStatus === "awaiting_dd_collection" }),
+        });
       }
 
       // Advance cursor only after email accepted (or already emailed).

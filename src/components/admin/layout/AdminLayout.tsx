@@ -34,6 +34,8 @@ import {
   Plus,
   FileCog,
   LifeBuoy,
+  Menu as MenuIcon,
+  X,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -216,6 +218,8 @@ export const AdminLayout = () => {
   const { open: globalSearchOpen, setOpen: setGlobalSearchOpen } = useGlobalSearch();
   const [searchTerm, setSearchTerm] = useState("");
   const [chatOpen, setChatOpen] = useState(false);
+  // Phone / staff app: the sidebar becomes a slide-out menu with a bottom tab bar.
+  const [menuOpen, setMenuOpen] = useState(false);
   const openChat = useCallback(() => setChatOpen(true), []);
   useEffect(() => {
     window.addEventListener("open-ai-chat", openChat);
@@ -498,39 +502,61 @@ export const AdminLayout = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Persistent Admin Top Bar */}
-      <div className="border-b-2 border-foreground bg-muted/40 px-4 py-1.5">
+      <div className="sticky top-0 z-40 border-b-2 border-foreground bg-muted/95 px-4 py-1.5 lg:static lg:bg-muted/40" style={{ paddingTop: "max(6px, env(safe-area-inset-top))" }}>
         <div className="mx-auto flex max-w-screen-2xl items-center justify-between">
+          <button
+            type="button"
+            className="-ml-2 flex h-10 w-10 items-center justify-center lg:hidden"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open admin menu"
+          >
+            <MenuIcon className="h-5 w-5" />
+          </button>
           <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
             Admin Console
           </span>
           <div className="flex items-center gap-1">
             <Button variant="ghost" size="sm" asChild className="h-8">
               <Link to="/dashboard">
-                <LayoutDashboard className="mr-1.5 h-3.5 w-3.5" />
-                Dashboard
+                <LayoutDashboard className="h-3.5 w-3.5 lg:mr-1.5" />
+                <span className="hidden lg:inline">Dashboard</span>
               </Link>
             </Button>
             <Button variant="ghost" size="sm" asChild className="h-8">
               <Link to="/">
-                <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                Website
+                <ExternalLink className="h-3.5 w-3.5 lg:mr-1.5" />
+                <span className="hidden lg:inline">Website</span>
               </Link>
             </Button>
             <Button variant="ghost" size="sm" onClick={handleSignOut} className="h-8">
-              <LogOut className="mr-1.5 h-3.5 w-3.5" />
-              Log out
+              <LogOut className="h-3.5 w-3.5 lg:mr-1.5" />
+              <span className="hidden lg:inline">Log out</span>
             </Button>
           </div>
         </div>
       </div>
 
       <div className="flex">
-        <aside className="min-h-[calc(100vh-42px)] w-56 border-r border-border bg-muted/20 p-3">
+        {menuOpen && (
+          <button
+            type="button"
+            aria-label="Close admin menu"
+            className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
+        <aside
+          className={`${menuOpen ? "fixed inset-y-0 left-0 z-50 block w-72 overflow-y-auto bg-background shadow-xl" : "hidden"} border-r border-border p-3 lg:static lg:block lg:min-h-[calc(100vh-42px)] lg:w-56 lg:bg-muted/20 lg:shadow-none`}
+          style={menuOpen ? { paddingTop: "max(12px, env(safe-area-inset-top))" } : undefined}
+        >
           <div className="mb-4 flex items-center gap-2 px-1">
             <Badge className="rounded px-2 py-0.5 text-[10px] uppercase">Admin</Badge>
             <span className="font-display text-sm">Ops Console</span>
+            <button type="button" className="ml-auto flex h-9 w-9 items-center justify-center lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close admin menu">
+              <X className="h-5 w-5" />
+            </button>
           </div>
-          <nav className="space-y-0.5">
+          <nav className="space-y-0.5" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
             {navSections.map((section) => {
               const Icon = section.icon;
               if (section.to) {
@@ -559,7 +585,7 @@ export const AdminLayout = () => {
         </aside>
 
         <div className="flex-1">
-          <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
+          <header className="border-b border-border bg-background/90 backdrop-blur lg:sticky lg:top-0 lg:z-10">
             <div className="flex items-center gap-3 px-4 py-2">
               <div className="relative flex-1 max-w-xl">
                 <Button
@@ -617,11 +643,39 @@ export const AdminLayout = () => {
             </div>
           </header>
 
-          <main className="p-4 admin-dense">
+          <main className="p-4 pb-24 admin-dense lg:pb-4">
             <Outlet />
           </main>
         </div>
       </div>
+
+      {/* Bottom tab bar on phones and in the OCCTA Admin app */}
+      <nav
+        aria-label="Admin shortcuts"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t-2 border-foreground bg-background lg:hidden"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
+        {[
+          { to: "/admin/overview", label: "Overview", Icon: LayoutGrid },
+          { to: "/admin/customers", label: "Customers", Icon: Users },
+          { to: "/admin/orders", label: "Orders", Icon: PackageCheck },
+          { to: "/admin/billing", label: "Invoices", Icon: Receipt },
+        ].map(({ to, label, Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/admin/billing"}
+            className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? "bg-primary text-foreground" : "text-muted-foreground"}`}
+          >
+            <Icon className="h-5 w-5" />
+            {label}
+          </NavLink>
+        ))}
+        <button type="button" onClick={() => setMenuOpen(true)} className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-muted-foreground">
+          <MenuIcon className="h-5 w-5" />
+          More
+        </button>
+      </nav>
 
       {chatOpen && (
         <Suspense fallback={null}>

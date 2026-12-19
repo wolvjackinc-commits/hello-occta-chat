@@ -1,6 +1,8 @@
 import { ReactNode, lazy, Suspense, useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Header from "./Header";
+import AppLayout from "@/components/app/AppLayout";
+import { isNativeCustomerApp } from "@/hooks/useAppMode";
 import { Phone, ShieldCheck } from "lucide-react";
 import CheckoutJourneyTracker from "@/components/checkout/CheckoutJourneyTracker";
 import TopicCrosslink from "@/components/seo/TopicCrosslink";
@@ -63,6 +65,18 @@ const Layout = ({ children }: LayoutProps) => {
     window.addEventListener("open-ai-chat", openChat);
     return () => window.removeEventListener("open-ai-chat", openChat);
   }, [openChat]);
+
+  // Inside the OCCTA customer app every page uses the app shell (app header and
+  // bottom tabs) instead of the website header and footer. Checkout keeps its
+  // own focused header and hides the tabs.
+  if (isNativeCustomerApp()) {
+    return (
+      <>
+        <CheckoutJourneyTracker />
+        <AppLayout hideNav={isCheckout}>{children}</AppLayout>
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">

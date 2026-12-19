@@ -56,6 +56,8 @@ initAttribution();
 reportOutreachClick();
 
 // ── Render ──
+// Native OCCTA apps (Google Play / App Store): app-feel tweaks in index.css.
+if (/\bOCCTA(Admin)?App\//.test(navigator.userAgent)) document.documentElement.classList.add("native-app");
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

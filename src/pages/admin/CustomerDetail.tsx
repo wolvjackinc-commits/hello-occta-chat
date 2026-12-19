@@ -23,6 +23,7 @@ import { OrderOperationsCard } from "@/components/admin/OrderOperationsCard";
 import { CancellationCasesCard } from "@/components/admin/CancellationCasesCard";
 import { CustomerActionsCard } from "@/components/admin/CustomerActionsCard";
 import { CustomerSendEmailDialog } from "@/components/admin/CustomerSendEmailDialog";
+import { CustomerSendSmsDialog } from "@/components/admin/CustomerSendSmsDialog";
 import { CustomerCreateTicketDialog } from "@/components/admin/CustomerCreateTicketDialog";
 import { BillingSchedulePanel } from "@/components/admin/BillingSchedulePanel";
 import { CustomerPaymentReconPanel } from "@/components/admin/paymentRecon/CustomerPaymentReconPanel";
@@ -601,10 +602,14 @@ const CustomerDetailContent = ({
 
         <TabsContent value="communications" className="mt-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground">All emails sent to this customer — automated and manual — appear here.</p>
+            <p className="text-xs text-muted-foreground">All emails sent to this customer — automated and manual — appear here. Texts are listed under "Send text".</p>
             <div className="flex gap-2">
               <CustomerSendEmailDialog
                 customer={{ id: overview.id, full_name: overview.full_name, email: overview.email, account_number: overview.account_number }}
+                onSent={refetch}
+              />
+              <CustomerSendSmsDialog
+                customer={{ id: overview.id, full_name: overview.full_name, phone: overview.phone ?? null, account_number: overview.account_number }}
                 onSent={refetch}
               />
               <CustomerCreateTicketDialog

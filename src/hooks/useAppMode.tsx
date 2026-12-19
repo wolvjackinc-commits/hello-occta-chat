@@ -1,7 +1,15 @@
 import { useState, useEffect } from 'react';
 
+/** True inside the OCCTA customer app from Google Play / the App Store (mobile/customer). */
+export const isNativeCustomerApp = () =>
+  typeof navigator !== 'undefined' && /\bOCCTAApp\//.test(navigator.userAgent);
+
+/** True inside the OCCTA Admin staff app (mobile/admin). */
+export const isNativeAdminApp = () =>
+  typeof navigator !== 'undefined' && /\bOCCTAAdminApp\//.test(navigator.userAgent);
+
 export const useAppMode = () => {
-  const [isAppMode, setIsAppMode] = useState(false);
+  const [isAppMode, setIsAppMode] = useState(() => isNativeCustomerApp());
 
   useEffect(() => {
     // Check if running as installed PWA (standalone mode)
@@ -10,7 +18,7 @@ export const useAppMode = () => {
       const isIOSStandalone = (window.navigator as any).standalone === true;
       const isInWebAppiOS = (window.navigator as any).standalone;
       
-      setIsAppMode(isStandalone || isIOSStandalone || isInWebAppiOS);
+      setIsAppMode(isStandalone || isIOSStandalone || isInWebAppiOS || isNativeCustomerApp());
     };
 
     checkAppMode();

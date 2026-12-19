@@ -1,0 +1,36 @@
+{
+  "appId": "uk.co.occta.app",
+  "appName": "OCCTA",
+  "webDir": "www",
+  "server": {
+    "url": "https://www.occta.co.uk/",
+    "allowNavigation": [
+      "www.occta.co.uk",
+      "occta.co.uk",
+      "*.supabase.co"
+    ],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "appendUserAgent": "OCCTAApp/1.0",
+    "allowMixedContent": false,
+    "backgroundColor": "#FFE500",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "ios": {
+    "appendUserAgent": "OCCTAApp/1.0",
+    "contentInset": "automatic",
+    "backgroundColor": "#FFE500"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#FFE500",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "backgroundColor": "#FFE500",
+      "style": "LIGHT"
+    }
+  }
+}

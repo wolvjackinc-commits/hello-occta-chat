@@ -1,0 +1,12 @@
+{
+  "name": "occta-customer-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OCCTA mobile app (Capacitor shell around www.occta.co.uk/)",
+  "scripts": { "sync": "cap sync", "assets": "capacitor-assets generate --iconBackgroundColor '#FFE500' --splashBackgroundColor '#FFE500'" },
+  "dependencies": {
+    "@capacitor/android": "^7", "@capacitor/app": "^7", "@capacitor/core": "^7", "@capacitor/ios": "^7",
+    "@capacitor/splash-screen": "^7", "@capacitor/status-bar": "^7"
+  },
+  "devDependencies": { "@capacitor/cli": "^7", "@capacitor/assets": "^3" }
+}

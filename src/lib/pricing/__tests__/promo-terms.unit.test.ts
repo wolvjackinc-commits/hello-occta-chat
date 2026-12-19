@@ -114,5 +114,8 @@ describe("resolver: Flex 30 set-up from flexSetup", () => {
     expect(off.setup.label).not.toContain("bill 13");
     expect(lock.setup.label).not.toContain("bill 13");
     expect(on.monthly_total_incl_vat).toBe(off.monthly_total_incl_vat);
+    // A supplier connection fee does not change the flat set-up the customer sees.
+    const withFee = resolveBuildPlanPrice(input("flex_30"), fp({ flexSetup: { enabled: true, amountInclVat: 29.99, creditOnBill: 13 } }), [{ ...cand, connection_fee_net: 70 }]) as any;
+    expect(withFee.setup.oneOff).toBe(29.99);
   });
 });

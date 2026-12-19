@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 // Resolve Build Your Plan customer pricing — preview endpoint.
 // Delegates all logic to _shared/buildPlanResolver and strips internal fields.
 

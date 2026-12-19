@@ -88,3 +88,28 @@ jobs:
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build | tail -20
+
+  # Puts the latest test APKs on a GitHub pre-release so they can be downloaded
+  # straight onto a phone (open the release page while signed in to GitHub).
+  publish-test-apks:
+    needs: android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Update the "app-test" pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir -p apks
+          cp out/occta-customer-android/apk/debug/app-debug.apk apks/OCCTA-test.apk
+          cp out/occta-admin-android/apk/debug/app-debug.apk apks/OCCTA-Admin-test.apk
+          gh release view app-test -R "$REPO" >/dev/null 2>&1 || \
+            gh release create app-test -R "$REPO" --prerelease --target "$SHA" \
+              --title "OCCTA apps - test builds" --notes "Debug builds for testing on a phone. Not for the store."
+          gh release upload app-test apks/*.apk -R "$REPO" --clobber

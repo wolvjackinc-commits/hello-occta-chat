@@ -5624,6 +5624,49 @@ export type Database = {
           },
         ]
       }
+      customer_sms_log: {
+        Row: {
+          body: string
+          created_at: string
+          dedupe_key: string
+          error: string | null
+          id: string
+          kind: string
+          provider_message_id: string | null
+          sent_at: string | null
+          status: string
+          to_masked: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          dedupe_key: string
+          error?: string | null
+          id?: string
+          kind: string
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+          to_masked: string
+          user_id?: string | null
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          dedupe_key?: string
+          error?: string | null
+          id?: string
+          kind?: string
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+          to_masked?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       customer_standing_events: {
         Row: {
           created_at: string
@@ -11272,6 +11315,7 @@ export type Database = {
           rewards_unlock_rule: string
           sim_checkout_mode: string
           singleton: boolean
+          sms_notifications_enabled: boolean
           start_date_max_days: number
           two_document_contract_flow_enabled: boolean
           unified_journey_enabled: boolean
@@ -11316,6 +11360,7 @@ export type Database = {
           rewards_unlock_rule?: string
           sim_checkout_mode?: string
           singleton?: boolean
+          sms_notifications_enabled?: boolean
           start_date_max_days?: number
           two_document_contract_flow_enabled?: boolean
           unified_journey_enabled?: boolean
@@ -11359,6 +11404,7 @@ export type Database = {
           rewards_unlock_rule?: string
           sim_checkout_mode?: string
           singleton?: boolean
+          sms_notifications_enabled?: boolean
           start_date_max_days?: number
           two_document_contract_flow_enabled?: boolean
           unified_journey_enabled?: boolean
@@ -19020,6 +19066,7 @@ export type Database = {
           rewards_unlock_rule: string
           sim_checkout_mode: string
           singleton: boolean
+          sms_notifications_enabled: boolean
           start_date_max_days: number
           two_document_contract_flow_enabled: boolean
           unified_journey_enabled: boolean

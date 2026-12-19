@@ -272,8 +272,8 @@ export function resolveBuildPlanPrice(
   // bill (see _shared/promoTerms.ts). Applies only when switched on.
   const v2FlexSetup = i.plan_term === "flex_30" && i.setup_option === "remote" ? flexSetupCharge(fp.raw) : null;
   if (v2FlexSetup != null) {
-    // Never below the supplier's own connection cost.
-    setupOneOff = Math.max(v2FlexSetup, connectionFloor);
+    // Flat set-up as the owner decided; OCCTA absorbs any supplier connection fee.
+    setupOneOff = v2FlexSetup;
     setupLabel = "Set-up";
   }
   // Owner-set limited offer: standard (remote) network activation is free.

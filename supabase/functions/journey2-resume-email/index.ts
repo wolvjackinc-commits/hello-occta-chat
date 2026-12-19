@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 import { getCronSecret, isCronSecret } from "../_shared/cronSecret.ts";
 /**
  * Journey 2 — abandoned-checkout recovery worker (3 stages).

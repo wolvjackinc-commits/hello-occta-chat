@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 /**
  * Journey 2 — prepare the contractual documents from one canonical snapshot.
  *

@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 // Public endpoint: customer submits Build Plan selections + contact details.
 // Server re-resolves price (never trusts client numbers) and either:
 //   - Creates a quote_request + customer-ready quote (token returned), or

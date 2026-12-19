@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 import { corsHeaders, jsonResponse, getServiceClient, sha256Hex, requireStaff, checkRateLimit, getRequestIp } from "../_shared/quoteHelpers.ts";
 import { routerEquipmentLine, normaliseRouterOption } from "../_shared/routerSummary.ts";
 // @ts-expect-error - npm specifier resolved at runtime

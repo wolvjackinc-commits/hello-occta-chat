@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 import { consumerContractReleaseBlockForDb } from "../_shared/consumerContractRelease.ts";
 import { corsHeaders, jsonResponse, getServiceClient, requireStaff, generateTokenPair, sha256Hex } from "../_shared/quoteHelpers.ts";
 import {

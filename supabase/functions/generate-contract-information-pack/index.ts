@@ -1,3 +1,4 @@
+// Redeploy marker 2026-12-19: shared resolver / journey2 / promoTerms changed (V2 offers).
 import { consumerContractReleaseBlockForDb } from "../_shared/consumerContractRelease.ts";
 // Phase B — generates the OCCTA Contract Information & Customer Agreement Pack
 // (long document). Service-aware. Behind two_document_contract_flow_enabled.

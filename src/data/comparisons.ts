@@ -38,7 +38,7 @@ function makeComparison(slug: string, competitor: string): Comparison {
   return {
     slug,
     competitor,
-    metaTitle: `OCCTA vs ${competitor} Broadband — Compare Current Terms`,
+    metaTitle: `OCCTA vs ${/broadband$/i.test(competitor) ? competitor : `${competitor} Broadband`} — Compare Current Terms`,
     metaDescription: `Compare OCCTA broadband with ${competitor}: monthly price, minimum term, scheduled price changes, setup, speeds and exit terms to check before you choose.`,
     keywords: `OCCTA vs ${competitor}, ${competitor} broadband comparison, broadband contract comparison, Flex 30, Price Lock 24`,
     heroTitle: `OCCTA vs ${competitor.toUpperCase()}`,

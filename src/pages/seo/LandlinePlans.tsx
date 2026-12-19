@@ -18,7 +18,7 @@ export default function LandlinePlansSeo() {
       metaDescription={`Digital Home Phone from £${getFromPrices().landline}/mo on pay-as-you-go calls. Keep your existing landline number, add unlimited UK calls for £${unlimitedUk}/mo, works over fibre. Ready for the 2027 PSTN switch-off.`}
       canonical="/landline-plans"
       h1="Landline plans that survive the PSTN switch-off"
-      shortAnswer={`OCCTA Digital Home Phone runs over your broadband from £${getFromPrices().landline}/mo on pay-as-you-go calls. You keep your existing landline number, can add unlimited UK landline and mobile calls for £${unlimitedUk}/mo, and stay covered when Openreach switches off the copper network by 2027.`}
+      shortAnswer={`OCCTA Digital Home Phone runs over your broadband from £${getFromPrices().landline}/mo on pay-as-you-go calls. You keep your existing landline number, can add unlimited UK landline and mobile calls for £${unlimitedUk}/mo, and stay covered when Openreach switches off the copper network, which it plans to finish by 31 January 2027.`}
       intro="The traditional landline is going away. Digital Home Phone (VoIP) replaces it — same handset, same number, same behaviour, just plugged into the router instead of the wall."
       sections={[
         { heading: "How it works", body: "Your existing corded or DECT phone plugs into the OCCTA router's green port. Anyone can still ring your number. You can still call 999. No new handset needed." },
@@ -30,7 +30,7 @@ export default function LandlinePlansSeo() {
         { question: "Do I need to buy a new phone?", answer: "No. Any BT-style corded or DECT cordless phone plugs into the router's phone port. If your handset has a normal RJ11 connector, it works." },
         { question: "Can I keep my number?", answer: "Yes, in almost all cases. Provide your existing landline number at checkout and we handle the port." },
         { question: "What happens in a power cut?", answer: "Digital Voice needs power. We supply a free battery back-up unit to eligible vulnerable customers, and always recommend a mobile as a secondary option. See our vulnerable customers policy." },
-        { question: "Can I still dial 999?", answer: "Yes. 999 and 112 work exactly the same and your address is registered with the emergency operator." },
+        { question: "Can I still dial 999?", answer: "Yes. 999 and 112 calls work over Digital Voice while your broadband and router are working, and your address is registered with the emergency operator. In a power cut or broadband outage a digital phone stops working unless it has battery back-up, so keep a charged mobile for emergencies." },
         { question: "Do I need OCCTA broadband to have Digital Home Phone?", answer: "Yes — Digital Voice runs over your OCCTA broadband. If you'd rather not switch broadband, we can point you at a standalone VoIP provider." },
       ]}
       relatedLinks={[

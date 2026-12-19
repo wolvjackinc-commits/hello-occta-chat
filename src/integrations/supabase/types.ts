@@ -5024,6 +5024,7 @@ export type Database = {
           price_change_snapshot: Json | null
           price_rise_policy: string
           privacy_version: string
+          promo_terms: Json | null
           public_token_hash: string | null
           quote_id: string
           quote_request_id: string
@@ -5126,6 +5127,7 @@ export type Database = {
           price_change_snapshot?: Json | null
           price_rise_policy: string
           privacy_version?: string
+          promo_terms?: Json | null
           public_token_hash?: string | null
           quote_id: string
           quote_request_id: string
@@ -5227,6 +5229,7 @@ export type Database = {
           price_change_snapshot?: Json | null
           price_rise_policy?: string
           privacy_version?: string
+          promo_terms?: Json | null
           public_token_hash?: string | null
           quote_id?: string
           quote_request_id?: string
@@ -12527,6 +12530,7 @@ export type Database = {
           plan_type: Database["public"]["Enums"]["plan_type_kind"]
           price_change_snapshot: Json | null
           price_rise_policy: string
+          promo_terms: Json | null
           public_token_hash: string | null
           quote_number: string
           quote_request_id: string
@@ -12632,6 +12636,7 @@ export type Database = {
           plan_type: Database["public"]["Enums"]["plan_type_kind"]
           price_change_snapshot?: Json | null
           price_rise_policy?: string
+          promo_terms?: Json | null
           public_token_hash?: string | null
           quote_number?: string
           quote_request_id: string
@@ -12736,6 +12741,7 @@ export type Database = {
           plan_type?: Database["public"]["Enums"]["plan_type_kind"]
           price_change_snapshot?: Json | null
           price_rise_policy?: string
+          promo_terms?: Json | null
           public_token_hash?: string | null
           quote_number?: string
           quote_request_id?: string

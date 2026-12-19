@@ -18,6 +18,7 @@ import {
   corsHeaders, jsonResponse, getServiceClient, sha256Hex, checkRateLimit,
   getRequestIp, generateTokenPair,
 } from "../_shared/quoteHelpers.ts";
+import { buildPromoTerms } from "../_shared/promoTerms.ts";
 import { loadJourneySettings, resolveJourney2Price, planNameFor, JOURNEY2_SETUP } from "../_shared/journey2.ts";
 import { RESOLVER_VERSION } from "../_shared/buildPlanResolver.ts";
 import {
@@ -334,6 +335,13 @@ Deno.serve(async (req) => {
       monthly_gross,
       setup_net, setup_vat_amount: round2(setup_gross - setup_net), setup_gross,
       router_net, router_vat_amount: round2(router_gross - router_net), router_gross,
+      // V2 intro offer / set-up credit, fixed at the moment the contract is prepared.
+      promo_terms: buildPromoTerms((settings as any).fair_pricing ?? {}, {
+        plan_term: session.plan_term,
+        customer_type: "residential",
+        monthly_broadband_incl_vat: Number(priced.monthly_broadband_incl_vat ?? 0),
+        setup_incl_vat: setup_gross,
+      }),
       total_due_today_gross: 0,
       expires_at: expiresAt,
       token_expires_at: expiresAt,

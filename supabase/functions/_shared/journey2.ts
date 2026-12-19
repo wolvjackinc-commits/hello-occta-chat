@@ -13,6 +13,7 @@ import {
   type SpeedBucket, type PlanTerm, type RouterChoice, type RouterPayType,
   type SetupChoice, type AddonId, type ResolvedPriced,
 } from "./buildPlanResolver.ts";
+import { buildPromoTerms } from "./promoTerms.ts";
 
 // OCCTA's customer-facing catalogue has four speed bands. A band is published
 // only when the authoritative resolver can produce an exact, margin-safe price.
@@ -162,6 +163,10 @@ export type CatalogueTerm = {
   setup_one_off?: number; setup_label?: string;
   /** Normal setup charge while a limited offer makes it free (display only). */
   setup_was_one_off?: number;
+  /** V2 24-month intro offer, when open: broadband price for the intro months. */
+  intro_offer?: { broadband_monthly_incl_vat: number; full_months: number; order_deadline: string; normal_broadband_monthly_incl_vat: number };
+  /** V2 no-contract set-up credit: the monthly bill number that pays the set-up back. */
+  setup_credit_on_bill?: number;
 };
 export type CataloguePlan = {
   speed_bucket: SpeedBucket;
@@ -286,6 +291,20 @@ export async function buildCatalogue(
         setup_one_off: round2(r.setup.oneOff),
         setup_label: r.setup.label,
         ...(r.setup.wasOneOff ? { setup_was_one_off: r.setup.wasOneOff } : {}),
+        ...(() => {
+          const promo = buildPromoTerms((settings as any).fair_pricing ?? {}, {
+            plan_term: term, customer_type, monthly_broadband_incl_vat: r.monthly_broadband_incl_vat, setup_incl_vat: r.setup.oneOff,
+          });
+          return {
+            ...(promo?.intro_offer ? { intro_offer: {
+              broadband_monthly_incl_vat: promo.intro_offer.intro_monthly_incl_vat,
+              full_months: promo.intro_offer.full_months,
+              order_deadline: promo.intro_offer.order_deadline,
+              normal_broadband_monthly_incl_vat: promo.intro_offer.normal_broadband_monthly_incl_vat,
+            } } : {}),
+            ...(promo?.setup_credit ? { setup_credit_on_bill: promo.setup_credit.credit_on_bill } : {}),
+          };
+        })(),
       };
       if (!anchor) anchor = r;
     }

@@ -4,6 +4,7 @@ import { routerEquipmentLine, normaliseRouterOption } from "../_shared/routerSum
 import { jsPDF } from "npm:jspdf@2.5.1";
 
 import { consumerContractReleaseBlockForDb } from "../_shared/consumerContractRelease.ts";
+import { introContractBroadbandTotal, parsePromoTerms } from "../_shared/promoTerms.ts";
 
 const BUCKET = "contract-pdfs";
 const SIGNED_URL_TTL = 60 * 60 * 24 * 7;
@@ -162,6 +163,11 @@ function renderPdf(cs: any): Uint8Array {
     row("Recurring price", `${fmtMoney(cs.business_monthly_ex_vat)} per month excl. VAT (${fmtMoney(cs.business_monthly_incl_vat)} incl. VAT)`);
   } else {
     row("Recurring price", `${fmtMoney(cs.monthly_price_incl_vat)} per month (incl. VAT)`);
+    const promo = parsePromoTerms(cs.promo_terms);
+    if (promo?.intro_offer) {
+      row("Intro offer", `${promo.intro_offer.summary} Broadband total over 24 months: ${fmtMoney(introContractBroadbandTotal(promo.intro_offer))}.`);
+    }
+    if (promo?.setup_credit) row("Set-up credit", promo.setup_credit.summary);
   }
   const routerSel = normaliseRouterOption(cs.router_option);
   if (routerSel && routerSel.monthly > 0) {

@@ -19,6 +19,7 @@ import {
 import { assertServiceLive } from "../_shared/billingGate.ts";
 import { buildContractMonthlyLines } from "../_shared/contractMonthlyLines.ts";
 import { mergeReferralCredit, parseReferralCreditRows } from "../_shared/referralCredit.ts";
+import { parsePromoTerms, promoBillLines, type PromoTerms } from "../_shared/promoTerms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -112,10 +113,12 @@ Deno.serve(perfServe("process-recurring-billing", async (req) => {
       let vatMode: VatMode = "inclusive";
       let monthlyMinor = poundsToMinor(svc.price_monthly);
       let contractAddons: Array<{ id?: string; label?: string; monthly?: number }> = [];
+      let promoTerms: PromoTerms | null = null;
       if (svc.contract_summary_id) {
         const { data: cs } = await supabase.from("contract_summaries")
-          .select("customer_type, monthly_price_incl_vat, business_monthly_ex_vat, selected_addons")
+          .select("customer_type, monthly_price_incl_vat, business_monthly_ex_vat, selected_addons, promo_terms")
           .eq("id", svc.contract_summary_id).maybeSingle();
+        promoTerms = parsePromoTerms(cs?.promo_terms);
         contractAddons = Array.isArray(cs?.selected_addons)
           ? (cs.selected_addons as Array<{ id?: string; label?: string; monthly?: number }>)
           : [];
@@ -201,6 +204,25 @@ Deno.serve(perfServe("process-recurring-billing", async (req) => {
         vatMode,
         vatRate: 20,
       }).lines;
+
+      // V2 intro offer / set-up credit: count full monthly bills already issued
+      // for this service before this period (a first part-month bill is not counted).
+      if (promoTerms) {
+        const { count: priorMonthlyBills, error: priorErr } = await supabase
+          .from("invoices")
+          .select("id", { count: "exact", head: true })
+          .eq("service_id", svc.id)
+          .eq("invoice_type", "monthly")
+          .lt("billing_period_start", periodStart)
+          .not("status", "in", "(cancelled,void)");
+        if (priorErr) throw new Error(`promo_bill_count_failed:${priorErr.message}`);
+        rawLines.push(...promoBillLines({
+          promo: promoTerms,
+          billKind: "monthly",
+          priorMonthlyBills: Number(priorMonthlyBills ?? 0),
+          periodLabel,
+        }));
+      }
 
       const baseTotals = itemiseInvoice(rawLines, vatMode, 20);
       let totals = baseTotals;

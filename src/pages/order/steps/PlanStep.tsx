@@ -160,6 +160,11 @@ export default function PlanStep({
                 <span className="whitespace-nowrap pl-7 text-left sm:pl-0 sm:text-right">
                   <span className="block font-bold">{money(info.monthly_incl_vat)}<span className="text-xs font-normal">/mo</span></span>
                   <span className="block text-[11px] text-muted-foreground">{money(info.monthly_ex_vat)} + {money(info.vat_amount)} VAT</span>
+                  {info.intro_offer && (
+                    <span className="block text-[11px] font-semibold">
+                      Broadband {money(info.intro_offer.broadband_monthly_incl_vat)}/mo for your first {info.intro_offer.full_months} monthly bills
+                    </span>
+                  )}
                   {info.setup_was_one_off ? (
                     <span className="block text-[11px] font-medium">
                       <SetupCharge oneOff={info.setup_one_off ?? 0} wasOneOff={info.setup_was_one_off} /> activation
@@ -184,6 +189,14 @@ export default function PlanStep({
       {priced && (
         <div className="border-2 border-foreground p-4 text-sm" aria-live="polite">
           <p className="font-semibold">Selected broadband: {money(priced.monthly_incl_vat)}/month including VAT</p>
+          {priced.intro_offer && (
+            <p className="mt-1">
+              Intro offer: broadband is {money(priced.intro_offer.broadband_monthly_incl_vat)} a month for any first part-month and your first {priced.intro_offer.full_months} monthly bills, then {money(priced.intro_offer.normal_broadband_monthly_incl_vat)} a month, fixed for the rest of the 24 months. Router and extras are charged at their normal price.
+            </p>
+          )}
+          {priced.setup_credit_on_bill != null && (priced.setup_one_off ?? 0) > 0 && (
+            <p className="mt-1">Your set-up charge is paid back as a credit on monthly bill {priced.setup_credit_on_bill}.</p>
+          )}
           {priced.setup_was_one_off ? (
             <>
               <p className="mt-1">

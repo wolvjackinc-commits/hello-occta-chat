@@ -1,4 +1,5 @@
 // Shared Fair Broadband Pricing resolver.
+import { flexSetupCharge, readFlexSetupSettings } from "./promoTerms.ts";
 // Giacom V4: exact product economics, strict term/speed matching, fail-closed
 // connection/router costs and margin protection. Supplier economics are never
 // returned to a customer browser; callers must use stripInternal().
@@ -266,6 +267,13 @@ export function resolveBuildPlanPrice(
   } else if (i.setup_option === "engineer") {
     setupOneOff = Math.max(Number(fp.setup.engineer), connectionFloor);
     setupLabel = "Engineer installation";
+  }
+  // OCCTA V2 no-contract set-up: a flat set-up charge, credited back on a later
+  // bill (see _shared/promoTerms.ts). Applies only when switched on.
+  const v2FlexSetup = i.plan_term === "flex_30" && i.setup_option === "remote" ? flexSetupCharge(fp.raw) : null;
+  if (v2FlexSetup != null) {
+    setupOneOff = v2FlexSetup;
+    setupLabel = `Set-up (paid back on monthly bill ${readFlexSetupSettings(fp.raw).creditOnBill})`;
   }
   // Owner-set limited offer: standard (remote) network activation is free.
   let setupWasOneOff: number | undefined;

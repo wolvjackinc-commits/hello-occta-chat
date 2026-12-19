@@ -17,7 +17,13 @@
  * full monthly bills only (the first part-month bill is not counted).
  */
 
-import type { RawLine } from "./billingHelpers.ts";
+// Same shape as RawLine in billingHelpers.ts. Declared here so the browser
+// bundle and the type check never pull in billingHelpers' Deno/esm.sh imports.
+export interface RawLine {
+  description: string;
+  amount_minor: number;
+  period_label?: string | null;
+}
 
 export const INTRO_OFFER_CODE = "INTRO10";
 export const SETUP_CREDIT_CODE = "SETUP_BACK_13";

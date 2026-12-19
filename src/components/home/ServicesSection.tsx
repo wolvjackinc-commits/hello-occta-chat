@@ -40,7 +40,7 @@ const ServicesSection = () => {
       key: "voice",
       title: "Digital Voice",
       subtitle: "Home Phone over broadband",
-      description: "Crystal clear calls through your broadband. Keep your number, use your existing phone. Add-on — requires an active OCCTA broadband connection.",
+      description: "Crystal clear calls through your broadband. Keep your number, use your existing phone. Add-on — needs an active OCCTA broadband connection and power, so it won't work in a power cut without battery back-up.",
       price: `Indicative from £${prices.landline}/mo`,
       link: "/landline",
       Art: VoiceArt,

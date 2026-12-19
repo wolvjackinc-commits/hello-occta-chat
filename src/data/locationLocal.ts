@@ -694,7 +694,7 @@ export const locationLocal: Record<string, LocationLocal> = {
   },
   "solihull": {
     intro: "Solihull broadband from OCCTA starts with the address, not a town-wide promise. This page is for homes in places such as the town centre, Shirley, Olton, and for postcode districts including B90, B91, B92, B93. Village streets in Knowle and Dorridge and the estates around Chelmsley Wood need separate address checks. Price Lock 24 and Flex 30 are the plan styles OCCTA can offer where the address is eligible. The availability checker is what confirms technology, setup and the price for that door.",
-    metaDescription: "Solihull broadband near the town centre (B90). Price Lock 24 or Flex 30 where eligible. Check the exact address for speed, setup and price.",
+    metaDescription: "Solihull broadband near the town centre (B91). Price Lock 24 or Flex 30 where eligible. Check the exact address for speed, setup and price.",
     areas: ["Town centre", "Shirley", "Olton", "Knowle", "Dorridge", "Chelmsley Wood"],
     postcodes: ["B90", "B91", "B92", "B93", "B37"],
     nearby: ["Birmingham", "Coventry", "Warwick"],

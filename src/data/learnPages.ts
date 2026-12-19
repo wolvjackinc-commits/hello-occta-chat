@@ -362,9 +362,9 @@ export const learnPages: LearnPage[] = [
     slug: "digital-voice-explained",
     category: "voice",
     title: "Digital Voice explained — the UK PSTN switch-off — OCCTA",
-    metaDescription: "The UK's PSTN switch-off means every landline moves to Digital Voice by 2027. Here's what changes, what stays the same, and what you need to do.",
+    metaDescription: "The UK's PSTN switch-off moves landlines to Digital Voice by 31 January 2027. Here's what changes, what stays the same, and what you need to do.",
     h1: "Digital Voice and the PSTN switch-off explained",
-    shortAnswer: "The old copper telephone network (PSTN) is being switched off by 2027. Home phones now run over broadband — same number, same handset in most cases, just a different socket.",
+    shortAnswer: "The old copper telephone network (PSTN) is being switched off, and Openreach plans to finish by 31 January 2027. Home phones now run over broadband — same number, same handset in most cases, just a different socket.",
     intro: "This is the biggest change to UK telecoms in decades. If you've had a landline for years, here's what it means for you.",
     sections: [
       { heading: "What is PSTN?", body: "PSTN is the analogue phone network that's carried voices over copper wires since the 1800s. It's expensive to maintain and being retired." },

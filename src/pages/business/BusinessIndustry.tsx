@@ -32,7 +32,7 @@ const BusinessIndustryPage = () => {
             <div>
               <HeroKicker>For {industry.name}</HeroKicker>
               <HeroTitle size="sm">{industry.hero}</HeroTitle>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">A practical telecom design for {industry.name.toLowerCase()} teams, with availability, care level and resilience options checked against the actual site.</p>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">A practical telecom design for {industry.name.toLowerCase()}, with availability, care level and resilience options checked against the actual site.</p>
             </div>
             <div className="hidden border-[3px] border-white bg-white p-6 lg:block">
               <BuildingArt className="h-auto w-full" />

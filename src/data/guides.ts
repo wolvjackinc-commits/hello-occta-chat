@@ -77,7 +77,7 @@ export const guides: Guide[] = [
       {
         heading: 'How Much Does It Cost?',
         paragraphs: [
-          'OCCTA Flex 30 headline pricing starts from £37.99 per month for the Essential public speed band where offered. Price Lock 24 headline pricing starts from £34.99. Final price, technology, address-specific speed information, setup and router choices are confirmed before acceptance.',
+          'OCCTA Flex 30 headline pricing starts from £36.99 per month for the Essential public speed band where offered. Price Lock 24 headline pricing starts from £34.99. Final price, technology, address-specific speed information, setup and router choices are confirmed before acceptance.',
           'Compare the total monthly and one-off cost, term and any scheduled price change shown before sign-up. OCCTA contract version 2026.10.1 does not schedule CPI-, RPI-, inflation-linked or percentage-based rises on residential broadband.',
         ],
       },

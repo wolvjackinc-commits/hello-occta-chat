@@ -37,7 +37,7 @@ export interface AddonChoice {
  * and the database's governed headline has moved on (Giacom V4, Aug 2026).
  * Advertise prices from chargedPrices.ts instead.
  * Starting headline prices (incl. VAT, residential):
- *   Essential up to 80    — PL24 £34.99 / Flex £37.99
+ *   Essential up to 80    — PL24 £34.99 / Flex £36.99
  *   Superfast up to 330   — PL24 £39.99 / Flex £44.99
  *   Ultrafast up to 550   — PL24 £49.99 / Flex £52.99
  *   Gigabit up to 1000    — PL24 £49.99 / Flex £52.99
@@ -46,10 +46,10 @@ export interface AddonChoice {
  */
 export const FAIR_PRICING_DEFAULTS = {
   headline: {
-    essential: { lock24: 34.99, flex30: 37.99 },
-    superfast: { lock24: 39.99, flex30: 44.99 },
-    ultrafast: { lock24: 49.99, flex30: 52.99 },
-    gigabit:   { lock24: 49.99, flex30: 52.99 },
+    essential: { lock24: 34.99, flex30: 36.99 },
+    superfast: { lock24: 39.99, flex30: 40.99 },
+    ultrafast: { lock24: 50.99, flex30: 51.99 },
+    gigabit:   { lock24: 54.99, flex30: 55.99 },
   },
   router: {
     standardOneOff: 94.99, standardMonthly: 4.99,

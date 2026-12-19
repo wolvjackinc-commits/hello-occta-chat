@@ -20,15 +20,16 @@ describe("advertised broadband prices match the charged rate card", () => {
     expect(Number(getFromPrices().broadband)).toBe(cheapest);
   });
 
-  it("every charged Price Lock 24 price is in the Giacom V4 contract rate card", () => {
-    const ratecard = fs.readFileSync("supabase/migrations/20260810144000_contract_summary_v4_ratecard.sql", "utf8");
+  it("every charged Price Lock 24 price is in the OCCTA V2 headline price migration", () => {
+    const ratecard = fs.readFileSync("supabase/migrations/20261219053000_occta_v2_headline_prices.sql", "utf8");
     for (const b of PUBLIC_SPEED_BUCKETS) {
       expect(ratecard).toContain(CHARGED_PRICES[b].lock24.toFixed(2));
     }
   });
 
-  it("never advertises the superseded pre-V4 starting prices", () => {
-    expect(CHARGED_PRICES.superfast.lock24).not.toBe(39.99);
+  it("never advertises a price below the resolver's safe price on current supplier costs", () => {
+    // Superfast Flex 30 headline is 40.99, but the 330Mb 1-month supply bumps it to 41.99.
+    expect(CHARGED_PRICES.superfast.flex30).toBe(41.99);
     expect(CHARGED_PRICES.gigabit.lock24).not.toBe(49.99);
   });
 });

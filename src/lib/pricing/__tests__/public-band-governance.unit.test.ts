@@ -8,10 +8,10 @@ const read = (p: string) => fs.readFileSync(p, "utf8");
 
 // Governed customer-facing prices (incl. VAT, residential).
 const GOVERNED = {
-  essential: { lock24: 34.99, flex30: 37.99 },
-  superfast: { lock24: 39.99, flex30: 44.99 },
-  ultrafast: { lock24: 49.99, flex30: 52.99 },
-  gigabit: { lock24: 49.99, flex30: 52.99 },
+  essential: { lock24: 34.99, flex30: 36.99 },
+  superfast: { lock24: 39.99, flex30: 40.99 },
+  ultrafast: { lock24: 50.99, flex30: 51.99 },
+  gigabit: { lock24: 54.99, flex30: 55.99 },
 } as const;
 
 describe("four governed public broadband bands", () => {

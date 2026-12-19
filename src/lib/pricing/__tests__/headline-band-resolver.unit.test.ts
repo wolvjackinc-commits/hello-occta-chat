@@ -58,34 +58,34 @@ const priced = (r: ReturnType<typeof resolveBuildPlanPrice>): ResolvedPriced => 
 };
 
 describe("public headline bands survive supplier economics", () => {
-  it("keeps 330 Mbps Superfast at 39.99 PL24 / 44.99 Flex", () => {
+  it("keeps 330 Mbps Superfast at 39.99 PL24 / 40.99 Flex", () => {
     const pl = priced(resolveBuildPlanPrice({ ...base, speed_bucket: "superfast", plan_term: "price_lock_24" }, fp, [candidate({ min_term_months: 24 })]));
     const flex = priced(resolveBuildPlanPrice({ ...base, speed_bucket: "superfast", plan_term: "flex_30" }, fp, [candidate()]));
     expect(pl.monthly_broadband_incl_vat).toBe(39.99);
     expect(pl.bumped).toBe(false);
-    expect(flex.monthly_broadband_incl_vat).toBe(44.99);
+    expect(flex.monthly_broadband_incl_vat).toBe(40.99);
     expect(flex.bumped).toBe(false);
   });
 
-  it("keeps 1000 Mbps traffic on the public Ultrafast band at 49.99 PL24 / 52.99 Flex", () => {
+  it("keeps 1000 Mbps traffic on the Gigabit band at 54.99 PL24 / 55.99 Flex", () => {
     // A 1000 Mbps line resolves through the internal gigabit supplier bucket, which
     // must price and label as the public Ultrafast band — never a fourth plan.
     const giga = candidate({ product_name: "Giacom FTTP 1000/115", download_speed_mbps: 1000, upload_speed_mbps: 115, supplier_monthly_net: 33, bucket_hint: "gigabit" });
     const pl = priced(resolveBuildPlanPrice({ ...base, speed_bucket: "gigabit", plan_term: "price_lock_24" }, fp, [{ ...giga, min_term_months: 24 }]));
     const flex = priced(resolveBuildPlanPrice({ ...base, speed_bucket: "gigabit", plan_term: "flex_30" }, fp, [giga]));
-    expect(pl.monthly_broadband_incl_vat).toBe(49.99);
-    expect(flex.monthly_broadband_incl_vat).toBe(52.99);
+    expect(pl.monthly_broadband_incl_vat).toBe(54.99);
+    expect(flex.monthly_broadband_incl_vat).toBe(55.99);
     expect(JSON.stringify(pl)).not.toMatch(/gigabit fibre/i);
     // The internal 550 bucket prices identically, so no fourth public price exists.
     const mid = candidate({ product_name: "Giacom FTTP 500/70", download_speed_mbps: 500, upload_speed_mbps: 70, supplier_monthly_net: 30, bucket_hint: "ultrafast" });
-    expect(priced(resolveBuildPlanPrice({ ...base, speed_bucket: "ultrafast", plan_term: "flex_30" }, fp, [mid])).monthly_broadband_incl_vat).toBe(52.99);
+    expect(priced(resolveBuildPlanPrice({ ...base, speed_bucket: "ultrafast", plan_term: "flex_30" }, fp, [mid])).monthly_broadband_incl_vat).toBe(51.99);
   });
 
-  it("keeps Essential at 34.99 PL24 / 37.99 Flex", () => {
+  it("keeps Essential at 34.99 PL24 / 36.99 Flex", () => {
     const ess = candidate({ product_name: "Giacom SOGEA 80/20", download_speed_mbps: 80, upload_speed_mbps: 20, technology: "SOGEA", supplier_monthly_net: 19, bucket_hint: "essential" });
     const input = { ...base, primary_technology: "SOGEA", max_download: 80 };
     expect(priced(resolveBuildPlanPrice({ ...input, speed_bucket: "essential", plan_term: "price_lock_24" }, fp, [{ ...ess, min_term_months: 24 }])).monthly_broadband_incl_vat).toBe(34.99);
-    expect(priced(resolveBuildPlanPrice({ ...input, speed_bucket: "essential", plan_term: "flex_30" }, fp, [ess])).monthly_broadband_incl_vat).toBe(37.99);
+    expect(priced(resolveBuildPlanPrice({ ...input, speed_bucket: "essential", plan_term: "flex_30" }, fp, [ess])).monthly_broadband_incl_vat).toBe(36.99);
   });
 
   it("auto-bumps only the individual quote when an exact product is too expensive", () => {
@@ -94,7 +94,7 @@ describe("public headline bands survive supplier economics", () => {
     expect(r.bumped).toBe(true);
     expect(r.monthly_broadband_incl_vat).toBeGreaterThan(39.99);
     // Headline configuration itself is untouched by the bump.
-    expect(fp.headline.superfast).toEqual({ lock24: 39.99, flex30: 44.99 });
+    expect(fp.headline.superfast).toEqual({ lock24: 39.99, flex30: 40.99 });
   });
 
   it("routes to manual quote instead of bumping when auto-bump is disabled", () => {

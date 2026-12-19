@@ -10,7 +10,7 @@ import { MotionConfig } from "framer-motion";
 import { BrandSection, HeroKicker, HeroTitle, PosterBreadcrumb, PosterStage, Reveal, SectionEyebrow } from "@/components/brand/kit";
 
 const providers = [
-  { name: "OCCTA Flex 30", price: "From £37.99/mo", term: "30-day rolling", midRise: "No scheduled CPI/RPI/percentage rise under v2026.10.1", credit: "Check order terms", exit: "No remaining-month ETF; valid disclosed network charge may apply", highlight: true },
+  { name: "OCCTA Flex 30", price: "From £36.99/mo", term: "30-day rolling", midRise: "No scheduled CPI/RPI/percentage rise under v2026.10.1", credit: "Check order terms", exit: "No remaining-month ETF; valid disclosed network charge may apply", highlight: true },
   { name: "OCCTA Price Lock 24", price: "From £34.99/mo", term: "24-month minimum", midRise: "No scheduled CPI/RPI/percentage rise under v2026.10.1", credit: "Check order terms", exit: "ETF may apply during minimum term", highlight: false },
   { name: "Other UK providers", price: "Varies", term: "Varies by tariff", midRise: "Check exact pounds-and-pence disclosure", credit: "Varies by provider and product", exit: "Depends on accepted contract", highlight: false },
 ];
@@ -51,7 +51,7 @@ const NoContractBroadbandComparisonPage = () => {
       <PosterStage>
         <PosterBreadcrumb items={[{ label: "Home", to: "/" }, { label: "Compare no-contract broadband" }]} />
         <div className="max-w-3xl">
-          <HeroKicker>From £37.99/mo · No minimum term</HeroKicker>
+          <HeroKicker>From £36.99/mo · No minimum term</HeroKicker>
           <HeroTitle size="md">
             No-Contract Broadband
             {" "}<span className="block text-primary">Compared (UK 2026)</span>

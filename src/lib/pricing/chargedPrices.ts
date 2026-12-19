@@ -2,8 +2,8 @@ import type { SpeedBucket } from "./fairPricing";
 
 /**
  * The broadband prices customers are actually charged (residential, incl. VAT),
- * as served by the live order catalogue (journey2-catalogue, pricing version
- * giacom_v4_2026_08_10) and written into the Contract Summary they sign.
+ * as served by the live order catalogue (journey2-catalogue; OCCTA V2 headline
+ * prices from 19 Dec 2026, migration 20261219053000_occta_v2_headline_prices.sql) and written into the Contract Summary they sign.
  *
  * Every price the website advertises for a speed band must come from here (or
  * from the live catalogue, see useChargedBandPrices). The FAIR_PRICING_DEFAULTS
@@ -14,11 +14,11 @@ import type { SpeedBucket } from "./fairPricing";
  * If the catalogue changes, update these to match; the plan cards also prefer
  * the live catalogue whenever it has loaded.
  */
-export const CHARGED_PRICES_VERSION = "giacom_v4_2026_08_10";
+export const CHARGED_PRICES_VERSION = "occta_v2_2026_12_19";
 
 export const CHARGED_PRICES: Record<SpeedBucket, { lock24: number; flex30: number }> = {
-  essential: { lock24: 34.99, flex30: 37.99 },
-  superfast: { lock24: 43.99, flex30: 45.99 },
-  ultrafast: { lock24: 51.99, flex30: 52.99 },
-  gigabit: { lock24: 57.99, flex30: 57.99 },
+  essential: { lock24: 34.99, flex30: 36.99 },
+  superfast: { lock24: 39.99, flex30: 41.99 },
+  ultrafast: { lock24: 50.99, flex30: 51.99 },
+  gigabit: { lock24: 54.99, flex30: 55.99 },
 };

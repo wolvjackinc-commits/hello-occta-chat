@@ -16,7 +16,7 @@ const rows = [
   { feature: "Scheduled price rises", rolling: "No scheduled CPI/RPI rise on OCCTA Flex 30", fixed: "OCCTA Price Lock 24 has no scheduled CPI/RPI rise" },
   { feature: "Price certainty", rolling: "Month by month", fixed: "Locked for term (OCCTA Price Lock 24)" },
   { feature: "Best for", rolling: "Renters, students, short lets, movers", fixed: "Long-term homes wanting the lowest headline price" },
-  { feature: "Typical starting price", rolling: "From £37.99/mo (OCCTA Flex 30)", fixed: "From £34.99/mo (OCCTA Price Lock 24)" },
+  { feature: "Typical starting price", rolling: "From £36.99/mo (OCCTA Flex 30)", fixed: "From £34.99/mo (OCCTA Price Lock 24)" },
 ];
 
 const rollingPros = [

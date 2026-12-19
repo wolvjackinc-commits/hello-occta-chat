@@ -103,7 +103,8 @@ Deno.serve(perfServe("process-first-billing", async (req) => {
       {
         const { data: cs } = await supabase
           .from("contract_summaries")
-          .select("status, accepted_at, selected_addons, promo_terms")
+          // "*" so billing keeps working even before the promo_terms column exists.
+          .select("*")
           .eq("id", ord.contract_summary_id).maybeSingle();
         if (!cs || cs.status !== "accepted" || !cs.accepted_at) {
           throw new Error("contract_summary_not_accepted");

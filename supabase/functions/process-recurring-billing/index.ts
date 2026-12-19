@@ -116,7 +116,8 @@ Deno.serve(perfServe("process-recurring-billing", async (req) => {
       let promoTerms: PromoTerms | null = null;
       if (svc.contract_summary_id) {
         const { data: cs } = await supabase.from("contract_summaries")
-          .select("customer_type, monthly_price_incl_vat, business_monthly_ex_vat, selected_addons, promo_terms")
+          // "*" so billing keeps working even before the promo_terms column exists.
+          .select("*")
           .eq("id", svc.contract_summary_id).maybeSingle();
         promoTerms = parsePromoTerms(cs?.promo_terms);
         contractAddons = Array.isArray(cs?.selected_addons)

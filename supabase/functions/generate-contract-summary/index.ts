@@ -358,7 +358,7 @@ ${speedMatrixStatement(contractSpeedMatrix)}`
     vulnerable_customer_note: VULNERABLE_CUSTOMER_NOTE_TEXT,
     complaints_adr_info: COMPLAINTS_ADR_INFO_TEXT,
     payment_schedule: promoText ? `${PAYMENT_SCHEDULE_TEXT_MONTHLY} ${promoText}` : PAYMENT_SCHEDULE_TEXT_MONTHLY,
-    promo_terms: promoTerms,
+    ...(promoTerms ? { promo_terms: promoTerms } : {}),
     terms_version: CONTRACT_TERMS_VERSION,
     privacy_version: LEGAL_TEXT_VERSION,
     public_token_hash: hash,

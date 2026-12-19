@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'supabase/functions/_shared/buildPlanResolver.ts'
+      - 'supabase/functions/_shared/promoTerms.ts'
+      - 'supabase/functions/_shared/journey2.ts'
+      - 'supabase/functions/journey2-catalogue/**'
       - 'supabase/functions/_shared/legalText.ts'
       - 'supabase/functions/_shared/twoDocLegalText.ts'
       - 'supabase/functions/_shared/productionConsumerContract.ts'
@@ -73,6 +76,8 @@ jobs:
         run: supabase functions deploy journey-generate-cs --project-ref "$PROJECT_REF"
       - name: Deploy Journey 2 session
         run: supabase functions deploy journey2-session --project-ref "$PROJECT_REF"
+      - name: Deploy Journey 2 catalogue (public plans and offers)
+        run: supabase functions deploy journey2-catalogue --project-ref "$PROJECT_REF"
       - name: Deploy Journey 2 contract preparation
         run: supabase functions deploy journey2-prepare-contract --project-ref "$PROJECT_REF"
       - name: Deploy Journey 2 post-contract handoff

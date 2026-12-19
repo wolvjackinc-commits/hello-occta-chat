@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Wifi, Star, ChevronRight, Info, FileText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -13,12 +13,11 @@ import type { SpeedBucket } from "@/lib/pricing/fairPricing";
 import { setPreferredSpeedBucket } from "@/lib/journey2/prefill";
 import OcctaLoader from "@/components/loading/OcctaLoader";
 import SignalField from "@/components/brand/SignalField";
-import OllieHeroPanel from "@/components/home/OllieHeroPanel";
+import ContractScene from "@/components/home/v2/ContractScene";
+import { CHARGED_PRICES } from "@/lib/pricing/chargedPrices";
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  // Ollie peeks at the postcode box while the customer is using it.
-  const [watchingPostcode, setWatchingPostcode] = useState(false);
   const { status, result, postcode, selectedAddress, addresses, errorType, errorMessage, reset, selectAddress, triggerFallback } = useAvailability();
   const retailCards = getRetailBroadbandCards();
 
@@ -37,10 +36,10 @@ const HeroSection = () => {
   };
 
   const proofPoints = [
-    { value: "24", suffix: "mo", label: "Fixed monthly price on Price Lock 24 for the agreed term" },
-    { value: "30", suffix: "day", label: "Rolling Flex 30 plans, where eligible" },
-    { value: "£0", suffix: "", label: "In confusing mid-contract rises on Price Lock" },
-    { value: "14", suffix: "day", label: "Cooling-off period, plus an estimated price before you order" },
+    { value: "0", suffix: "mo", label: "Minimum term on rolling monthly broadband" },
+    { value: "30", suffix: "day", label: "Notice to leave, with no months left to pay off" },
+    { value: "24", suffix: "mo", label: "Fixed broadband price if you choose Price Lock 24" },
+    { value: "14", suffix: "day", label: "Cooling-off period, and every charge shown before you agree" },
   ];
 
   const getSpeedLabel = (speed: number) => speed >= 1000 ? "1Gbps" : `${speed}Mbps`;
@@ -112,21 +111,17 @@ const HeroSection = () => {
           <motion.div variants={containerVariants} initial="hidden" animate="visible">
             {/* H1 renders without motion opacity fade so it paints immediately as the LCP element */}
             <h1 className="font-display uppercase text-white leading-[0.88] tracking-[-0.01em] text-[2.9rem] sm:text-[4.25rem] lg:text-[3.6rem] xl:text-[4.6rem] min-[1400px]:text-[5.5rem] [text-wrap:balance]">
-              Finally. Broadband at a price that stays put.
+              No-contract broadband. Leave any time.
             </h1>
 
             <motion.p variants={itemVariants} className="mt-6 text-lg leading-relaxed text-white max-w-[560px]">
-              Price Lock 24 keeps your monthly price the same for all 24 months. Prefer freedom? Flex 30 rolls monthly where available. Either way, you see your first bill before you order.
+              Rolling monthly broadband from £{CHARGED_PRICES.essential.flex30.toFixed(2)} a month. Give 30 days' notice to leave, with nothing left to pay off. Want a fixed price instead? Price Lock 24 starts at £{CHARGED_PRICES.essential.lock24.toFixed(2)} a month. Either way, you see every charge before you order.
             </motion.p>
 
-            {/* Checker — always visible. Focus anywhere inside it and Ollie looks over. */}
+            {/* Checker — always visible. */}
             <motion.div
               variants={itemVariants}
               className="mt-8"
-              onFocus={() => setWatchingPostcode(true)}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setWatchingPostcode(false);
-              }}
             >
               <PostcodeChecker variant="hero" externalAddressSelect />
             </motion.div>
@@ -411,10 +406,10 @@ const HeroSection = () => {
               </motion.div>
             )}
 
-            {/* IDLE / DEFAULT STATE — Ollie, ready for questions */}
+            {/* IDLE / DEFAULT STATE — the usual contract tears, the chain falls off */}
             {!isAddressSelect && !isLoadingState && !hasResult && status !== "error" && (
               <motion.div key="idle" variants={itemVariants}>
-                <OllieHeroPanel watchingPostcode={watchingPostcode} />
+                <ContractScene />
               </motion.div>
             )}
           </motion.div>

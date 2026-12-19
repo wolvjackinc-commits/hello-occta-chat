@@ -58,8 +58,9 @@ export default function PlanTerms() {
         </tbody>
       </table>
       <p>
-        You can use your own router at no extra cost, or rent an OCCTA router for the monthly price shown before you order. Bills are taken in advance. Your
-        first bill covers any part-month up to your billing date, worked out by the day, plus your first full month.
+        You can use your own router at no extra cost, or rent an OCCTA router for the monthly price shown before you order. Your first bill comes once
+        your line is live. It covers the days from going live up to your billing day, worked out by the day, plus any one-off charges. After that you
+        are billed each month in advance.
       </p>
 
       <h2>No-contract plan (Flex 30)</h2>

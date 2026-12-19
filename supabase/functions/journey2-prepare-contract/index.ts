@@ -318,6 +318,12 @@ Deno.serve(async (req) => {
     const router_gross = round2(priced.router.oneOff);
     const setup_net = priced.internal.setup_one_off_ex_vat;
     const setup_gross = round2(priced.setup.oneOff);
+    const promoTerms = buildPromoTerms((settings as any).fair_pricing ?? {}, {
+      plan_term: session.plan_term,
+      customer_type: "residential",
+      monthly_broadband_incl_vat: Number(priced.monthly_broadband_incl_vat ?? 0),
+      setup_incl_vat: setup_gross,
+    });
 
     const { raw, hash } = await generateTokenPair();
     const expiresAt = new Date(Date.now() + 30 * 86400_000).toISOString();
@@ -336,12 +342,8 @@ Deno.serve(async (req) => {
       setup_net, setup_vat_amount: round2(setup_gross - setup_net), setup_gross,
       router_net, router_vat_amount: round2(router_gross - router_net), router_gross,
       // V2 intro offer / set-up credit, fixed at the moment the contract is prepared.
-      promo_terms: buildPromoTerms((settings as any).fair_pricing ?? {}, {
-        plan_term: session.plan_term,
-        customer_type: "residential",
-        monthly_broadband_incl_vat: Number(priced.monthly_broadband_incl_vat ?? 0),
-        setup_incl_vat: setup_gross,
-      }),
+      // Written only when an offer applies, so orders keep working with offers off.
+      ...(promoTerms ? { promo_terms: promoTerms } : {}),
       total_due_today_gross: 0,
       expires_at: expiresAt,
       token_expires_at: expiresAt,

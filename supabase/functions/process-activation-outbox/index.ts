@@ -5,6 +5,7 @@ import { renderBrandedEmail, escapeEmailHtml } from "../_shared/brandedEmailShel
 import { fetchHelpfulLinks } from "../_shared/helpfulLinks.ts";
 import { OCCTA_BANK_DETAILS } from "../_shared/paymentOptions.ts";
 import { hasActiveDirectDebit } from "../_shared/ddCollection.ts";
+import { sendCustomerSms } from "../_shared/customerSms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -195,6 +196,14 @@ Deno.serve(perfServe("process-activation-outbox", async (req) => {
         estimated_download_speed: speedDown,
         user_id: svc?.user_id ?? null,
       };
+
+      // Text the customer too (independent of email: many customers have none).
+      await sendCustomerSms(supabase, {
+        userId: svc?.user_id,
+        kind: "line_live",
+        dedupeKey: `line_live:${row.service_id}`,
+        message: `OCCTA: Good news, your ${payload.plan_name ?? "broadband"} is now live. Restart your router if it isn't online yet. Help: 0800 260 6626 or occta.co.uk/dashboard`,
+      });
 
       const dashboardUrl = (Deno.env.get("PUBLIC_APP_ORIGIN") ?? "https://www.occta.co.uk") + "/dashboard";
       const helpfulLinks = await fetchHelpfulLinks(supabase, "service_live", { max: 4 });

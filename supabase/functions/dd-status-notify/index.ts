@@ -6,6 +6,7 @@ import { Resend } from "https://esm.sh/resend@2.0.0";
 import { jsPDF } from "npm:jspdf@2.5.1";
 import { DD_GUARANTEE_TEXT } from "../_shared/directDebitGuarantee.ts";
 import { fetchHelpfulLinksHtml } from "../_shared/helpfulLinks.ts";
+import { sendCustomerSms } from "../_shared/customerSms.ts";
 
 // Build a branded OCCTA Direct Debit Guarantee PDF and return base64
 function buildDDGuaranteePdf(opts: {
@@ -349,6 +350,21 @@ serve(async (req) => {
       return new Response(JSON.stringify({ error: "Mandate not found" }), {
         status: 404,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Text the customer when their Direct Debit fails or is cancelled (sent even without email).
+    const ddSms: Partial<Record<string, string>> = {
+      failed: "OCCTA: We couldn't set up your Direct Debit. Please check your bank details at occta.co.uk/dashboard or call us free on 0800 260 6626.",
+      cancelled: "OCCTA: Your Direct Debit to OCCTA has been cancelled. To keep your service running please set up a new one at occta.co.uk/dashboard or call 0800 260 6626.",
+      active: "OCCTA: Your Direct Debit is set up. We'll tell you before each collection.",
+    };
+    if (ddSms[newStatus]) {
+      await sendCustomerSms(supabase, {
+        userId: mandate.user_id,
+        kind: newStatus === "active" ? "order_received" : "payment_failed",
+        dedupeKey: `dd_${newStatus}:${mandateId}`,
+        message: ddSms[newStatus]!,
       });
     }
 

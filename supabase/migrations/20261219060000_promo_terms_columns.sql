@@ -13,7 +13,7 @@ COMMENT ON COLUMN public.quotes.promo_terms IS
 COMMENT ON COLUMN public.contract_summaries.promo_terms IS
   'V2 promotional terms the customer accepted. Billing applies them; never rewritten after acceptance.';
 
--- Offer settings, both disabled. The owner switches them on in Fair pricing.
+-- Offer settings, both disabled. Switched on later by an owner-approved settings update.
 UPDATE public.platform_settings
 SET fair_pricing = fair_pricing
   || jsonb_build_object(

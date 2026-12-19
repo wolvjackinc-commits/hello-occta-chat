@@ -629,3 +629,7 @@
   letter-spacing: -0.01em;
   margin-bottom: -0.08em;
 }
+
+/* Inside the OCCTA customer and admin apps: feel like an app, not a web page. */
+html.native-app { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+html.native-app nav, html.native-app button { -webkit-user-select: none; user-select: none; }

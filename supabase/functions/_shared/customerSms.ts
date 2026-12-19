@@ -21,7 +21,8 @@ export type CustomerSmsKind =
   | "bill_ready"
   | "payment_due"
   | "payment_failed"
-  | "order_received";
+  | "order_received"
+  | "custom";
 
 export type CustomerSmsResult = { sent: boolean; skipped?: string; error?: string };
 

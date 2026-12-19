@@ -218,7 +218,7 @@ const routes: RouteSEO[] = [
     canonical: "/no-contract-broadband-uk",
     keywords:
       "Flex 30 broadband UK, flexible broadband, cancel Flex 30 with the applicable notice broadband, no lock-in broadband, cheap broadband UK, OCCTA broadband, rolling monthly broadband, no remaining-month early termination charge on Flex 30 broadband",
-    price: "34.99",
+    price: "37.99",
     jsonLd: [
       localBusinessSchema,
       {
@@ -227,7 +227,7 @@ const routes: RouteSEO[] = [
         name: "Flex 30 Broadband",
         description:
           "Flex 30 is 30-day rolling with no fixed minimum term where offered; Price Lock 24 has a 24-month minimum term. Exact price, speed information, setup and charges are confirmed before acceptance.",
-        price: "34.99",
+        price: "37.99",
         priceCurrency: "GBP",
         url: `${BASE_URL}/no-contract-broadband-uk`,
         availability: "https://schema.org/InStock",

@@ -866,3 +866,235 @@ due Monday 21 Dec (today's changes are mostly one template plus wording).
 - Authority /learn articles carry their JSON-LD twice (from 12 Dec).
 - Router-lights guide "crawled - not indexed": differentiate or merge.
 - Trailing-slash duplicates: test a _redirects rule in a separate PR.
+
+---
+
+## 2026-12-19 (Saturday) — run 5
+
+Reading taken: Saturday rotation (line % 7 == 5, 43 pages) plus the core pages.
+Not a Monday, and the last crawl_site (17 Dec) had finished, so no crawl today.
+New broadband prices (PR #183, approved by Saurabh, merged 05:13 UTC) went live
+before this run, so today's price comparison checks the new prices. Today's
+content piece is a refresh of /guides/why-your-wifi-is-slow, the page Google
+already shows on page one for "why is my internet slow", rather than a new page
+that would compete with it.
+
+### Search Console (Rampify, 28 days to 16 Dec 2026)
+
+- Clicks **83**, impressions **104,141**, average position **33.6**, CTR 0.08%
+  (18 Dec run: 80 / 103,073 / 33.8 for the 28 days to 15 Dec).
+- Weekly impressions 24.4k-27.8k for the last four weeks; weekly clicks 11, 22,
+  23, 27.
+- Biggest pages: /guides/cheap-sim-only-deals 25,570 impressions (1 click, pos
+  47.9); /guides/no-contract-broadband-uk 10,293 (16, pos 21.1); /broadband
+  7,676 (0, pos 36.6); /business 7,448 (0, pos 45.0);
+  /learn/best-sim-only-deals-uk 6,951 (1, pos 28.2);
+  /compare/no-contract-broadband 6,212 (12, pos 32.3);
+  /guides/broadband-for-students 6,185 (3, pos 18.1); /business/broadband
+  5,442 (0, pos 38.2); /guides/broadband-for-gaming 2,591 (1, pos 23.6);
+  /learn/what-is-fttp 2,261 (2, pos 37.7).
+- /guides/why-your-wifi-is-slow: 750 impressions, 0 clicks, pos 16.0; "why is
+  my internet slow" 105 impressions at pos 6.5, "why is my wifi slow" 45 at
+  9.7, "how to fix slow wifi" 40 at 8.2, all 0 clicks. /help/slow-wifi-fix and
+  /learn/slow-broadband-fixes have no queries. Refreshed today.
+- /business/voice (1,807 impressions, pos 46.8): queries are SIP trunk and
+  hosted VoIP terms at pos 23-82; the title already says "Hosted VoIP & SIP
+  Trunks", so this is a ranking problem, not a title one. Left.
+- /learn/how-to-switch-broadband (1,339, pos 39.8): "switch broadband" 211 at
+  pos 36, "one touch switch" terms at pos 46-63. It overlaps
+  /guides/how-to-switch-broadband (the topic's primary page in
+  topicCanonicals.ts); belongs in the consolidation plan (#176).
+- No new impression drops (the drops Rampify lists are the ones investigated on
+  12 and 16 Dec).
+
+### Checks run
+
+- **Rampify get_issues:** 91 (0 critical, 41 warnings, 50 info), unchanged
+  from 18 Dec: 30 crawled not indexed, 9 discovered not indexed, 6 unknown to
+  Google, 31 short descriptions, 9 schema-type suggestions, 3 deliberate
+  noindex/redirects, 2 deliberate canonical mismatches, trailing slash not
+  enforced.
+- **Live site, 47 pages (Rampify scan_page, via a subagent):** the 5 core pages
+  and all rotation pages returned HTTP 200 with one H1, a title, a
+  description, a self canonical and schema. No error pages. /broadband title is
+  61 characters; 6 descriptions end in "…".
+- **New prices live:** /broadband shows Price Lock 24 £34.99 / £39.99 / £50.99
+  / £54.99 and Flex 30 £36.99 / £41.99 / £51.99 / £55.99; every other page
+  checked uses £34.99 / £36.99 as from-prices. The database headline matches
+  (read-only query of platform_settings).
+- **Stale prices found:** /broadband/flex and /broadband/contract-saver price
+  tables still showed the old prices (£37.99 / £43.99 / £45.99 / £52.99 /
+  £57.99) in the crawlable HTML, next to "from £36.99" in the same page. Cause:
+  the 05:18 SEO Snapshots run rendered the tables from the live order catalogue
+  before the new prices reached it. Fixed by today's merge, which re-runs the
+  snapshots (verified below). No old price anywhere in src/, public/ or the
+  prerender plugins.
+- **Live content findings (fixed today):** /landline-plans FAQ "999 and 112
+  work exactly the same" (no power-cut caveat, contradicting /broadband);
+  "by 2027" for the PSTN switch-off on /landline-plans, /learn, /guides and
+  three guides; home page Digital Voice card without a power caveat;
+  /compare/occta-vs-now-broadband title "NOW Broadband Broadband";
+  "small offices teams" on /business/industries/offices; Solihull description
+  "town centre (B90)".
+- **Prices seen live:** broadband as above; Digital Voice £4.95 (+£3 unlimited
+  UK calls, £5 international pack); Care £4.99 / £8.99 (quarterly and yearly
+  sums correct); SIM "Indicative from £12.00/mo" (home) vs "from £8/mo"
+  (/learn); business SIM £7.50 / £12.50 / £18.50 + VAT; refer-a-friend £25 /
+  £10 (residential), £50 / £25 (business); late fee £10; cease charge £114 /
+  £60; static IP £5/mo on /routers only.
+- **Snapshot audit (342 snapshots, 303 sitemap URLs):** no duplicate titles,
+  no descriptions over 160, one H1 everywhere, canonicals self-referencing
+  (except the deliberate /guides/how-to-switch-broadband-uk), no noindex on
+  public pages, JSON-LD parses, no images without alt, no private routes in
+  the sitemaps, every sitemap URL has a snapshot. 27 descriptions end in "…";
+  10 titles of 61-64 characters. Links without a snapshot: /business/billing
+  (redirect), /care/join (app route), /guides/switching-broadband-provider-uk
+  (kb_articles link, known).
+- **robots.txt:** allows public pages, disallows the private routes.
+- **Local build:** still not possible (lockfile resolves from Lovable's
+  mirror). CI is the build gate; changed files passed a TypeScript parse check.
+
+### Reported, not changed (needs Saurabh)
+
+1. **PR #175 is now stale:** it hard-codes Flex 30 "37.99" in
+   vite-plugin-prerender.ts (twice). The Flex 30 from-price is now £36.99, so
+   those two values must change before it is merged (the page code itself
+   reads CHARGED_PRICES and would show £36.99).
+2. **Battery back-up promise:** /landline-plans says "we send a battery back-up
+   unit free to any customer over 65, disabled, or without a working mobile
+   signal at home", while /help/digital-voice-telecare says "If equipment is
+   involved, we'll explain any cost" (reported 18 Dec). Confirm the policy.
+3. **Business SIM:** the /business/sim title and description promise "EU
+   Roaming" from £7.50, but the Lite plan doesn't include EU roaming; "Add and
+   remove lines any month, no renegotiation" sits next to 24-month plans with
+   exit charges.
+4. **Router return:** /guides/no-contract-broadband-uk says the router "should
+   be returned if you cancel within the first 12 months"; /help/cancel-or-switch
+   says "If you bought it, it's yours to keep". Which is right?
+5. **Late fees:** /learn/paying-broadband-bill says "Late fees only apply after
+   7 days; service suspension only after 30"; /terms doesn't give those
+   periods.
+6. **/pricing** says "We don't quote a single headline figure" and never names
+   Price Lock 24 or Flex 30, while every other page leads with £34.99.
+7. Still open: SIM from-price £12.00 vs £8; SIM pages that say ordering is
+   unavailable online but mention "checkout" (/sim, /esim,
+   /guides/cheap-sim-only-deals); annual price adjustments on SIM vs /about;
+   complaints target 5 vs 10 working days; /broadband "Save up to £7/mo when
+   you bundle!"; PR #176.
+
+### Changes shipped
+
+Pull request: https://github.com/wolvjackinc-commits/hello-occta-chat/pull/185.
+CI passed (CI, Business Broadband Guardrail, SEO Growth Check, SWITCH50
+verification). Squash-merged as
+[efab6b9](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/efab6b9045889c7d5172e86d5505e08627887e9d).
+The SEO Snapshots workflow then committed
+[75cf1bc](https://github.com/wolvjackinc-commits/hello-occta-chat/commit/75cf1bcf9b48add198fdfabe7827cb61d2455b24)
+(100 snapshot files refreshed, including /broadband/flex and
+/broadband/contract-saver with the new prices).
+
+**Publishing:** get_project showed latest_commit_sha 75cf1bcf before the first
+deploy_project call (db5f43cb); nothing showed live after about 5 minutes. A
+second call (3c6c0c17) went live within about 4 minutes. Fourth day running:
+expect to deploy twice.
+
+Verified live with Rampify scan_page after the second deploy:
+/guides/why-your-wifi-is-slow (new title, description and H1, 8 sections, 8
+FAQs, Useful pages and Sources; Article + FAQPage + BreadcrumbList, HowTo gone;
+2,437 words on the page); /broadband/flex and /broadband/contract-saver
+(tables now £34.99 / £39.99 / £50.99 / £54.99 and £36.99 / £41.99 / £51.99 /
+£55.99); /landline-plans (999 FAQ with the power caveat, 31 January 2027);
+/compare/occta-vs-now-broadband title "OCCTA vs NOW Broadband — Compare Current
+Terms"; home page HTTP 200 with the new Digital Voice card wording and the
+same prices (£34.99, £12.00, £4.95).
+
+1. **Content:** /guides/why-your-wifi-is-slow (details under Article).
+2. **Digital Voice and switch-off date:** /landline-plans 999 FAQ and short
+   answer; home page Digital Voice card; "31 January 2027" on
+   /learn/digital-voice-explained, /guides/pstn-switch-off-uk,
+   /guides/digital-voice-uk and /guides/digital-voice-vs-landline (no longer
+   "more reliable").
+3. **Titles and typos:** /compare/occta-vs-* title template (NOW Broadband),
+   /business/industries/* hero sentence, Solihull description (B91).
+
+### Article
+
+- **Refreshed /guides/why-your-wifi-is-slow** (same URL; 190 to about 1,700
+  words of guide text, 8 sections, 8 FAQs with FAQPage schema). Targets "why is
+  my internet slow", "why is my wifi slow", "how to fix slow wifi", "why is my
+  broadband so slow", "slow broadband speed". Baseline (28 days to 16 Dec): 0
+  clicks / 750 impressions, pos 16.0; "why is my internet slow" 105
+  impressions at pos 6.5. New title "Why Is My Internet or Wi-Fi Slow? Causes &
+  Fixes | OCCTA" (56), new H1 and description (140). Sources: Ofcom "Improving
+  your wifi experience" (19 Feb 2024: placement, interference from microwaves,
+  baby monitors, fairy lights and cordless phones, bands, mesh £60 to over
+  £200, extenders, powerline from about £20, Wi-Fi standards table, Ethernet),
+  Ofcom broadband speeds code page (nine listed providers, minimum guaranteed
+  speed, 30 days to fix, exit without fee, bundles from 21 Dec 2022, not rolling
+  contracts, 8-10pm busy-time estimates), Which? "How to speed up slow
+  broadband" (7 Jul 2026: wired test, window, keep the router on, master socket
+  and microfilters, idle devices, 8-10pm). OCCTA facts checked live today:
+  /routers (Wi-Fi 6 router during the order, own compatible router £0),
+  /legal/network-management (speed estimate and minimum guaranteed speed where
+  available; remedies when speed is significantly, continuously or regularly
+  below the contract), /help/report-a-fault, /broadband speed bands. OCCTA is
+  not described as following Ofcom's code. Links to /order, /broadband,
+  /routers, the mesh guide, /help/slow-wifi-fix, /help/intermittent-dropouts,
+  /help/report-a-fault and the network policy. Sitemap lastmod bumped.
+
+### Rampify data credits
+
+200 of 200 left (none used this week). No crawl_site today; the next one is
+due Monday 21 Dec.
+
+### Backlog (next runs)
+
+- From about 26 Dec, compare CTR with the baselines: 12 Dec
+  (/guides/no-contract-broadband-uk 11 / 8,841; /learn/what-is-fttp 2 /
+  1,645), 16 Dec (/guides/broadband-for-students 2 / 6,084), 17 Dec
+  (/guides/broadband-for-gaming 1 / 2,559; /business 0 / 7,582;
+  /business/broadband 0 / 4,926), 18 Dec (/learn/help-parents-landline-switch
+  2 / 606, pos 10.8) and today (/guides/why-your-wifi-is-slow 0 / 750, pos
+  16.0).
+- After any future price change, check that the SEO Snapshots run after the
+  change rendered the new prices on /broadband/flex and
+  /broadband/contract-saver (their tables come from the live catalogue at
+  render time). Run the workflow again (workflow_dispatch) if not.
+- /learn/slow-broadband-fixes has unsourced claims ("Fixes about a third of
+  speed complaints"; "Full-fibre FTTP doesn't suffer from this because it isn't
+  a shared street cabinet"). Candidate factual tidy; it can link to today's
+  guide.
+- Essential and Superfast plan cards say "Up to 80Mbps download" / "Up to
+  330Mbps download" without "where available" (on /broadband, city pages,
+  /broadband/contract-saver, home page). Find the component; if it lives in
+  the pricing engine files (retailCards.ts) it needs approval.
+- Content glitches from today's rotation: /esim H1 "eSIM plans no card, no
+  post"; /broadband "CREATE YOURPERFECT BUNDLE" and a stray "Mbps" line; counter
+  labels run into text on /guides, /learn and /learn/broadband-speed-guide
+  ("0117 guides"); breadcrumb "| OCCTA" on /broadband-for-working-from-home;
+  "Supplier economics checked before contract" on business pages; duplicate
+  form options ("Business SIMs", "Home broadband", "Digital home phone").
+- /learn/direct-debit-explained says Direct Debit is cheaper because providers
+  pass card costs on; /learn/paying-broadband-bill says not to assume a
+  Direct Debit discount. Align.
+- /broadband title 61 characters.
+- /learn/how-to-switch-broadband rising (1,339 impressions, pos 39.8): part of
+  the consolidation plan (#176), no new page.
+- PRs #175 (now stale, see above) and #176 still waiting for Saurabh.
+- /broadband-no-credit-check title: still needs Saurabh to say what checks
+  OCCTA runs.
+- "broadband no set up fee" / "no setup fee" (pos 27-30): check
+  /broadband-no-upfront-cost content and internal links first.
+- /guides/what-broadband-speed-do-i-need: still thin; check overlap with
+  /learn/broadband-speed-guide first.
+- 27 descriptions still end in "…" (care, legal, /billing-explained,
+  /broadband/contract-saver, /business/bundles, /fibre-broadband,
+  /sim-only-plans, /refer-a-friend, /small-business-telecom,
+  /vulnerable-customers, /cheap-broadband-near-me, /blog and guide pages).
+- Still from earlier runs: /ee-sim-only-deals H1; /landline "OCCTA Router"
+  heading; /learn/leaving-bt "you never speak to BT retention"; Digital Voice
+  power caveat on /about, /full-fibre-broadband, /switch-broadband-provider and
+  /pricing; /blog/monthly-rolling-vs-long-contracts link (kb_articles, use
+  occta-db-change-check); CollectionPage for /help and /blog, Service for
+  /business/industries/*; duplicate JSON-LD on authority /learn articles;
+  router-lights guide not indexed; trailing-slash duplicates.
